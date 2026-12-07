@@ -33,7 +33,8 @@ namespace RukayaRace.AirDefense
         }
 
         internal void Enqueue(IncidentWorker_Raid worker, IncidentParms parms, int maxRemainingFlightTicks,
-            RukayaSAMMode interceptMode, int missileCount)
+            RukayaSAMMode interceptMode, int missileCount,
+            bool airSupportCancelled = false, bool airSupportOnlyIntercept = false, float airSupportReservedPoints = 0f)
         {
             int arrivalTick = Find.TickManager.TicksGame + maxRemainingFlightTicks + PostExitDelayTicks;
             pendingRaids.Add(new PendingSAMRaid
@@ -42,10 +43,13 @@ namespace RukayaRace.AirDefense
                 parms = parms.ShallowCopy(),
                 arrivalTick = arrivalTick,
                 interceptMode = interceptMode,
-                missileCount = missileCount
+                missileCount = missileCount,
+                airSupportCancelled = airSupportCancelled,
+                airSupportOnlyIntercept = airSupportOnlyIntercept,
+                airSupportReservedPoints = airSupportReservedPoints
             });
             if (Prefs.DevMode)
-                Log.Message($"[Rukaya SAM] Intercepted raid queued: mode={parms.raidArrivalMode.defName}, samMode={interceptMode}, missiles={missileCount}, arrivalTick={arrivalTick}, postExitDelay={PostExitDelayTicks}.");
+                Log.Message($"[Rukaya SAM] Intercepted raid queued: mode={parms.raidArrivalMode.defName}, samMode={interceptMode}, missiles={missileCount}, airCancelled={airSupportCancelled}, airOnly={airSupportOnlyIntercept}, airPts={airSupportReservedPoints:F0}, arrivalTick={arrivalTick}, postExitDelay={PostExitDelayTicks}.");
         }
 
         public override void MapComponentTick()
@@ -98,6 +102,9 @@ namespace RukayaRace.AirDefense
         public int arrivalTick;
         public RukayaSAMMode interceptMode = RukayaSAMMode.AntiAir;
         public int missileCount = 1;
+        public bool airSupportCancelled;
+        public bool airSupportOnlyIntercept;
+        public float airSupportReservedPoints;
 
         public void ExposeData()
         {
@@ -106,6 +113,9 @@ namespace RukayaRace.AirDefense
             Scribe_Values.Look(ref arrivalTick, "arrivalTick");
             Scribe_Values.Look(ref interceptMode, "interceptMode", RukayaSAMMode.AntiAir);
             Scribe_Values.Look(ref missileCount, "missileCount", 1);
+            Scribe_Values.Look(ref airSupportCancelled, "airSupportCancelled", false);
+            Scribe_Values.Look(ref airSupportOnlyIntercept, "airSupportOnlyIntercept", false);
+            Scribe_Values.Look(ref airSupportReservedPoints, "airSupportReservedPoints", 0f);
         }
     }
 
@@ -135,20 +145,53 @@ namespace RukayaRace.AirDefense
             __instance.ResolveRaidStrategy(parms, groupKind);
             if (parms.raidArrivalMode == null && !__instance.TryResolveRaidArriveMode(parms))
                 return true;
-            if (parms.faction == null || !parms.faction.HostileTo(Faction.OfPlayer)
-                || !RukayaSAMSalvoUtility.TryGetInterceptMode(parms.raidArrivalMode, out RukayaSAMMode mode))
+            if (parms.faction == null || !parms.faction.HostileTo(Faction.OfPlayer))
                 return true;
 
-            List<CompRukayaSAMLauncher> launchers = CompRukayaSAMLauncher.FindAllReady(map, mode);
-            if (launchers.Count == 0)
-                return true;
-
+            bool isAirSupport = RukayaAviation.AirSupportRaidRuntime.IsAirSupportStrategy(parms.raidStrategy);
             float estimatedPoints = IncidentWorker_Raid.AdjustedRaidPoints(
                 parms.points, parms.raidArrivalMode, parms.raidStrategy,
                 parms.faction, groupKind, map, parms.raidAgeRestriction);
-            RukayaSAMSalvoUtility.SimulateSalvo(estimatedPoints, mode, launchers.Count, out int missilesNeeded);
-            if (missilesNeeded <= 0)
-                return true;
+
+            float reservedAirPoints = 0f;
+            if (isAirSupport)
+            {
+                float minGround = RukayaAviation.AirSupportRaidPlanner.GetMinGroundPoints(parms.raidStrategy, parms.faction, groupKind);
+                RukayaAviation.AirSupportPlan planned = RukayaAviation.AirSupportRaidPlanner.PlanForRaid(estimatedPoints, minGround);
+                reservedAirPoints = planned.TotalPointsCost;
+                if (reservedAirPoints <= 0f)
+                    isAirSupport = false;
+            }
+
+            bool hasStandardMode = RukayaSAMSalvoUtility.TryGetInterceptMode(parms.raidArrivalMode, out RukayaSAMMode mode);
+            List<CompRukayaSAMLauncher> launchers = null;
+            int missilesNeeded = 0;
+            bool airSupportOnlyIntercept = false;
+
+            // For surface raids accompanied by air support, ready AntiAir SAMs prioritize shooting down the air support wing.
+            if (isAirSupport && (!hasStandardMode || mode != RukayaSAMMode.AntiAir))
+            {
+                List<CompRukayaSAMLauncher> antiAirLaunchers = CompRukayaSAMLauncher.FindAllReady(map, RukayaSAMMode.AntiAir);
+                if (antiAirLaunchers.Count > 0)
+                {
+                    mode = RukayaSAMMode.AntiAir;
+                    launchers = antiAirLaunchers;
+                    missilesNeeded = 1;
+                    airSupportOnlyIntercept = true;
+                }
+            }
+
+            if (launchers == null)
+            {
+                if (!hasStandardMode)
+                    return true;
+                launchers = CompRukayaSAMLauncher.FindAllReady(map, mode);
+                if (launchers.Count == 0)
+                    return true;
+                RukayaSAMSalvoUtility.SimulateSalvo(estimatedPoints, mode, launchers.Count, out missilesNeeded);
+                if (missilesNeeded <= 0)
+                    return true;
+            }
 
             MapComponent_RukayaSAMRaids queue = map.GetComponent<MapComponent_RukayaSAMRaids>();
             if (queue == null)
@@ -172,8 +215,21 @@ namespace RukayaRace.AirDefense
             if (launchedCount <= 0)
                 return true;
 
-            RukayaSAMSalvoUtility.NotifyIntercept(mode, firstTarget);
-            queue.Enqueue(__instance, parms, maxRemainingFlightTicks, mode, launchedCount);
+            if (isAirSupport)
+            {
+                Messages.Message("RAV_AirSupportInterceptedBySAM_Msg".Translate(), firstTarget, MessageTypeDefOf.PositiveEvent);
+                if (!airSupportOnlyIntercept)
+                    RukayaSAMSalvoUtility.NotifyIntercept(mode, firstTarget);
+            }
+            else
+            {
+                RukayaSAMSalvoUtility.NotifyIntercept(mode, firstTarget);
+            }
+
+            queue.Enqueue(__instance, parms, maxRemainingFlightTicks, mode, launchedCount,
+                airSupportCancelled: isAirSupport,
+                airSupportOnlyIntercept: airSupportOnlyIntercept,
+                airSupportReservedPoints: reservedAirPoints);
             __result = true;
             return false;
         }

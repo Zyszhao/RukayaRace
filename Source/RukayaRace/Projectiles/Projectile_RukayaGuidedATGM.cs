@@ -213,15 +213,26 @@ namespace RukayaRace.Projectiles
             this.ticksToImpact = Mathf.Max(1, Mathf.RoundToInt(this.StartingTicksToImpact));
         }
 
+        protected bool RadarLockActive => this.radarLockActive;
+
+        protected LocalTargetInfo GuidanceTarget => this.guidanceTarget;
+
+        private bool IsFireAndForgetActive => this.radarLockActive && this.Extension.radarLockFireAndForget;
+
         private bool CanContinueGuidance()
         {
-            if (this.guidingPawn == null || this.guidingPawn.Destroyed || this.guidingPawn.Dead || this.guidingPawn.Map != this.Map)
+            IntVec3 targetCell = this.GetCurrentTargetCell();
+            if (!targetCell.IsValid || !targetCell.InBounds(this.Map))
             {
                 return false;
             }
 
-            IntVec3 targetCell = this.GetCurrentTargetCell();
-            if (!targetCell.IsValid || !targetCell.InBounds(this.Map))
+            if (this.IsFireAndForgetActive)
+            {
+                return true;
+            }
+
+            if (this.guidingPawn == null || this.guidingPawn.Destroyed || this.guidingPawn.Dead || this.guidingPawn.Map != this.Map)
             {
                 return false;
             }
@@ -346,6 +357,11 @@ namespace RukayaRace.Projectiles
 
         private void TryApplyGuidanceHediff()
         {
+            if (this.IsFireAndForgetActive)
+            {
+                return;
+            }
+
             HediffDef hediffDef = this.Extension.guidingHediff ?? RukayaRadarDefOf.Rukaya_ATGMGuiding;
             if (this.guidingPawn?.health == null || hediffDef == null)
             {

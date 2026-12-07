@@ -86,6 +86,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
     public const float LoiterRadius = 14f;
     public bool raidEntering, raidExiting;
     public int raidDuration = 3600;
+    public int raidMaxPasses;
     public bool landingRequested;
     public bool pendingLanding;
     public bool landingReversedOverride;
@@ -448,15 +449,15 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         if (path == null) { AV.Say("无法在地图内完成转弯，请调整目标位置。"); return; }
         CancelAttack(); CancelPlayerAirdrop(); CancelWorldExit(); flybyActive = false; flybyExiting = false; ReleaseReservations(); landingRequested = false; pendingLanding = false; lastBlockedTaxiCell = IntVec3.Invalid; SetRoute(path); exactMoveRoute = Heavy;
     }
-    public bool OrderAttack(AttackKind kind, IntVec3 start, IntVec3 end)
+    public bool OrderAttack(AttackKind kind, IntVec3 start, IntVec3 end, bool silent = false)
     {
         if (!Ordnance.IsBomb(kind) && kind is not (AttackKind.Rocket or AttackKind.Cannon)) return false;
-        if (State != FlightState.Flying) { AV.Say("飞机需要处于飞行状态。"); return false; }
-        if (Ammo(kind) <= 0) { AV.Say("没有此类挂载或弹药已用尽。"); return false; }
+        if (State != FlightState.Flying) { if (!silent) AV.Say("飞机需要处于飞行状态。"); return false; }
+        if (Ammo(kind) <= 0) { if (!silent) AV.Say("没有此类挂载或弹药已用尽。"); return false; }
         Vector3 a = AV.Flat(start), b = AV.Flat(end), direction = (b - a).normalized;
         Vector3 exit = b + direction * 18;
         if (AV.Distance(a, b) < 1 || !new[] { a, b, exit }.All(p => AV.SafeAir(p.ToIntVec3(), Map, 25)))
-        { AV.Say("请选择不同的起终点，并留出进场和脱离空间。"); return false; }
+        { if (!silent) AV.Say("请选择不同的起终点，并留出进场和脱离空间。"); return false; }
         // The marked line is the ground target strip. Forward weapons begin firing
         // before it, instead of shifting every impact beyond its first twelve cells.
         Vector3 runStart = Ordnance.IsBomb(kind) ? a : a - direction * ForwardLead;
@@ -471,7 +472,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
             exit += offset;
         }
         else approach = Heavy ? AttackApproach.PlanEntry(realPos, yaw, runStart, direction.AngleFlat(), Map) : new List<Vector3> { runStart };
-        if (approach == null || approach.Any(p => !AV.SafeAir(p.ToIntVec3(), Map, 12))) { AV.Say("无法在地图内完成转弯进场，请调整攻击起点或方向。"); return false; }
+        if (approach == null || approach.Any(p => !AV.SafeAir(p.ToIntVec3(), Map, 12))) { if (!silent) AV.Say("无法在地图内完成转弯进场，请调整攻击起点或方向。"); return false; }
         ReleaseReservations(); CancelAttack(); CancelPlayerAirdrop(); CancelWorldExit(); flybyActive = false; flybyExiting = false; landingRequested = false; pendingLanding = false; lastBlockedTaxiCell = IntVec3.Invalid;
         attack = kind; attackStart = a; attackEnd = b; attackExit = exit; attackPhase = AttackPhase.Approach;
         attackRunStart = runStart; attackRunEnd = runEnd; attackGeometryVersion = 1;
@@ -526,7 +527,8 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
     {
         if (State != FlightState.Flying) return false;
         CancelAttack(); CancelPlayerAirdrop(); CancelWorldExit(); flybyActive = false; flybyExiting = false; ReleaseReservations();
-        List<ParkingPad> allPads = AV.Pads(Map).Where(p => p.Faction == Faction).ToList();
+        Faction padFaction = guestMission ? Faction.OfPlayer : Faction;
+        List<ParkingPad> allPads = AV.Pads(Map).Where(p => p.Faction == padFaction).ToList();
         List<ParkingPad> pads = allPads.Where(p => p.Available(this))
             .OrderBy(p => p == homePad ? 0 : p.bound == this ? 1 : 2)
             .ThenBy(p => p.Position.DistanceToSquared(Position)).ToList();
@@ -603,6 +605,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         if (boostTicks > 0) boostTicks--;
         if (State == FlightState.Parked)
         {
+            if (guestMission) { TickGuestMissionGround(); return; }
             if (homePad?.Spawned == true && Position == homePad.Position) yaw = Mathf.MoveTowardsAngle(yaw, homePad.Heading, 3);
             RecoverRetiredMounts(); DropPendingFuel(); return;
         }
@@ -615,9 +618,12 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         }
         if (Airborne && State != FlightState.TakingOff && ++phaseTicks % 60 == 0)
         {
-            fuel = Mathf.Max(0, fuel - (Heavy ? 0.22f : 0.35f));
-            if (fuel <= 0) { State = FlightState.Crashing; phaseTicks = 0; return; }
-            if (HitPoints < MaxHitPoints * 0.3f && !landingRequested && !raid) RequestLanding();
+            if (!guestMission)
+            {
+                fuel = Mathf.Max(0, fuel - (Heavy ? 0.22f : 0.35f));
+                if (fuel <= 0) { State = FlightState.Crashing; phaseTicks = 0; return; }
+                if (HitPoints < MaxHitPoints * 0.3f && !landingRequested && !raid) RequestLanding();
+            }
         }
         if (TickFlightSafety()) return;
         if (State == FlightState.TaxiOut || State == FlightState.TaxiIn) { TickTaxi(); return; }
@@ -634,7 +640,9 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
             else if (phaseTicks < 100) return;
             State = FlightState.Flying; phaseTicks = 0; ReleaseRunway();
             if (homePad?.reserved == this) homePad.reserved = null;
-            if (worldDeparture && worldDestination.Valid)
+            if (guestMission && guestDeparting)
+                BeginGuestAirExit();
+            else if (worldDeparture && worldDestination.Valid)
                 BeginWorldExit(worldDestination, worldExitForceLand);
             else
                 Loiter();
@@ -680,6 +688,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         }
         if (State != FlightState.Flying) return;
         if (airborneRaid) { TickAirborneRaid(); return; }
+        if (guestMission && guestDeparting) { TickGuestAirExit(); return; }
         if (flybyExiting || worldExiting) { TickFlybyExit(); return; }
         if (playerAirdropActive) { TickPlayerAirdrop(); return; }
         if (raid && !raidExiting && (ageTicks >= raidDuration || HitPoints < MaxHitPoints * 0.35f || !HasAnyMountedRounds() && (Heavy || FixedCannon.rounds <= 0))) BeginRaidExit();
@@ -705,7 +714,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
             }
             SetPositionSafely(); return;
         }
-        if (pendingLanding && !landingRequested && !raid && Faction == Faction.OfPlayer && Find.TickManager.TicksGame >= nextPendingLandingRetry)
+        if (pendingLanding && !landingRequested && !raid && (Faction == Faction.OfPlayer || guestMission) && Find.TickManager.TicksGame >= nextPendingLandingRetry)
         {
             nextPendingLandingRetry = Find.TickManager.TicksGame + 180;
             if (RequestLanding(silent: true))
@@ -757,7 +766,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
             if (AV.Distance(realPos, target) < (Heavy ? 4f : landingRequested ? 0.001f : 0.4f)) routeIndex++;
         }
         // Air routes always stay inside a soft envelope. No normal task may despawn an aircraft.
-        if (!flybyActive && !worldExiting && !AV.SafeAir(realPos.ToIntVec3(), Map, 12))
+        if (!flybyActive && !worldExiting && !(guestMission && guestDeparting) && !AV.SafeAir(realPos.ToIntVec3(), Map, 12))
         {
             CancelAttack(); landingRequested = false; SetRoute(new[] { AV.Flat(Map.Center) });
             yaw = Mathf.MoveTowardsAngle(yaw, (AV.Flat(Map.Center) - realPos).AngleFlat(), 12f);
@@ -831,7 +840,13 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
                 if (fuel < TakeoffFuelCost + 3) { AbortGround("燃料不足，已中止起飞。"); return; }
                 State = FlightState.TakingOff; fuel -= TakeoffFuelCost; phaseTicks = 0; BoostEngines();
             }
-            else { State = FlightState.Parked; landingRequested = false; if (landingPad != null) landingPad.Bind(this); ReleaseReservations(); }
+            else
+            {
+                State = FlightState.Parked;
+                landingRequested = false;
+                if (guestMission) OnGuestTransportParked();
+                else { if (landingPad != null) landingPad.Bind(this); ReleaseReservations(); }
+            }
             return;
         }
         IntVec3 next = taxi[taxiIndex];
@@ -872,11 +887,11 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         CellRect occupiedRect = GenAdj.OccupiedRect(cell, Rot4.North, def.size);
         if (occupiedRect.InBounds(Map)) Position = cell;
     }
-    private void AbortGround(string reason) { State = FlightState.Parked; worldDeparture = false; pendingLanding = false; lastBlockedTaxiCell = IntVec3.Invalid; ReleaseReservations(); AV.Say(reason); }
+    private void AbortGround(string reason) { State = FlightState.Parked; worldDeparture = false; pendingLanding = false; lastBlockedTaxiCell = IntVec3.Invalid; if (guestMission) guestDeparting = false; ReleaseReservations(); AV.Say(reason); }
     private void GoAround(string reason = null, IntVec3 blockedCell = default, bool retry = false)
     {
         State = FlightState.Flying; landingRequested = false; ReleaseReservations(); Loiter();
-        pendingLanding = retry && !raid && Faction == Faction.OfPlayer;
+        pendingLanding = retry && !raid && (Faction == Faction.OfPlayer || guestMission);
         nextPendingLandingRetry = Find.TickManager.TicksGame + 180;
         lastBlockedTaxiCell = blockedCell;
         string msg = string.IsNullOrEmpty(reason)
@@ -986,7 +1001,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
             if (AV.Distance(realPos, attackExit) < 0.01f)
             {
                 CancelAttack(); route.Clear(); routeIndex = 0;
-                if (raid) { if (Heavy) BeginRaidExit(); else AirRaids.RaidPass(this); } else Loiter();
+                if (raid) AirRaids.RaidPass(this); else Loiter();
             }
             return;
         }
@@ -1141,6 +1156,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         if (Spawned && !transferInProgress)
         {
             ReleaseReservations();
+            ReleaseGuestPadReservation();
             if (airborneRaid && mode != DestroyMode.Vanish)
             {
                 HandleAirborneTransportShotDown();
@@ -1150,11 +1166,15 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
             {
                 Cargo?.innerContainer.TryDropAll(Position, Map, ThingPlaceMode.Near);
             }
+            if (guestMission && !guestDepartedCleanly && mode != DestroyMode.Vanish)
+                SendGuestMissionSignal("Destroyed");
         }
         DestroyInstanceMaterials();
         base.Destroy(mode);
     }
-    public override string GetInspectString() => AV.Inspect(base.GetInspectString(), $"{StateName(State)}{(pendingLanding ? "（等待降落）" : "")}  ·  乘员 {Cargo.innerContainer.OfType<Pawn>().Count()}/{Seats}\n机组：{CrewSummaryText()}\n货舱 {Cargo.MassUsage:F0}/{CargoCapacity:F0} kg  ·  挂载 {MountWeight:F0} kg\n飞行速度 {Speed:F1} 格/秒  ·  载荷效率 {FlightPerformance:P0}\n航程 {Range}  ·  备弹 {mounts.Sum(m => m.rounds) + (!Heavy ? FixedCannon.rounds : 0)}\n停机坪：{homePad?.LabelCap ?? "未绑定"}");
+    public override string GetInspectString() => guestMission
+        ? AV.Inspect(base.GetInspectString(), $"{StateName(State)}{(pendingLanding ? "（等待降落）" : "")}\n{GuestMissionInspectSummary()}")
+        : AV.Inspect(base.GetInspectString(), $"{StateName(State)}{(pendingLanding ? "（等待降落）" : "")}  ·  乘员 {Cargo.innerContainer.OfType<Pawn>().Count()}/{Seats}\n机组：{CrewSummaryText()}\n货舱 {Cargo.MassUsage:F0}/{CargoCapacity:F0} kg  ·  挂载 {MountWeight:F0} kg\n飞行速度 {Speed:F1} 格/秒  ·  载荷效率 {FlightPerformance:P0}\n航程 {Range}  ·  备弹 {mounts.Sum(m => m.rounds) + (!Heavy ? FixedCannon.rounds : 0)}\n停机坪：{homePad?.LabelCap ?? "未绑定"}");
     public static string StateName(FlightState s) => s switch { FlightState.Parked => "停放", FlightState.TaxiOut => "滑向跑道", FlightState.TakingOff => "起飞", FlightState.Flying => "飞行", FlightState.Landing => "降落", FlightState.TaxiIn => "滑向停机坪", _ => "坠落" };
     public override IEnumerable<Gizmo> GetGizmos()
     {
@@ -1225,7 +1245,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
     private void TargetHover(AttackKind kind) => TargetWeapon(kind, true);
     public override void ExposeData()
     {
-        base.ExposeData(); ExposeOperations(); ExposeAirborneRaid(); ExposeFlyby(); ExposeCrewAndDrop(); Scribe_Values.Look(ref runwayTakeoff, "ravRunwayTakeoff"); Scribe_Deep.Look(ref fixedCannon, "ravFixedCannon"); Scribe_Values.Look(ref State, "state"); Scribe_Values.Look(ref realPos, "realPos"); Scribe_Values.Look(ref yaw, "yaw");
+        base.ExposeData(); ExposeOperations(); ExposeAirborneRaid(); ExposeFlyby(); ExposeCrewAndDrop(); ExposeGuestMission(); Scribe_Values.Look(ref runwayTakeoff, "ravRunwayTakeoff"); Scribe_Deep.Look(ref fixedCannon, "ravFixedCannon"); Scribe_Values.Look(ref State, "state"); Scribe_Values.Look(ref realPos, "realPos"); Scribe_Values.Look(ref yaw, "yaw");
         Scribe_Values.Look(ref airPressure, "ravAirPressure"); Scribe_Values.Look(ref lastPressureTick, "ravLastPressureTick");
         Scribe_Collections.Look(ref mounts, "mounts", LookMode.Deep);
         Scribe_Values.Look(ref hardpointLayoutVersion, "ravHardpointLayoutVersion");
@@ -1246,6 +1266,7 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         Scribe_Values.Look(ref attackRunStart, "attackRunStart"); Scribe_Values.Look(ref attackRunEnd, "attackRunEnd"); Scribe_Values.Look(ref attackGeometryVersion, "attackGeometryVersion");
         Scribe_Values.Look(ref loitering, "loitering"); Scribe_Values.Look(ref loiterCenter, "loiterCenter"); Scribe_Values.Look(ref loiterAngle, "loiterAngle"); Scribe_Values.Look(ref loiterDirection, "loiterDirection", 1);
         Scribe_Values.Look(ref raidEntering, "raidEntering"); Scribe_Values.Look(ref raidExiting, "raidExiting"); Scribe_Values.Look(ref raidDuration, "raidDuration", 3600);
+        Scribe_Values.Look(ref raidMaxPasses, "ravRaidMaxPasses", 0);
         Scribe_Values.Look(ref raid, "raid"); Scribe_Values.Look(ref ageTicks, "ageTicks"); Scribe_Values.Look(ref passes, "passes");
         Scribe_Values.Look(ref phaseTicks, "phaseTicks"); Scribe_Values.Look(ref nextShot, "nextShot");
         Scribe_Values.Look(ref worldDestination, "worldDestination"); Scribe_Values.Look(ref worldDeparture, "worldDeparture");

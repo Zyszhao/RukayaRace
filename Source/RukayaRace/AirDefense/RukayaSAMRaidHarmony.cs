@@ -119,8 +119,8 @@ namespace RukayaRace.AirDefense
     public static class Patch_IncidentWorker_Raid_AdjustedRaidPoints_RukayaSAM
     {
         [HarmonyPostfix]
-        public static void Postfix(PawnsArrivalModeDef raidArrivalMode, Faction faction,
-            IIncidentTarget target, ref float __result)
+        public static void Postfix(PawnsArrivalModeDef raidArrivalMode, RaidStrategyDef raidStrategy, Faction faction,
+            PawnGroupKindDef groupKind, IIncidentTarget target, ref float __result)
         {
             if (activeRaids == null || activeRaids.Count == 0)
                 return;
@@ -137,24 +137,85 @@ namespace RukayaRace.AirDefense
                 state.Applied = true;
                 activeRaids.Pop();
                 activeRaids.Push(state);
+
+                if (state.AirSupportCancelled)
+                {
+                    RukayaAviation.AirSupportRaidRuntime.MarkCancelledBySAM(state.Parms);
+                    float minGround = RukayaAviation.AirSupportRaidPlanner.GetMinGroundPoints(raidStrategy, faction, groupKind);
+                    float withoutAir = Mathf.Max(minGround, __result - state.AirSupportReservedPoints);
+                    if (state.AirSupportOnlyIntercept)
+                    {
+                        __result = withoutAir;
+                    }
+                    else
+                    {
+                        float afterSalvo = RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.Mode, state.PrepaidMissileCount);
+                        __result = Mathf.Min(afterSalvo, withoutAir);
+                    }
+                    return;
+                }
+
                 __result = RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.Mode, state.PrepaidMissileCount);
                 return;
             }
 
-            if (!RukayaSAMSalvoUtility.TryGetInterceptMode(raidArrivalMode, out RukayaSAMMode mode))
-                return;
+            bool isAirSupport = RukayaAviation.AirSupportRaidRuntime.IsAirSupportStrategy(raidStrategy);
+            float minGroundDirect = isAirSupport
+                ? RukayaAviation.AirSupportRaidPlanner.GetMinGroundPoints(raidStrategy, faction, groupKind)
+                : RukayaSAMSalvoUtility.MinRemainingPointsFloor;
+            float reservedAirPoints = 0f;
+            if (isAirSupport)
+            {
+                reservedAirPoints = RukayaAviation.AirSupportRaidPlanner.PlanForRaid(__result, minGroundDirect).TotalPointsCost;
+                if (reservedAirPoints <= 0f)
+                    isAirSupport = false;
+            }
 
-            List<CompRukayaSAMLauncher> readyLaunchers = CompRukayaSAMLauncher.FindAllReady(state.Map, mode);
-            if (readyLaunchers.Count == 0)
-                return;
+            bool hasStandardMode = RukayaSAMSalvoUtility.TryGetInterceptMode(raidArrivalMode, out RukayaSAMMode mode);
+            List<CompRukayaSAMLauncher> readyLaunchers = null;
+            int missilesUsed = 0;
+            bool airSupportOnly = false;
+            float reduced = __result;
 
-            float reduced = RukayaSAMSalvoUtility.SimulateSalvo(__result, mode, readyLaunchers.Count, out int missilesUsed);
-            if (missilesUsed <= 0)
-                return;
+            if (isAirSupport && (!hasStandardMode || mode != RukayaSAMMode.AntiAir))
+            {
+                List<CompRukayaSAMLauncher> antiAirLaunchers = CompRukayaSAMLauncher.FindAllReady(state.Map, RukayaSAMMode.AntiAir);
+                if (antiAirLaunchers.Count > 0)
+                {
+                    mode = RukayaSAMMode.AntiAir;
+                    readyLaunchers = antiAirLaunchers;
+                    missilesUsed = 1;
+                    airSupportOnly = true;
+                    reduced = Mathf.Max(minGroundDirect, __result - reservedAirPoints);
+                }
+            }
+
+            if (readyLaunchers == null)
+            {
+                if (!hasStandardMode)
+                    return;
+                readyLaunchers = CompRukayaSAMLauncher.FindAllReady(state.Map, mode);
+                if (readyLaunchers.Count == 0)
+                    return;
+                reduced = RukayaSAMSalvoUtility.SimulateSalvo(__result, mode, readyLaunchers.Count, out missilesUsed);
+                if (missilesUsed <= 0)
+                    return;
+                if (isAirSupport)
+                {
+                    float withoutAir = Mathf.Max(minGroundDirect, __result - reservedAirPoints);
+                    reduced = Mathf.Min(reduced, withoutAir);
+                }
+            }
+
+            if (isAirSupport)
+                RukayaAviation.AirSupportRaidRuntime.MarkCancelledBySAM(state.Parms);
 
             state.Mode = mode;
             state.Launchers = readyLaunchers.GetRange(0, missilesUsed);
             state.OriginalAdjustedPoints = __result;
+            state.AirSupportCancelled = isAirSupport;
+            state.AirSupportOnlyIntercept = airSupportOnly;
+            state.AirSupportReservedPoints = reservedAirPoints;
             state.Applied = true;
             activeRaids.Pop();
             activeRaids.Push(state);
@@ -168,6 +229,8 @@ namespace RukayaRace.AirDefense
 
             if (MapComponent_RukayaSAMRaids.TryGetReplaying(parms, out PendingSAMRaid pending))
             {
+                if (pending.airSupportCancelled)
+                    RukayaAviation.AirSupportRaidRuntime.MarkCancelledBySAM(parms);
                 if (activeRaids == null)
                     activeRaids = new Stack<RaidState>();
                 activeRaids.Push(new RaidState
@@ -176,7 +239,10 @@ namespace RukayaRace.AirDefense
                     Map = map,
                     Prepaid = true,
                     Mode = pending.interceptMode,
-                    PrepaidMissileCount = pending.missileCount
+                    PrepaidMissileCount = pending.missileCount,
+                    AirSupportCancelled = pending.airSupportCancelled,
+                    AirSupportOnlyIntercept = pending.airSupportOnlyIntercept,
+                    AirSupportReservedPoints = pending.airSupportReservedPoints
                 });
                 return activeRaids.Count;
             }
@@ -235,7 +301,18 @@ namespace RukayaRace.AirDefense
                     }
                 }
                 if (launched > 0)
-                    RukayaSAMSalvoUtility.NotifyIntercept(state.Mode, firstTarget);
+                {
+                    if (state.AirSupportCancelled)
+                    {
+                        Messages.Message("RAV_AirSupportInterceptedBySAM_Msg".Translate(), firstTarget, MessageTypeDefOf.PositiveEvent);
+                        if (!state.AirSupportOnlyIntercept)
+                            RukayaSAMSalvoUtility.NotifyIntercept(state.Mode, firstTarget);
+                    }
+                    else
+                    {
+                        RukayaSAMSalvoUtility.NotifyIntercept(state.Mode, firstTarget);
+                    }
+                }
             }
             catch
             {
@@ -258,6 +335,9 @@ namespace RukayaRace.AirDefense
             public bool Applied;
             public bool Prepaid;
             public int PrepaidMissileCount;
+            public bool AirSupportCancelled;
+            public bool AirSupportOnlyIntercept;
+            public float AirSupportReservedPoints;
             public float OriginalAdjustedPoints;
         }
 

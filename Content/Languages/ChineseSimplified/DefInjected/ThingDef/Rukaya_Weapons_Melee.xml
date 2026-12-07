@@ -11,16 +11,16 @@
   <Rukaya_DuelSword.description>军官佩带的仪仗剑。比专职战剑更重、杀伤也更保守，但配重仍便于将刺击送进护甲缝隙。</Rukaya_DuelSword.description>
 
   <Rukaya_DivingKnife.label>卢卡娅潜水刀</Rukaya_DivingKnife.label>
-  <Rukaya_DivingKnife.description>登舰队员与潜水员随身携带的紧凑制式短刀。常规状态下轻巧迅捷，注入活性物质后能打出凶狠的穿甲突刺。</Rukaya_DivingKnife.description>
+  <Rukaya_DivingKnife.description>登舰队员与潜水员随身携带的紧凑制式短刀。常规状态下轻巧迅捷，开启活性物质模式后能打出高穿甲深层突刺，直接贯穿内脏并对血肉目标造成按体型换算的固定失血。</Rukaya_DivingKnife.description>
 
   <Rukaya_SledgeHammer.label>卢卡娅爆破锤</Rukaya_SledgeHammer.label>
-  <Rukaya_SledgeHammer.description>专为近距破门与砸击重甲打造的强化突击大锤。注入活性物质后，锤头能打出沉重的震荡打击并击晕目标。</Rukaya_SledgeHammer.description>
+  <Rukaya_SledgeHammer.description>专为近距破门与砸击重甲打造的强化突击大锤。开启活性物质模式后不仅大幅强化破墙拆毁能力，锤头命中还会释放仅伤敌对单位的动能震荡冲击波，震伤、打断并迟滞周围敌人。</Rukaya_SledgeHammer.description>
 
   <Rukaya_StunBaton.label>卢卡娅电棍</Rukaya_StunBaton.label>
   <Rukaya_StunBaton.description>一根用于严整镇暴与近距离拘捕的制式电棍，前端装有紧凑的放电头。普通模式下，它只是一件伤害偏低、没有特殊放电效果的压制武器。活性物质模式会把它变成一件专职控制工具：伤害依旧不高，但持续的充能打击会施加强力击晕与 EMP 干扰，适合拘捕与反机械登舰作战。</Rukaya_StunBaton.description>
 
   <Rukaya_PowerSword.label>卢卡娅动力剑</Rukaya_PowerSword.label>
-  <Rukaya_PowerSword.description>以活性物质刃缘组件打造的高阶卢卡娅军用长剑。常规状态下平衡可靠；激活充能后，剑刃可附带灼热高穿斩击，但耗能极高。</Rukaya_PowerSword.description>
+  <Rukaya_PowerSword.description>以活性物质刃缘组件打造的高阶卢卡娅军用长剑。常规状态下平衡可靠；开启活性物质模式后，剑尖会扫出灼热高穿的电弧斩光，对前方扇形范围内的敌对目标造成顺劈打击。</Rukaya_PowerSword.description>
 
 
   <Rukaya_Pickaxe.tools.0.label>柄</Rukaya_Pickaxe.tools.0.label>
@@ -45,6 +45,7 @@
   <Rukaya_SledgeHammer.tools.2.label>破拆锤头</Rukaya_SledgeHammer.tools.2.label>
   <Rukaya_SledgeHammer.comps.CompRukayaActiveMatterWeapon.activeTools.0.label>充能锤柄</Rukaya_SledgeHammer.comps.CompRukayaActiveMatterWeapon.activeTools.0.label>
   <Rukaya_SledgeHammer.comps.CompRukayaActiveMatterWeapon.activeTools.1.label>充能锤头</Rukaya_SledgeHammer.comps.CompRukayaActiveMatterWeapon.activeTools.1.label>
+  <Rukaya_SledgeHammer.comps.CompRukayaActiveMatterWeapon.activeTools.2.label>充能破拆锤头</Rukaya_SledgeHammer.comps.CompRukayaActiveMatterWeapon.activeTools.2.label>
   <Rukaya_StunBaton.tools.0.label>握柄</Rukaya_StunBaton.tools.0.label>
   <Rukaya_StunBaton.tools.1.label>放电头</Rukaya_StunBaton.tools.1.label>
   <Rukaya_StunBaton.comps.CompRukayaActiveMatterWeapon.activeTools.0.label>充能握柄</Rukaya_StunBaton.comps.CompRukayaActiveMatterWeapon.activeTools.0.label>

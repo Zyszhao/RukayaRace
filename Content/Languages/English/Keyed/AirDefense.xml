@@ -24,4 +24,10 @@
   <!-- 中文：防空导弹提前击落了部分敌军 -->
   <Rukaya_SAMIntercept_AntiSurface_Msg>Surface-to-air missiles destroyed part of the approaching enemy force.</Rukaya_SAMIntercept_AntiSurface_Msg>
   <!-- 中文：防空导弹摧毁了途中的部分敌军 -->
+  <RAV_AirSupportIncoming>Hostile air support ({0} aircraft) detected approaching the area. Prepare air defenses.</RAV_AirSupportIncoming>
+  <!-- 中文：侦测到敌方空中支援编队（{0}架）正在接近，请做好防空准备。 -->
+  <RAV_AirSupportInterceptedBySAM_Msg>Surface-to-air missiles intercepted and drove off the enemy's air support aircraft.</RAV_AirSupportInterceptedBySAM_Msg>
+  <!-- 中文：防空导弹提前拦截并击退了敌方空中支援编队。 -->
+  <RAV_AirSupportInterceptedBySAM_LetterNote>Our surface-to-air missiles intercepted and drove off their air support aircraft before they could enter the airspace.</RAV_AirSupportInterceptedBySAM_LetterNote>
+  <!-- 中文翻译：我方防空导弹已提前拦截并击退了敌方空中支援编队，使其未能进入空域。 -->
 </LanguageData>

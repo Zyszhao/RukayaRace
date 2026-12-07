@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RaidStrategyDef>
+    <defName>Rukaya_ImmediateAttackAirSupport</defName>
+    <label>air support assault</label>
+    <!-- 中文：空中支援突袭 -->
+    <workerClass>RukayaAviation.RaidStrategyWorker_AirSupport</workerClass>
+    <layerWhitelist>
+      <li>Surface</li>
+    </layerWhitelist>
+    <selectionWeightPerPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </selectionWeightPerPointsCurve>
+    <selectionWeightCurvesPerFaction>
+      <li>
+        <faction>Rukaya_DrifterAlliance</faction>
+        <selectionWeightPerPointsCurve>
+          <points>
+            <li>(1700, 0)</li>
+            <li>(1800, 0.45)</li>
+            <li>(3200, 0.9)</li>
+          </points>
+        </selectionWeightPerPointsCurve>
+      </li>
+      <li>
+        <faction>Rukaya_BrokenStarCorps</faction>
+        <selectionWeightPerPointsCurve>
+          <points>
+            <li>(1700, 0)</li>
+            <li>(1800, 0.5)</li>
+            <li>(3200, 1.0)</li>
+          </points>
+        </selectionWeightPerPointsCurve>
+      </li>
+    </selectionWeightCurvesPerFaction>
+    <pointsFactorCurve>
+      <points>
+        <li>0, 1</li>
+      </points>
+    </pointsFactorCurve>
+    <arriveModes>
+      <li>EdgeWalkIn</li>
+      <li>EdgeWalkInGroups</li>
+      <li>EdgeDrop</li>
+      <li>EdgeDropGroups</li>
+      <li>CenterDrop</li>
+      <li>RandomDrop</li>
+      <li>Rukaya_Airborne</li>
+    </arriveModes>
+    <letterLabelEnemy>Raid</letterLabelEnemy>
+    <!-- 中文：袭击 -->
+    <arrivalTextEnemy>They are attacking immediately.\n\nIt looks like this raid is accompanied by air support units.</arrivalTextEnemy>
+    <!-- 中文翻译：他们正在立即发起进攻。\n\n看上去这次袭击带有空中支援单位。 -->
+    <letterLabelFriendly>Friendlies</letterLabelFriendly>
+    <!-- 中文：友军 -->
+    <arrivalTextFriendly>They are moving in to help you immediately.</arrivalTextFriendly>
+    <!-- 中文翻译：他们正在立即前来支援你。 -->
+  </RaidStrategyDef>
+</Defs>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>Rukaya_GuestRepairAircraft</defName>
+    <driverClass>RukayaAviation.JobDriver_RukayaGuestRepairAircraft</driverClass>
+    <reportString>repairing TargetA.</reportString>
+    <!-- 中文：正在检修TargetA。 -->
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rukaya_GuestBoardAircraft</defName>
+    <driverClass>RukayaAviation.JobDriver_RukayaGuestBoardAircraft</driverClass>
+    <reportString>boarding TargetA.</reportString>
+    <!-- 中文：正在登上TargetA。 -->
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rukaya_RefuelGuestAircraft</defName>
+    <driverClass>RukayaAviation.JobDriver_RukayaRefuelGuestAircraft</driverClass>
+    <reportString>refueling TargetA.</reportString>
+    <!-- 中文：正在为TargetA加注燃料。 -->
+    <suspendable>false</suspendable>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

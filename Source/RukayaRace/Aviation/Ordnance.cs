@@ -123,7 +123,7 @@ public partial class Aircraft
     {
         CancelAttack();
         if (flybyActive) { BeginFlybyExit(); return; }
-        if (raid) { if (Heavy) BeginRaidExit(); else AirRaids.RaidPass(this); }
+        if (raid) AirRaids.RaidPass(this);
         else Loiter();
     }
     private void TargetWeapon(AttackKind kind, bool hover = false)

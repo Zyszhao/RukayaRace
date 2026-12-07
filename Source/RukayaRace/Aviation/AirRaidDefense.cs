@@ -46,15 +46,21 @@ public class PendingAirRaid : IExposable
     public bool heavy, intercepted;
     public int arrivalTick, resolveTick;
     public Faction faction;
+    public bool skipStrategicIntercept;
+    public int entryZOffset;
+    public int preferredSide = -1;
     public void ExposeData()
     {
         Scribe_Values.Look(ref heavy, "heavy"); Scribe_Values.Look(ref intercepted, "intercepted");
         Scribe_Values.Look(ref arrivalTick, "arrivalTick"); Scribe_Values.Look(ref resolveTick, "resolveTick");
         Scribe_References.Look(ref faction, "faction");
+        Scribe_Values.Look(ref skipStrategicIntercept, "skipStrategicIntercept", false);
+        Scribe_Values.Look(ref entryZOffset, "entryZOffset", 0);
+        Scribe_Values.Look(ref preferredSide, "preferredSide", -1);
     }
     public bool TryIntercept(Map map)
     {
-        if (intercepted || faction == null || !faction.HostileTo(Faction.OfPlayer)) return false;
+        if (skipStrategicIntercept || intercepted || faction == null || !faction.HostileTo(Faction.OfPlayer)) return false;
         if (!AirDefenseBridge.TryLaunchStrategicInterceptor(map, out resolveTick)) return false;
         intercepted = true; return true;
     }
@@ -69,10 +75,19 @@ public partial class AirportMap
     private readonly List<Aircraft> suppressibleTargets = new();
     private static ThingDef cachedAirInterceptorProjectileDef;
 
-    public void QueueRaid(bool heavy, int arrivalTick, Faction faction)
+    public void QueueRaid(bool heavy, int arrivalTick, Faction faction, bool skipStrategicIntercept = false, int entryZOffset = 0, int preferredSide = -1)
     {
-        var raid = new PendingAirRaid { heavy = heavy, arrivalTick = arrivalTick, faction = faction };
-        pendingRaids.Add(raid); raid.TryIntercept(map);
+        var raid = new PendingAirRaid
+        {
+            heavy = heavy,
+            arrivalTick = arrivalTick,
+            faction = faction,
+            skipStrategicIntercept = skipStrategicIntercept,
+            entryZOffset = entryZOffset,
+            preferredSide = preferredSide
+        };
+        pendingRaids.Add(raid);
+        if (!skipStrategicIntercept) raid.TryIntercept(map);
     }
     private void TickAirDefense()
     {
@@ -85,7 +100,7 @@ public partial class AirportMap
             {
                 PendingAirRaid raid = pendingRaids[i];
                 // Also accept a launcher rearmed after the warning, right up to entry.
-                if (!raid.intercepted && (now % 30 == 0 || now >= raid.arrivalTick)) raid.TryIntercept(map);
+                if (!raid.skipStrategicIntercept && !raid.intercepted && (now % 30 == 0 || now >= raid.arrivalTick)) raid.TryIntercept(map);
                 if (raid.intercepted)
                 {
                     if (now < raid.resolveTick) continue;
@@ -96,7 +111,8 @@ public partial class AirportMap
                 else if (now >= raid.arrivalTick)
                 {
                     pendingRaids.RemoveAt(i);
-                    if (raid.faction != null && raid.faction.HostileTo(Faction.OfPlayer)) AirRaids.SpawnRaidUnchecked(map, raid.heavy, raid.faction);
+                    if (raid.faction != null && raid.faction.HostileTo(Faction.OfPlayer))
+                        AirRaids.SpawnRaidUnchecked(map, raid.heavy, raid.faction, raid.entryZOffset, raid.preferredSide);
                 }
             }
         }

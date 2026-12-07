@@ -10,6 +10,7 @@ namespace RukayaRace.Weapons
     {
         private static HashSet<ThingDef> accuracyBoostDefs;
         private static HashSet<ThingDef> cooldownBoostDefs;
+        private static HashSet<ThingDef> burstSpeedBoostDefs;
 
         public static HashSet<ThingDef> AccuracyBoostDefs
         {
@@ -39,10 +40,25 @@ namespace RukayaRace.Weapons
             }
         }
 
+        public static HashSet<ThingDef> BurstSpeedBoostDefs
+        {
+            get
+            {
+                if (burstSpeedBoostDefs != null)
+                {
+                    return burstSpeedBoostDefs;
+                }
+
+                Build();
+                return burstSpeedBoostDefs;
+            }
+        }
+
         private static void Build()
         {
             HashSet<ThingDef> acc = new HashSet<ThingDef>();
             HashSet<ThingDef> cd = new HashSet<ThingDef>();
+            HashSet<ThingDef> burst = new HashSet<ThingDef>();
             List<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefsListForReading;
             for (int i = 0; i < allDefs.Count; i++)
             {
@@ -62,10 +78,16 @@ namespace RukayaRace.Weapons
                 {
                     cd.Add(def);
                 }
+
+                if (props.activeTicksBetweenBurstShotsMultiplier > 0f && props.activeTicksBetweenBurstShotsMultiplier != 1f)
+                {
+                    burst.Add(def);
+                }
             }
 
             accuracyBoostDefs = acc;
             cooldownBoostDefs = cd;
+            burstSpeedBoostDefs = burst;
         }
     }
 
@@ -144,6 +166,39 @@ namespace RukayaRace.Weapons
             }
 
             __result *= multiplier;
+        }
+    }
+
+    /// <summary>
+    /// Postfix on Verb.TicksBetweenBurstShots getter: while an active-matter weapon is in active mode
+    /// with charge available and activeTicksBetweenBurstShotsMultiplier configured, scale the burst
+    /// shot interval down without mutating Verb's cached normal interval.
+    /// </summary>
+    [HarmonyPatch(typeof(Verb), nameof(Verb.TicksBetweenBurstShots), MethodType.Getter)]
+    public static class Patch_Verb_TicksBetweenBurstShots_ActiveBurstSpeed
+    {
+        public static void Postfix(Verb __instance, ref int __result)
+        {
+            ThingWithComps equipment = __instance?.EquipmentSource;
+            if (equipment == null || !RukayaSmartOverdriveDefCache.BurstSpeedBoostDefs.Contains(equipment.def))
+            {
+                return;
+            }
+
+            CompRukayaActiveMatterWeapon weaponComp =
+                equipment.GetComp<CompRukayaActiveMatterWeapon>();
+            if (weaponComp == null || !weaponComp.ActiveMode || !weaponComp.CanUseActiveModeNow())
+            {
+                return;
+            }
+
+            float multiplier = weaponComp.Props.activeTicksBetweenBurstShotsMultiplier;
+            if (multiplier <= 0f || multiplier == 1f)
+            {
+                return;
+            }
+
+            __result = Mathf.Max(1, Mathf.RoundToInt(__result * multiplier));
         }
     }
 }

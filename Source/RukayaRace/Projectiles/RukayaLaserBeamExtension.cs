@@ -15,6 +15,14 @@ namespace RukayaRace.Projectiles
         public float igniteChance = 0f;
         public float fireSize = 0.8f;
 
+        // Optional thermal focus stacking for active-matter laser rifle bursts.
+        public HediffDef thermalHediff;
+        public float thermalSeverityPerHit = 0f;
+        public float thermalBurstThreshold = 0.99f;
+        public float thermalBurstDamage = 24f;
+        public float thermalBurstArmorPenetration = 0.95f;
+        public float thermalBurstFireSize = 0.75f;
+
         public Color beamColor = new Color(1f, 0.45f, 0.24f, 1f);
         public float beamWidth = 0.16f;
         public float beamGlowWidth = 0.55f;

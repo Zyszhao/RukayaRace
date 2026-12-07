@@ -308,32 +308,6 @@ public partial class Aircraft
     }
 }
 
-// Excludes mechanoid groups when generating a Rukaya_Airborne raid, and zeroes out vanilla drop-pod
-// arrival mode weights for both Rukaya factions on surface maps so their drop raids use An-72 transports.
-[HarmonyPatch(typeof(PawnsArrivalModeWorker), nameof(PawnsArrivalModeWorker.GetSelectionWeight))]
-public static class Patch_PawnsArrivalModeWorker_GetSelectionWeight_RukayaAirborne
-{
-    private static bool IsVanillaDropPodMode(PawnsArrivalModeDef def)
-    {
-        if (def == null) return false;
-        return def.defName == "EdgeDrop"
-            || def.defName == "EdgeDropGroups"
-            || def.defName == "CenterDrop"
-            || def.defName == "RandomDrop";
-    }
-
-    [HarmonyPostfix]
-    public static void Postfix(PawnsArrivalModeWorker __instance, IncidentParms parms, ref float __result)
-    {
-        if (__result <= 0f || parms?.faction == null) return;
-        if (!RukayaAirborneUtility.IsRukayaFaction(parms.faction)) return;
-        if (!IsVanillaDropPodMode(__instance?.def)) return;
-        // On surface maps, both Rukaya factions use An-72 airborne drops instead of vanilla drop pods.
-        if (parms.target is Map map && map.Tile.Valid && map.Tile.LayerDef.isSpace) return;
-        __result = 0f;
-    }
-}
-
 public static class RukayaAirborneUtility
 {
     public const string FactionDefName = "Rukaya_DrifterAlliance";

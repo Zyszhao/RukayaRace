@@ -20,4 +20,16 @@
   <Rukaya_PhantomToxin.label>魅影毒素</Rukaya_PhantomToxin.label>
   <Rukaya_PhantomToxin.description>由魅影箭注入的侵蚀性毒素。它会削弱感官与协调能力，直到身体将其代谢排除。</Rukaya_PhantomToxin.description>
 
+  <Rukaya_BallisticMark.label>校射标记</Rukaya_BallisticMark.label>
+  <Rukaya_BallisticMark.description>该单位已被活性物质校射弹标记。友军火力能更准确地锁定其轮廓，精准射手步枪的后续命中也会直击薄弱处造成更高穿透伤害。</Rukaya_BallisticMark.description>
+
+  <Rukaya_Flashbanged.label>震撼致盲</Rukaya_Flashbanged.label>
+  <Rukaya_Flashbanged.description>受到震撼 EMP 弹筒的强光与冲击波影响而暂时致盲失神。视觉、移动与射击操控均明显受损，需片刻方能恢复。</Rukaya_Flashbanged.description>
+
+  <Rukaya_PlasmaShockSlow.label>等离子电击迟滞</Rukaya_PlasmaShockSlow.label>
+  <Rukaya_PlasmaShockSlow.description>残留的等离子电弧仍在目标体表与护具间窜动，导致肢体僵直、移动速度显著下降。</Rukaya_PlasmaShockSlow.description>
+
+  <Rukaya_LaserThermalStack.label>热聚焦灼蚀</Rukaya_LaserThermalStack.label>
+  <Rukaya_LaserThermalStack.description>持续命中的活性物质激光脉冲正在迅速加热并脆化目标表层防护。叠加层数越高，承受的所有伤害越重，叠满后将爆发一次高穿甲烧蚀伤害。</Rukaya_LaserThermalStack.description>
+
 </LanguageData>

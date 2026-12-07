@@ -9,4 +9,8 @@
   <Rukaya_LoadReplicationReservoir.verb>向此处装填活性物质</Rukaya_LoadReplicationReservoir.verb>
   <Rukaya_LoadReplicationReservoir.gerund>正在向此处装填活性物质</Rukaya_LoadReplicationReservoir.gerund>
 
+  <Rukaya_RefuelGuestAircraft.label>为迫降的卢卡娅运输机加注燃料</Rukaya_RefuelGuestAircraft.label>
+  <Rukaya_RefuelGuestAircraft.verb>加注燃料</Rukaya_RefuelGuestAircraft.verb>
+  <Rukaya_RefuelGuestAircraft.gerund>正在加注燃料</Rukaya_RefuelGuestAircraft.gerund>
+
 </LanguageData>

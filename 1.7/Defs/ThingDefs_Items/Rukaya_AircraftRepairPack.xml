@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>Rukaya_AircraftRepairPack</defName>
+    <label>aircraft emergency repair kit</label>
+    <!-- 中文：航空应急修补包 -->
+    <description>A sealed crate of hydraulic lines, control-surface actuators, and airframe patches airdropped for field repairs on a grounded Rukaya transport aircraft.</description>
+    <!-- 中文：一整箱密封封装的液压管路、舵面作动器与蒙皮修补件，专用于空投支援迫降的卢卡娅运输机进行现场抢修。 -->
+    <graphicData>
+      <texPath>Things/Item/Resource/ComponentIndustrial</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <MarketValue>60</MarketValue>
+      <Mass>6</Mass>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+</Defs>

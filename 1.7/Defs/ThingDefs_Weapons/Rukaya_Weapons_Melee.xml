@@ -1,6 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
+  <HediffDef>
+    <defName>Rukaya_ShockwaveDaze</defName>
+    <label>concussive daze</label>
+    <!-- 中文：震荡失衡 -->
+    <description>The target's footing and balance have been rattled by a concussive active-matter shockwave, sharply slowing movement for a short time.</description>
+    <!-- 中文翻译：该单位的脚步与平衡被活性物质震荡冲击波震乱，短时间内移动明显放缓。 -->
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9,0.78,0.55)</defaultLabelColor>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>240</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.35</offset>
+          </li>
+        </capMods>
+        <statFactors>
+          <MoveSpeed>0.72</MoveSpeed>
+          <MeleeDodgeChance>0.75</MeleeDodgeChance>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ToolCapacityDef>
+    <defName>Rukaya_DivingKnifePierce</defName>
+    <label>deep pierce</label>
+    <!-- 中文：深层穿刺 -->
+  </ToolCapacityDef>
+
+  <DamageDef>
+    <defName>Rukaya_DivingKnifePierce</defName>
+    <label>deep pierce</label>
+    <!-- 中文：深层穿刺 -->
+    <workerClass>RukayaRace.Weapons.DamageWorker_RukayaDivingKnife</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} has been stabbed to death.</deathMessage>
+    <!-- 中文翻译：{0} 被刺杀身亡。 -->
+    <hediff>Stab</hediff>
+    <hediffSolid>Crack</hediffSolid>
+    <impactSoundType>Slice</impactSoundType>
+    <armorCategory>Sharp</armorCategory>
+    <stabChanceOfForcedInternal>1.0</stabChanceOfForcedInternal>
+    <overkillPctToDestroyPart>0.4~1.0</overkillPctToDestroyPart>
+    <modExtensions>
+      <li Class="RukayaRace.Weapons.RukayaDivingKnifeDamageExtension">
+        <fixedBloodLossBase>0.11</fixedBloodLossBase>
+      </li>
+    </modExtensions>
+  </DamageDef>
+
+  <ManeuverDef>
+    <defName>Rukaya_DivingKnifePierce</defName>
+    <requiredCapacity>Rukaya_DivingKnifePierce</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <meleeDamageDef>Rukaya_DivingKnifePierce</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Stab_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Stab_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Stab_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Stab_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <ToolCapacityDef>
+    <defName>Rukaya_ShockwaveSmash</defName>
+    <label>shockwave smash</label>
+    <!-- 中文：震荡重砸 -->
+  </ToolCapacityDef>
+
+  <DamageDef ParentName="BluntBase">
+    <defName>Rukaya_ShockwaveSmash</defName>
+    <label>shockwave smash</label>
+    <!-- 中文：震荡重砸 -->
+    <workerClass>RukayaRace.Weapons.DamageWorker_RukayaShockwaveHammer</workerClass>
+    <modExtensions>
+      <li Class="RukayaRace.Weapons.RukayaShockwaveDamageExtension">
+        <shockwaveRadius>1.9</shockwaveRadius>
+        <shockwaveDamage>12</shockwaveDamage>
+        <shockwaveArmorPenetration>0.30</shockwaveArmorPenetration>
+        <staggerTicks>120</staggerTicks>
+        <dazeHediff>Rukaya_ShockwaveDaze</dazeHediff>
+        <dazeDurationTicks>240</dazeDurationTicks>
+        <buildingShockRadius>1.5</buildingShockRadius>
+        <buildingShockDamage>24</buildingShockDamage>
+      </li>
+    </modExtensions>
+  </DamageDef>
+
+  <ManeuverDef>
+    <defName>Rukaya_ShockwaveSmash</defName>
+    <requiredCapacity>Rukaya_ShockwaveSmash</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <meleeDamageDef>Rukaya_ShockwaveSmash</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Smash_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Smash_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Smash_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Smash_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <ToolCapacityDef>
+    <defName>Rukaya_PowerSwordSlash</defName>
+    <label>arc slash</label>
+    <!-- 中文：弧光斩击 -->
+  </ToolCapacityDef>
+
+  <ToolCapacityDef>
+    <defName>Rukaya_PowerSwordThrust</defName>
+    <label>arc thrust</label>
+    <!-- 中文：弧光突刺 -->
+  </ToolCapacityDef>
+
+  <DamageDef ParentName="CutBase">
+    <defName>Rukaya_PowerSwordSlash</defName>
+    <label>arc slash</label>
+    <!-- 中文：弧光斩击 -->
+    <workerClass>RukayaRace.Weapons.DamageWorker_RukayaPowerSwordCut</workerClass>
+    <modExtensions>
+      <li Class="RukayaRace.Weapons.RukayaPowerSwordCleaveExtension">
+        <cleaveRadius>1.85</cleaveRadius>
+        <cleaveHalfAngleDeg>72</cleaveHalfAngleDeg>
+        <cleaveDamageFraction>0.58</cleaveDamageFraction>
+        <cleaveArmorPenetration>0.95</cleaveArmorPenetration>
+        <bladeTipRadius>1.08</bladeTipRadius>
+        <slashDurationTicks>12</slashDurationTicks>
+        <slashColor>(0.45,0.88,1,1)</slashColor>
+      </li>
+    </modExtensions>
+  </DamageDef>
+
+  <DamageDef>
+    <defName>Rukaya_PowerSwordThrust</defName>
+    <label>arc thrust</label>
+    <!-- 中文：弧光突刺 -->
+    <workerClass>RukayaRace.Weapons.DamageWorker_RukayaPowerSwordStab</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} has been stabbed to death.</deathMessage>
+    <!-- 中文翻译：{0} 被刺杀身亡。 -->
+    <hediff>Stab</hediff>
+    <hediffSolid>Crack</hediffSolid>
+    <impactSoundType>Slice</impactSoundType>
+    <armorCategory>Sharp</armorCategory>
+    <stabChanceOfForcedInternal>0.6</stabChanceOfForcedInternal>
+    <overkillPctToDestroyPart>0.4~1.0</overkillPctToDestroyPart>
+    <modExtensions>
+      <li Class="RukayaRace.Weapons.RukayaPowerSwordCleaveExtension">
+        <cleaveRadius>1.85</cleaveRadius>
+        <cleaveHalfAngleDeg>72</cleaveHalfAngleDeg>
+        <cleaveDamageFraction>0.58</cleaveDamageFraction>
+        <cleaveArmorPenetration>0.95</cleaveArmorPenetration>
+        <bladeTipRadius>1.08</bladeTipRadius>
+        <slashDurationTicks>12</slashDurationTicks>
+        <slashColor>(0.45,0.88,1,1)</slashColor>
+      </li>
+    </modExtensions>
+  </DamageDef>
+
+  <ManeuverDef>
+    <defName>Rukaya_PowerSwordSlash</defName>
+    <requiredCapacity>Rukaya_PowerSwordSlash</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <meleeDamageDef>Rukaya_PowerSwordSlash</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Slash_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Slash_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Slash_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Slash_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <ManeuverDef>
+    <defName>Rukaya_PowerSwordThrust</defName>
+    <requiredCapacity>Rukaya_PowerSwordThrust</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <meleeDamageDef>Rukaya_PowerSwordThrust</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Stab_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Stab_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Stab_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Stab_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
   <ThingDef Name="Rukaya_BaseMeleeWeapon" ParentName="BaseWeapon" Abstract="True">
     <graphicData>
       <drawSize>(1.25,1.25)</drawSize>
@@ -225,24 +421,26 @@
         <capacities>
           <li>Blunt</li>
         </capacities>
-        <power>7</power>
-        <cooldownTime>2.1</cooldownTime>
+        <power>8</power>
+        <cooldownTime>1.9</cooldownTime>
       </li>
       <li>
         <label>point</label> <!-- 中文：剑尖 -->
         <capacities>
           <li>Stab</li>
         </capacities>
-        <power>15</power>
-        <cooldownTime>2.3</cooldownTime>
+        <power>17</power>
+        <cooldownTime>2.0</cooldownTime>
+        <armorPenetration>0.30</armorPenetration>
       </li>
       <li>
         <label>edge</label> <!-- 中文：剑刃 -->
         <capacities>
           <li>Cut</li>
         </capacities>
-        <power>15</power>
-        <cooldownTime>2.3</cooldownTime>
+        <power>17</power>
+        <cooldownTime>2.0</cooldownTime>
+        <armorPenetration>0.30</armorPenetration>
       </li>
     </tools>
   </ThingDef>
@@ -251,8 +449,8 @@
     <defName>Rukaya_DivingKnife</defName>
     <label>Rukaya diving knife</label>
     <!-- 中文翻译：卢卡娅潜水刀 -->
-    <description>A compact service knife carried by boarding teams and divers. Light and quick in ordinary use, it can discharge stored active matter into vicious armor-piercing thrusts.</description>
-    <!-- 中文翻译：登舰队员与潜水员随身携带的紧凑制式短刀。常规状态下轻巧迅捷，注入活性物质后能打出凶狠的穿甲突刺。 -->
+    <description>A compact service knife carried by boarding teams and divers. Light and quick in ordinary use, its active matter mode drives deep armor-piercing strikes straight into internal organs and induces immediate body-size-scaled blood loss on flesh targets.</description>
+    <!-- 中文翻译：登舰队员与潜水员随身携带的紧凑制式短刀。常规状态下轻巧迅捷，开启活性物质模式后能打出高穿甲深层突刺，直接贯穿内脏并对血肉目标造成按体型换算的固定失血。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_DivingKnife</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -317,18 +515,20 @@
           <li>
             <label>energized edge</label> <!-- 中文：充能刀刃 -->
             <capacities>
-              <li>Cut</li>
+              <li>Rukaya_DivingKnifePierce</li>
             </capacities>
-            <power>24</power>
-            <cooldownTime>1.45</cooldownTime>
+            <power>18</power>
+            <cooldownTime>1.4</cooldownTime>
+            <armorPenetration>0.48</armorPenetration>
           </li>
           <li>
             <label>energized point</label> <!-- 中文：充能刀尖 -->
             <capacities>
-              <li>Stab</li>
+              <li>Rukaya_DivingKnifePierce</li>
             </capacities>
-            <power>34</power>
-            <cooldownTime>1.55</cooldownTime>
+            <power>24</power>
+            <cooldownTime>1.5</cooldownTime>
+            <armorPenetration>0.68</armorPenetration>
           </li>
         </activeTools>
         <explosionBaseDamage>10</explosionBaseDamage>
@@ -345,8 +545,8 @@
     <defName>Rukaya_SledgeHammer</defName>
     <label>Rukaya breaching sledgehammer</label>
     <!-- 中文翻译：卢卡娅爆破锤 -->
-    <description>A reinforced breaching hammer built to smash bulkheads and heavy armor at close quarters. When energized with active matter, its weighted head delivers concussive blows that stagger and stun targets.</description>
-    <!-- 中文翻译：专为近距破门与砸击重甲打造的强化突击大锤。注入活性物质后，锤头能打出沉重的震荡打击并击晕目标。 -->
+    <description>A reinforced breaching hammer built to smash bulkheads and heavy armor at close quarters. Active matter mode supercharges its breaching blows against walls and unleashes a hostile-only kinetic shockwave on hammer strikes, battering, staggering, and dazing nearby enemies.</description>
+    <!-- 中文翻译：专为近距破门与砸击重甲打造的强化突击大锤。开启活性物质模式后不仅大幅强化破墙拆毁能力，锤头命中还会释放仅伤敌对单位的动能震荡冲击波，震伤、打断并迟滞周围敌人。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_SledgeHammer</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -375,16 +575,16 @@
         <capacities>
           <li>Poke</li>
         </capacities>
-        <power>9</power>
-        <cooldownTime>2.2</cooldownTime>
+        <power>10</power>
+        <cooldownTime>2.0</cooldownTime>
       </li>
       <li>
         <label>head</label> <!-- 中文：锤头 -->
         <capacities>
           <li>Blunt</li>
         </capacities>
-        <power>20</power>
-        <cooldownTime>2.95</cooldownTime>
+        <power>22</power>
+        <cooldownTime>2.4</cooldownTime>
       </li>
       <li>
         <label>breaching head</label> <!-- 中文：破拆锤头 -->
@@ -414,16 +614,18 @@
           <li>
             <label>energized head</label> <!-- 中文：充能锤头 -->
             <capacities>
-              <li>Blunt</li>
+              <li>Rukaya_ShockwaveSmash</li>
             </capacities>
-            <power>35</power>
+            <power>34</power>
             <cooldownTime>2.75</cooldownTime>
-            <extraMeleeDamages>
-              <li>
-                <def>Stun</def>
-                <amount>10</amount>
-              </li>
-            </extraMeleeDamages>
+          </li>
+          <li>
+            <label>energized breaching head</label> <!-- 中文：充能破拆锤头 -->
+            <capacities>
+              <li>Demolish</li>
+            </capacities>
+            <power>9.5</power>
+            <cooldownTime>1</cooldownTime>
           </li>
         </activeTools>
         <explosionBaseDamage>12</explosionBaseDamage>
@@ -528,8 +730,8 @@
     <defName>Rukaya_PowerSword</defName>
     <label>Rukaya power sword</label>
     <!-- 中文翻译：卢卡娅动力剑 -->
-    <description>A high-grade Rukaya military sword built around an active-matter edge emitter. Balanced and dependable unpowered, energizing the blade turns it into a scorching armor-shearing weapon at high charge cost.</description>
-    <!-- 中文翻译：以活性物质刃缘组件打造的高阶卢卡娅军用长剑。常规状态下平衡可靠；激活充能后，剑刃可附带灼热高穿斩击，但耗能极高。 -->
+    <description>A high-grade Rukaya military sword built around an active-matter edge emitter. Balanced and dependable unpowered, active matter mode ignites a scorching armor-shearing arc from the blade tip that sweeps across a forward fan, cleaving adjacent hostiles with every strike.</description>
+    <!-- 中文翻译：以活性物质刃缘组件打造的高阶卢卡娅军用长剑。常规状态下平衡可靠；开启活性物质模式后，剑尖会扫出灼热高穿的电弧斩光，对前方扇形范围内的敌对目标造成顺劈打击。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_PowerSword</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -551,8 +753,8 @@
         <capacities>
           <li>Blunt</li>
         </capacities>
-        <power>8</power>
-        <cooldownTime>2.0</cooldownTime>
+        <power>9</power>
+        <cooldownTime>1.9</cooldownTime>
       </li>
       <li>
         <label>edge</label>
@@ -560,8 +762,8 @@
         <capacities>
           <li>Cut</li>
         </capacities>
-        <power>22</power>
-        <cooldownTime>2.25</cooldownTime>
+        <power>24</power>
+        <cooldownTime>2.0</cooldownTime>
         <armorPenetration>0.65</armorPenetration>
       </li>
       <li>
@@ -570,8 +772,8 @@
         <capacities>
           <li>Stab</li>
         </capacities>
-        <power>22</power>
-        <cooldownTime>2.2</cooldownTime>
+        <power>24</power>
+        <cooldownTime>2.0</cooldownTime>
         <armorPenetration>0.65</armorPenetration>
       </li>
     </tools>
@@ -596,7 +798,7 @@
             <label>energized edge</label>
             <!-- 中文：充能剑刃 -->
             <capacities>
-              <li>Cut</li>
+              <li>Rukaya_PowerSwordSlash</li>
             </capacities>
             <power>28</power>
             <cooldownTime>1.95</cooldownTime>
@@ -613,7 +815,7 @@
             <label>energized point</label>
             <!-- 中文：充能剑尖 -->
             <capacities>
-              <li>Stab</li>
+              <li>Rukaya_PowerSwordThrust</li>
             </capacities>
             <power>28</power>
             <cooldownTime>1.95</cooldownTime>

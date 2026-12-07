@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rukaya_DivingKnifePierce.label>深层穿刺</Rukaya_DivingKnifePierce.label>
+  <Rukaya_DivingKnifePierce.deathMessage>{0} 被刺杀身亡。</Rukaya_DivingKnifePierce.deathMessage>
+  <Rukaya_ShockwaveSmash.label>震荡重砸</Rukaya_ShockwaveSmash.label>
+  <Rukaya_PowerSwordSlash.label>弧光斩击</Rukaya_PowerSwordSlash.label>
+  <Rukaya_PowerSwordThrust.label>弧光突刺</Rukaya_PowerSwordThrust.label>
+  <Rukaya_PowerSwordThrust.deathMessage>{0} 被刺杀身亡。</Rukaya_PowerSwordThrust.deathMessage>
+  <Rukaya_TandemHEAT.label>串联聚能穿甲射流</Rukaya_TandemHEAT.label>
+  <Rukaya_BreachingHESH.label>碎甲破障爆轰</Rukaya_BreachingHESH.label>
+
+</LanguageData>

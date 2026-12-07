@@ -60,12 +60,27 @@ namespace RukayaRace.Weapons
         {
             CompProperties_RukayaActiveMatterWeapon props =
                 dinfo.Weapon?.GetCompProperties<CompProperties_RukayaActiveMatterWeapon>();
-            if (props != null && props.headshotChance > 0f && Rand.Chance(props.headshotChance))
+            if (props != null)
             {
-                BodyPartRecord headPart = RukayaSmartTargetingUtility.PickHeadRegionPart(pawn, dinfo.Def);
-                if (headPart != null)
+                float chance = props.headshotChance;
+                if (props.activeHeadshotChance >= 0f
+                    && dinfo.Instigator is Pawn shooter
+                    && shooter.equipment?.Primary?.def == dinfo.Weapon)
                 {
-                    return headPart;
+                    CompRukayaActiveMatterWeapon comp = shooter.equipment.Primary.GetComp<CompRukayaActiveMatterWeapon>();
+                    if (comp != null && comp.ActiveMode)
+                    {
+                        chance = props.activeHeadshotChance;
+                    }
+                }
+
+                if (chance > 0f && Rand.Chance(chance))
+                {
+                    BodyPartRecord headPart = RukayaSmartTargetingUtility.PickHeadRegionPart(pawn, dinfo.Def);
+                    if (headPart != null)
+                    {
+                        return headPart;
+                    }
                 }
             }
 

@@ -5,168 +5,255 @@ using Verse;
 
 namespace RukayaRace.Projectiles
 {
-    public class Projectile_RukayaPlasmaRailgunCharged : Projectile_RukayaExplosivePlasma
+    /// <summary>
+    /// Charged active-matter projectile for Rukaya_PlasmaRailgun.
+    /// Fires an instant blue-white rail pulse, pierces up to N hostile targets along the line
+    /// (extending past the main impact), triggers a compact plasma AoE at impact, and leaves a
+    /// persistent hostile-only plasma-flame damage trail starting safely in front of the shooter.
+    /// </summary>
+    public class Projectile_RukayaPlasmaRailgunCharged : Projectile_RukayaMechPlasmaPulse
     {
-        private static readonly HashSet<IntVec3> TrailCells = new HashSet<IntVec3>();
-        private static readonly List<IntVec3> ExplosionCenters = new List<IntVec3>();
+        private RukayaPlasmaRailgunProjectileExtension cachedRailExtension;
 
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
-            if (!blockedByShield && this.Map != null)
+            Map map = this.Map;
+            IntVec3 impactCell = this.Position;
+            Vector3 impactPos = this.ExactPosition;
+            Vector3 shotOrigin = this.origin;
+
+            if (!blockedByShield && map != null && impactCell.InBounds(map))
             {
-                this.ApplyRailExplosionTrail(this.Map);
+                RukayaPlasmaRailgunProjectileExtension ext = this.RailExtension;
+                Vector3 flatOrigin = shotOrigin.Yto0();
+                Vector3 flatImpact = impactPos.Yto0();
+                Vector3 delta = flatImpact - flatOrigin;
+                float distToImpact = delta.magnitude;
+
+                if (distToImpact > 0.05f)
+                {
+                    Vector3 dir = delta / distToImpact;
+                    Vector3 extendedEnd = flatImpact + dir * Mathf.Max(0f, ext.pierceExtensionCells);
+
+                    // 1. Line piercing (hostile pawns only, safely in front of shooter).
+                    this.ApplyLinePiercing(map, flatOrigin, dir, distToImpact + Mathf.Max(0f, ext.pierceExtensionCells), hitThing, ext);
+
+                    // 2. Persistent hostile-only flame-particle trail starting safely in front of shooter.
+                    this.SpawnDamageTrail(map, flatOrigin, dir, extendedEnd, ext);
+                }
+
+                // 3. Compact plasma AoE at the impact cell.
+                if (ext.impactAoERadius > 0f && ext.impactAoEDamage > 0)
+                {
+                    RukayaPlasmaProjectileUtility.ThrowImpactFlash(impactPos, map, ext.impactAoERadius + 0.6f);
+                    GenExplosion.DoExplosion(
+                        impactCell,
+                        map,
+                        ext.impactAoERadius,
+                        ext.impactAoEDamageDef ?? DamageDefOf.Burn,
+                        this.launcher,
+                        ext.impactAoEDamage,
+                        ext.impactAoEArmorPenetration,
+                        ext.impactAoESound,
+                        this.equipmentDef,
+                        this.def,
+                        this.intendedTarget.Thing,
+                        doVisualEffects: false);
+                }
             }
 
             base.Impact(hitThing, blockedByShield);
         }
 
-        public override int DamageAmount
+        private void ApplyLinePiercing(
+            Map map,
+            Vector3 flatOrigin,
+            Vector3 dir,
+            float maxDist,
+            Thing primaryHitThing,
+            RukayaPlasmaRailgunProjectileExtension ext)
         {
-            get
-            {
-                return base.DamageAmount + this.Extension.mainExplosionDamageBonus;
-            }
-        }
-
-        protected override void Explode()
-        {
-            Map map = this.Map;
-            this.Destroy(DestroyMode.Vanish);
-            if (map == null)
+            if (ext.maxPierceTargets <= 0)
             {
                 return;
             }
 
-            if (this.def.projectile.explosionEffect != null)
+            Pawn launcherPawn = this.launcher as Pawn;
+            Faction launcherFaction = this.launcher?.Faction;
+            float halfWidthSq = ext.pierceLineHalfWidth * ext.pierceLineHalfWidth;
+            List<KeyValuePair<float, Pawn>> hits = new List<KeyValuePair<float, Pawn>>();
+
+            IReadOnlyList<Pawn> allPawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < allPawns.Count; i++)
             {
-                Effecter effecter = this.def.projectile.explosionEffect.Spawn();
-                if (this.def.projectile.explosionEffectLifetimeTicks != 0)
-                {
-                    map.effecterMaintainer.AddEffecterToMaintain(effecter, this.Position.ToVector3().ToIntVec3(), this.def.projectile.explosionEffectLifetimeTicks);
-                }
-                else
-                {
-                    effecter.Trigger(new TargetInfo(this.Position, map, false), new TargetInfo(this.Position, map, false), -1);
-                    effecter.Cleanup();
-                }
-            }
-
-            GenExplosion.DoExplosion(
-                this.Position,
-                map,
-                // Keep the damage area equal to the radius shown by the projectile Def.
-                this.def.projectile.explosionRadius,
-                this.DamageDef,
-                this.launcher,
-                this.DamageAmount,
-                this.ArmorPenetration,
-                this.def.projectile.soundExplode,
-                this.equipmentDef,
-                this.def,
-                this.intendedTarget.Thing,
-                this.def.projectile.postExplosionSpawnThingDef ?? (this.def.projectile.explosionSpawnsSingleFilth ? null : this.def.projectile.filth),
-                this.def.projectile.postExplosionSpawnChance,
-                this.def.projectile.postExplosionSpawnThingCount,
-                this.def.projectile.postExplosionGasType,
-                null,
-                255,
-                this.def.projectile.applyDamageToExplosionCellsNeighbors,
-                this.def.projectile.preExplosionSpawnThingDef,
-                this.def.projectile.preExplosionSpawnChance,
-                this.def.projectile.preExplosionSpawnThingCount,
-                this.def.projectile.explosionChanceToStartFire,
-                this.def.projectile.explosionDamageFalloff,
-                this.origin.AngleToFlat(this.destination),
-                null,
-                null,
-                this.def.projectile.doExplosionVFX,
-                this.DamageDef.expolosionPropagationSpeed,
-                0f,
-                true,
-                this.def.projectile.postExplosionSpawnThingDefWater,
-                this.def.projectile.screenShakeFactor,
-                null,
-                null,
-                this.def.projectile.postExplosionSpawnSingleThingDef,
-                this.def.projectile.preExplosionSpawnSingleThingDef);
-
-            if (this.def.projectile.explosionSpawnsSingleFilth && this.def.projectile.filth != null && this.def.projectile.filthCount.TrueMax > 0 && Rand.Chance(this.def.projectile.filthChance) && !this.Position.Filled(map))
-            {
-                FilthMaker.TryMakeFilth(this.Position, map, this.def.projectile.filth, this.def.projectile.filthCount.RandomInRange, FilthSourceFlags.None, true);
-            }
-        }
-
-        private void ApplyRailExplosionTrail(Map map)
-        {
-            IntVec3 impactCell = this.Position;
-            // 方向与起点都取发射时固定下来的 origin（原版 Projectile.Launch 写入的炮口位置），
-            // 不再读 launcher 的当前坐标：机械体/载具在开火后可能立刻移动，按当前位置算会让
-            // "炮座身后"那段整个错位到别处。
-            Vector3 originFlat = this.origin.Yto0();
-            Vector3 direction = impactCell.ToVector3Shifted().Yto0() - originFlat;
-            if (direction.sqrMagnitude < 0.001f)
-            {
-                return;
-            }
-
-            direction = direction.normalized;
-            // backwardLength = **炮座身后**多少格（TestList「炮座身后 5 格起爆」），所以起点是 origin - 方向。
-            IntVec3 startCell = (originFlat - direction * this.Extension.backwardLength).ToIntVec3();
-            IntVec3 endCell = (impactCell.ToVector3Shifted() + direction * this.Extension.forwardLength).ToIntVec3();
-
-            TrailCells.Clear();
-            ExplosionCenters.Clear();
-
-            List<IntVec3> centerLine = GenSight.BresenhamCellsBetween(startCell, endCell);
-            int halfWidth = Mathf.Max(0, Mathf.RoundToInt((this.Extension.trailWidth - 1f) * 0.5f));
-            IntVec3 perpendicular = new IntVec3(-Mathf.RoundToInt(direction.z), 0, Mathf.RoundToInt(direction.x));
-            if (perpendicular == IntVec3.Zero)
-            {
-                perpendicular = new IntVec3(0, 0, 1);
-            }
-
-            for (int i = 0; i < centerLine.Count; i++)
-            {
-                IntVec3 center = centerLine[i];
-                if (!center.InBounds(map))
+                Pawn pawn = allPawns[i];
+                if (pawn == null || pawn.Dead || pawn.Destroyed || pawn == this.launcher || pawn == primaryHitThing)
                 {
                     continue;
                 }
 
-                for (int offset = -halfWidth; offset <= halfWidth; offset++)
+                if (!IsHostileTarget(pawn, launcherPawn, launcherFaction))
                 {
-                    IntVec3 cell = center + perpendicular * offset;
-                    if (cell.InBounds(map) && TrailCells.Add(cell))
-                    {
-                        ExplosionCenters.Add(cell);
-                    }
+                    continue;
+                }
+
+                Vector3 toPawn = pawn.TrueCenter().Yto0() - flatOrigin;
+                float proj = Vector3.Dot(toPawn, dir);
+                if (proj < ext.safeStartOffset || proj > maxDist)
+                {
+                    continue;
+                }
+
+                Vector3 closest = dir * proj;
+                float perpSq = (toPawn - closest).sqrMagnitude;
+                if (perpSq <= halfWidthSq)
+                {
+                    hits.Add(new KeyValuePair<float, Pawn>(proj, pawn));
                 }
             }
 
-            for (int i = 0; i < ExplosionCenters.Count; i++)
+            if (hits.Count == 0)
             {
-                IntVec3 cell = ExplosionCenters[i];
-                RukayaPlasmaProjectileUtility.ThrowImpactFlash(
-                    cell.ToVector3Shifted(),
-                    map,
-                    this.Extension.trailExplosionRadius);
-                GenExplosion.DoExplosion(
-                    cell,
-                    map,
-                    this.Extension.trailExplosionRadius,
-                    this.Extension.trailDamageDef ?? this.DamageDef,
-                    this.launcher,
-                    this.Extension.trailExplosionDamage,
+                return;
+            }
+
+            hits.Sort((a, b) => a.Key.CompareTo(b.Key));
+            int limit = Mathf.Min(ext.maxPierceTargets, hits.Count);
+            float factor = ext.pierceDamageFalloff;
+            float angle = this.ExactRotation.eulerAngles.y;
+
+            for (int i = 0; i < limit; i++)
+            {
+                Pawn target = hits[i].Value;
+                if (target.Dead || target.Destroyed)
+                {
+                    continue;
+                }
+
+                float dmg = this.DamageAmount * factor;
+                if (dmg < 1f)
+                {
+                    break;
+                }
+
+                DamageInfo dinfo = new DamageInfo(
+                    this.DamageDef,
+                    dmg,
                     this.ArmorPenetration,
-                    this.Extension.trailExplosionSound,
-                    this.equipmentDef,
-                    this.def,
-                    this.intendedTarget.Thing,
-                    doVisualEffects: false);
+                    angle,
+                    this.launcher,
+                    null,
+                    this.equipmentDef ?? this.def,
+                    DamageInfo.SourceCategory.ThingOrUnknown,
+                    target);
+                target.TakeDamage(dinfo);
+
+                if (target.Spawned && target.Map == map)
+                {
+                    RukayaPlasmaProjectileUtility.ThrowImpactFlash(target.TrueCenter(), map, 1.35f);
+                    FleckMaker.ThrowMicroSparks(target.TrueCenter(), map);
+                }
+
+                factor *= ext.pierceDamageFalloff;
             }
         }
 
-        private RukayaPlasmaRailgunProjectileExtension Extension =>
-            this.def.GetModExtension<RukayaPlasmaRailgunProjectileExtension>() ?? new RukayaPlasmaRailgunProjectileExtension();
+        private void SpawnDamageTrail(
+            Map map,
+            Vector3 flatOrigin,
+            Vector3 dir,
+            Vector3 extendedEnd,
+            RukayaPlasmaRailgunProjectileExtension ext)
+        {
+            if (ext.trailDurationTicks <= 0 || ext.trailDamageAmount <= 0f)
+            {
+                return;
+            }
+
+            Vector3 startPos = flatOrigin + dir * ext.safeStartOffset;
+            IntVec3 startCell = startPos.ToIntVec3();
+            IntVec3 endCell = extendedEnd.ToIntVec3();
+
+            // Clamp endpoints inside map bounds by stepping along the line.
+            List<IntVec3> lineCells = GenSight.BresenhamCellsBetween(startCell, endCell);
+            if (lineCells == null || lineCells.Count == 0)
+            {
+                return;
+            }
+
+            IntVec3 launcherCell = this.launcher != null ? this.launcher.Position : IntVec3.Invalid;
+            List<IntVec3> validCells = new List<IntVec3>(lineCells.Count);
+            for (int i = 0; i < lineCells.Count; i++)
+            {
+                IntVec3 cell = lineCells[i];
+                if (!cell.InBounds(map))
+                {
+                    continue;
+                }
+
+                if (launcherCell.IsValid && cell.DistanceToSquared(launcherCell) <= 2)
+                {
+                    continue;
+                }
+
+                validCells.Add(cell);
+            }
+
+            if (validCells.Count == 0)
+            {
+                return;
+            }
+
+            // Also extend the drawn beam visually to the last valid pierced cell so the player sees the full rail corridor.
+            RukayaLaserBeamExtension beamExt = this.def.GetModExtension<RukayaLaserBeamExtension>();
+            if (beamExt != null)
+            {
+                Vector3 lastWorld = validCells[validCells.Count - 1].ToVector3Shifted();
+                if ((lastWorld - this.destination).MagnitudeHorizontalSquared() > 0.5f)
+                {
+                    map.GetComponent<MapComponent_RukayaLaserLines>()?.ScheduleLaserLine(
+                        this.destination,
+                        lastWorld,
+                        beamExt.beamDurationTicks,
+                        beamExt.beamWidth * 0.78f,
+                        beamExt.beamGlowWidth * 0.78f,
+                        beamExt.beamColor,
+                        beamExt.impactGlowSize * 0.7f,
+                        beamExt.beamFadeFraction);
+                }
+            }
+
+            map.GetComponent<MapComponent_RukayaHazardZones>()?.AddZone(
+                validCells,
+                ext.trailDurationTicks,
+                ext.trailHitIntervalTicks,
+                ext.trailDamageDef ?? DamageDefOf.Burn,
+                ext.trailDamageAmount,
+                ext.trailArmorPenetration,
+                0f,
+                null,
+                0f,
+                this.launcher,
+                this.equipmentDef ?? this.def,
+                ext.trailParticleColor,
+                ext.trailSparkColor,
+                ext.trailParticleScale,
+                ext.trailParticleIntervalTicks);
+        }
+
+        private static bool IsHostileTarget(Pawn target, Pawn launcherPawn, Faction launcherFaction)
+        {
+            if (launcherPawn != null)
+            {
+                return launcherPawn.HostileTo(target);
+            }
+
+            return launcherFaction != null && target.Faction != null && launcherFaction.HostileTo(target.Faction);
+        }
+
+        private RukayaPlasmaRailgunProjectileExtension RailExtension =>
+            this.cachedRailExtension
+            ?? (this.cachedRailExtension = this.def.GetModExtension<RukayaPlasmaRailgunProjectileExtension>()
+                ?? new RukayaPlasmaRailgunProjectileExtension());
     }
 }

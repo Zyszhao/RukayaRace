@@ -9,10 +9,10 @@ namespace RukayaRace.Scenario
 {
     public class ScenPart_RukayaAirStation : ScenPart
     {
-        private CellRect generatedFootprint;
         private CellRect generatedRunwayRect;
         private bool generatedReverse;
         private HashSet<IntVec3> generatedAirfieldCells;
+        private List<IntVec3> generatedUnfogRoots;
         private RunwayZone generatedRunway;
         private ParkingPad[] generatedPads;
         private List<Thing> generatedBuildings;
@@ -114,9 +114,11 @@ namespace RukayaRace.Scenario
 
             MapGenerator.PlayerStartSpot = root + spec.Start;
             if (!MapGenerator.PlayerStartSpot.Standable(map)) MapGenerator.PlayerStartSpot = CellFinder.RandomSpawnCellForPawnNear(map.Center, map);
-            MapGenerator.rootsToUnfog.Add(MapGenerator.PlayerStartSpot);
+            generatedUnfogRoots = CollectUnfogRoots(map, root, spec);
+            foreach (IntVec3 cell in generatedUnfogRoots)
+                if (!MapGenerator.rootsToUnfog.Contains(cell))
+                    MapGenerator.rootsToUnfog.Add(cell);
             generatedMap = map;
-            generatedFootprint = footprint;
             MapGenerator.UsedRects.Add(footprint);
             foreach (IntVec3 cell in structure) map.areaManager.Home[root + cell] = true;
             foreach (Thing thing in generatedBuildings.Where(t => t.Spawned))
@@ -130,8 +132,6 @@ namespace RukayaRace.Scenario
         {
             base.PostMapGenerate(map);
             if (map != generatedMap) return;
-            foreach (IntVec3 cell in generatedFootprint.ExpandedBy(4).Cells)
-                if (cell.InBounds(map)) map.fogGrid.Unfog(cell);
 
             foreach (IntVec3 cell in generatedAirfieldCells)
             {
@@ -150,6 +150,23 @@ namespace RukayaRace.Scenario
                 map.terrainGrid.SetTerrain(cell, TerrainDefOf.Concrete);
             RestoreRunway(map);
 
+            if (generatedUnfogRoots != null)
+            {
+                foreach (IntVec3 cell in generatedUnfogRoots)
+                {
+                    if (!cell.InBounds(map) || !map.fogGrid.IsFogged(cell)) continue;
+                    Building edifice = cell.GetEdifice(map);
+                    if (edifice != null && edifice.def.MakeFog) continue;
+                    FloodFillerFog.FloodUnfog(cell, map);
+                }
+            }
+            foreach (Thing thing in generatedBuildings.Where(t => t.Spawned))
+            {
+                foreach (IntVec3 cell in thing.OccupiedRect().Cells)
+                    if (cell.InBounds(map) && map.fogGrid.IsFogged(cell))
+                        map.fogGrid.Unfog(cell);
+            }
+
             map.powerNetManager.UpdatePowerNetsAndConnections_First();
             foreach (Thing thing in generatedBuildings.Where(t => t.Spawned))
             {
@@ -164,8 +181,34 @@ namespace RukayaRace.Scenario
             generatedMap = null;
             generatedRunway = null;
             generatedAirfieldCells = null;
+            generatedUnfogRoots = null;
             generatedPads = null;
             generatedBuildings = null;
+        }
+
+        private List<IntVec3> CollectUnfogRoots(Map map, IntVec3 root, StationSpec spec)
+        {
+            var roots = new List<IntVec3>();
+            var seen = new HashSet<IntVec3>();
+            void TryAdd(IntVec3 cell)
+            {
+                if (!cell.InBounds(map) || !seen.Add(cell)) return;
+                Building edifice = cell.GetEdifice(map);
+                if (edifice != null && edifice.def.MakeFog) return;
+                roots.Add(cell);
+            }
+
+            TryAdd(MapGenerator.PlayerStartSpot);
+            foreach (Thing thing in generatedBuildings)
+            {
+                if (!thing.Spawned || thing is not Building_Door) continue;
+                foreach (IntVec3 adj in GenAdj.CellsAdjacentCardinal(thing))
+                    TryAdd(adj);
+            }
+            TryAdd(generatedRunwayRect.CenterCell);
+            TryAdd(root + spec.Primary);
+            TryAdd(root + spec.Secondary);
+            return roots;
         }
 
         private void RestoreRunway(Map map)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_GuestRepairAircraft.reportString>正在检修TargetA。</Rukaya_GuestRepairAircraft.reportString>
+  <Rukaya_GuestBoardAircraft.reportString>正在登上TargetA。</Rukaya_GuestBoardAircraft.reportString>
+  <Rukaya_RefuelGuestAircraft.reportString>正在为TargetA加注燃料。</Rukaya_RefuelGuestAircraft.reportString>
+</LanguageData>

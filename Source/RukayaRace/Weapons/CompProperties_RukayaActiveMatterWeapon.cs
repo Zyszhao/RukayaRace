@@ -37,6 +37,9 @@ namespace RukayaRace.Weapons
         // Chance (0..1) that a landed shot from this weapon is forced to resolve on a head-region part. 0 disables.
         // 命中判定强制打头概率（0..1）；0 表示关闭。
         public float headshotChance = 0f;
+        // Optional override headshot chance while active matter mode is on. Negative keeps headshotChance.
+        // 活性物质模式开启时的强制打头概率覆盖值；负数表示沿用 headshotChance。
+        public float activeHeadshotChance = -1f;
         // Extra multiplier applied to the equipment accuracy factor while active matter mode is on (and charge available). 1 disables.
         // 活性物质模式开启时的武器精度增益系数；1 表示关闭。
         public float activeAccuracyFactor = 1f;
@@ -49,6 +52,9 @@ namespace RukayaRace.Weapons
         // Effective range multiplier while active matter mode is on (and charge available).
         // 活性物质模式开启时的有效射程系数。
         public float activeRangeMultiplier = 1f;
+        // Multiplier applied to TicksBetweenBurstShots while active matter mode is on. Values below 1 speed up burst fire rate.
+        // 活性物质模式开启时的连发间隔系数；小于 1 提升点射射速。
+        public float activeTicksBetweenBurstShotsMultiplier = 1f;
         public bool allowPlayerGizmo = true;
         public bool allowAutoReload = true;
         public bool autoReloadPlayerOnly = true;

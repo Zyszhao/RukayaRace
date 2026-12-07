@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_ImmediateAttackAirSupport.label>空中支援突袭</Rukaya_ImmediateAttackAirSupport.label>
+  <Rukaya_ImmediateAttackAirSupport.letterLabelEnemy>袭击</Rukaya_ImmediateAttackAirSupport.letterLabelEnemy>
+  <Rukaya_ImmediateAttackAirSupport.arrivalTextEnemy>他们正在立即发起进攻。\n\n看上去这次袭击带有空中支援单位。</Rukaya_ImmediateAttackAirSupport.arrivalTextEnemy>
+  <Rukaya_ImmediateAttackAirSupport.letterLabelFriendly>友军</Rukaya_ImmediateAttackAirSupport.letterLabelFriendly>
+  <Rukaya_ImmediateAttackAirSupport.arrivalTextFriendly>他们正在立即前来支援你。</Rukaya_ImmediateAttackAirSupport.arrivalTextFriendly>
+</LanguageData>

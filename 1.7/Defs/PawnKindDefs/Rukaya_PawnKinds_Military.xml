@@ -695,16 +695,16 @@
     </skills>
   </PawnKindDef>
 
-  <!-- 正规军狙击手：T3 越级岗位，等离子狙击枪，每队至多一名 -->
+  <!-- 正规军狙击手：T2 精确射手步枪，更高射击技能，每队至多一名 -->
   <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
     <defName>Rukaya_RegularSniper</defName>
     <label>Rukaya regular sniper</label>
     <!-- 中文：卢卡娅正规军狙击手 -->
     <combatPower>135</combatPower>
     <maxPerGroup>1</maxPerGroup>
-    <weaponMoney>1500~3000</weaponMoney>
+    <weaponMoney>400~1500</weaponMoney>
     <weaponTags>
-      <li>Rukaya_T3_Sniper</li>
+      <li>Rukaya_T2_Marksman</li>
     </weaponTags>
     <apparelMoney>2000~3500</apparelMoney>
     <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）

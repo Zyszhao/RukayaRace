@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Acceptance requirements -->
+  <Rukaya_EmergencyTransport_Req_NoMap>Target colony map is unavailable.</Rukaya_EmergencyTransport_Req_NoMap>
+  <Rukaya_EmergencyTransport_Req_NoRunway>Requires a transport-capable runway zone (at least {0}x{1}).</Rukaya_EmergencyTransport_Req_NoRunway>
+  <Rukaya_EmergencyTransport_Req_RunwayReserved>Runway is currently reserved by another aircraft.</Rukaya_EmergencyTransport_Req_RunwayReserved>
+  <Rukaya_EmergencyTransport_Req_RunwayNotRect>Runway must be a complete rectangle (at least {0}x{1}).</Rukaya_EmergencyTransport_Req_RunwayNotRect>
+  <Rukaya_EmergencyTransport_Req_RunwayTooSmall>Runway is too small; transport aircraft require at least {0}x{1}.</Rukaya_EmergencyTransport_Req_RunwayTooSmall>
+  <Rukaya_EmergencyTransport_Req_RunwayMargin>Runway endpoints must be at least 16 cells from the map edge.</Rukaya_EmergencyTransport_Req_RunwayMargin>
+  <Rukaya_EmergencyTransport_Req_RunwayBlocked>Runway blocked: {0}</Rukaya_EmergencyTransport_Req_RunwayBlocked>
+  <Rukaya_EmergencyTransport_Req_RunwayShoulder>Runway shoulder or end clearance blocked: {0}</Rukaya_EmergencyTransport_Req_RunwayShoulder>
+  <Rukaya_EmergencyTransport_Req_NoLargePad>Requires at least one large aircraft parking pad (15x15).</Rukaya_EmergencyTransport_Req_NoLargePad>
+  <Rukaya_EmergencyTransport_Req_NoFreeLargePad>Requires at least one free large aircraft parking pad (unbound, unreserved, and clear of nearby aircraft).</Rukaya_EmergencyTransport_Req_NoFreeLargePad>
+  <Rukaya_EmergencyTransport_Req_PadBlocked>Large parking pad clearance blocked: {0}</Rukaya_EmergencyTransport_Req_PadBlocked>
+  <Rukaya_EmergencyTransport_Req_TaxiInBlocked>13-cell landing taxiway from runway to large pad is blocked: {0}</Rukaya_EmergencyTransport_Req_TaxiInBlocked>
+  <Rukaya_EmergencyTransport_Req_TaxiInNoPath>No 13-cell taxi route from runway landing end to a free large parking pad.</Rukaya_EmergencyTransport_Req_TaxiInNoPath>
+  <Rukaya_EmergencyTransport_Req_TaxiOutBlocked>13-cell takeoff taxiway from large pad to runway is blocked: {0}</Rukaya_EmergencyTransport_Req_TaxiOutBlocked>
+  <Rukaya_EmergencyTransport_Req_TaxiOutNoPath>No 13-cell taxi route from the free large parking pad to runway takeoff start.</Rukaya_EmergencyTransport_Req_TaxiOutNoPath>
+  <Rukaya_EmergencyTransport_Req_Generic>Requires a valid transport runway (at least 13x54), a free large parking pad (15x15), and clear taxiways.</Rukaya_EmergencyTransport_Req_Generic>
+  <Rukaya_EmergencyTransport_Req_AlreadyActive>This colony is already hosting an emergency transport aircraft.</Rukaya_EmergencyTransport_Req_AlreadyActive>
+  <Rukaya_EmergencyTransport_Req_FactionGone>The requesting faction no longer exists.</Rukaya_EmergencyTransport_Req_FactionGone>
+  <Rukaya_EmergencyTransport_Req_FactionHostile>Must be at least neutral with {0}.</Rukaya_EmergencyTransport_Req_FactionHostile>
+
+  <!-- Runtime notifications and letters -->
+  <Rukaya_EmergencyTransport_ArrivalHolding>{0} cannot land yet ({1}) and is holding in airspace. It will land automatically once clear.</Rukaya_EmergencyTransport_ArrivalHolding>
+  <Rukaya_EmergencyTransport_RepairDone>Field repairs on {0} are complete.</Rukaya_EmergencyTransport_RepairDone>
+  <Rukaya_EmergencyTransport_RefuelDone>{0} has received enough chemfuel for departure.</Rukaya_EmergencyTransport_RefuelDone>
+  <Rukaya_EmergencyTransport_Boarding>Repairs and refueling on {0} are complete. The crew is boarding for takeoff.</Rukaya_EmergencyTransport_Boarding>
+  <Rukaya_EmergencyTransport_TaxiingOut>{0} has boarded its crew and is taxiing to the runway for takeoff.</Rukaya_EmergencyTransport_TaxiingOut>
+  <Rukaya_EmergencyTransport_TakeoffBlocked>{0} cannot take off ({1}). Clear the obstruction and it will depart automatically.</Rukaya_EmergencyTransport_TakeoffBlocked>
+
+  <Rukaya_EmergencyTransport_ArrivingLabel>Emergency transport approaching</Rukaya_EmergencyTransport_ArrivingLabel>
+  <Rukaya_EmergencyTransport_ArrivingText>The damaged transport aircraft from {0} has entered {1} airspace and is lining up for an emergency landing.</Rukaya_EmergencyTransport_ArrivingText>
+  <Rukaya_EmergencyTransport_LandedLabel>Emergency transport parked</Rukaya_EmergencyTransport_LandedLabel>
+  <Rukaya_EmergencyTransport_LandedText>The {0} transport aircraft has taxied onto your large parking pad, and its crew has disembarked to assess the damage.\n\n{0} will airdrop emergency repair kits in about {1} so the mechanics can repair the aircraft themselves. Meanwhile, have your colonists supply chemfuel up to {2} fuel and keep the runway clear for departure.</Rukaya_EmergencyTransport_LandedText>
+  <Rukaya_EmergencyTransport_LandedAmbushNote>Alert: Pursuing forces from {0} are expected to arrive in about {1} to destroy the grounded transport. Prepare your defenses!</Rukaya_EmergencyTransport_LandedAmbushNote>
+  <Rukaya_EmergencyTransport_SupplyDropLabel>Repair kits airdropped</Rukaya_EmergencyTransport_SupplyDropLabel>
+  <Rukaya_EmergencyTransport_SupplyDropText>{0} has airdropped {1} aircraft emergency repair kits near the pad. The transport's mechanics will haul and install them automatically.</Rukaya_EmergencyTransport_SupplyDropText>
+  <Rukaya_EmergencyTransport_ResupplyLabel>Replacement repair kits airdropped</Rukaya_EmergencyTransport_ResupplyLabel>
+  <Rukaya_EmergencyTransport_ResupplyText>Because previous repair kits were lost or destroyed, {0} has airdropped {1} replacement aircraft emergency repair kits.</Rukaya_EmergencyTransport_ResupplyText>
+  <Rukaya_EmergencyTransport_RaidLabel>Pursuit raid: {0}</Rukaya_EmergencyTransport_RaidLabel>
+  <Rukaya_EmergencyTransport_RaidText>{0} from {1} have tracked the damaged transport to your base and are moving in to destroy the {2} aircraft on the ground. Protect it until repairs and takeoff are complete!</Rukaya_EmergencyTransport_RaidText>
+
+  <!-- Inspect string and float menus -->
+  <Rukaya_EmergencyTransport_Inspect_Approaching>Emergency mission: approaching for landing</Rukaya_EmergencyTransport_Inspect_Approaching>
+  <Rukaya_EmergencyTransport_Inspect_Departing>Emergency mission: taking off and departing</Rukaya_EmergencyTransport_Inspect_Departing>
+  <Rukaya_EmergencyTransport_Inspect_Boarding>Emergency mission: serviced, crew boarding</Rukaya_EmergencyTransport_Inspect_Boarding>
+  <Rukaya_EmergencyTransport_Inspect_WaitingSupply>Repairs: awaiting repair kit drop ({0}/{1})</Rukaya_EmergencyTransport_Inspect_WaitingSupply>
+  <Rukaya_EmergencyTransport_Inspect_Repairing>Repairs: crew repairing ({0}/{1})</Rukaya_EmergencyTransport_Inspect_Repairing>
+  <Rukaya_EmergencyTransport_Inspect_Repaired>Repairs: complete</Rukaya_EmergencyTransport_Inspect_Repaired>
+  <Rukaya_EmergencyTransport_Inspect_FuelNeeded>Departure fuel: {0}/{1} (needs chemfuel from colony)</Rukaya_EmergencyTransport_Inspect_FuelNeeded>
+  <Rukaya_EmergencyTransport_Inspect_FuelReady>Departure fuel: {0}/{1} (ready)</Rukaya_EmergencyTransport_Inspect_FuelReady>
+
+  <Rukaya_EmergencyTransport_FloatRefuel>Refuel {0} with chemfuel</Rukaya_EmergencyTransport_FloatRefuel>
+  <Rukaya_EmergencyTransport_FloatRefuelCantReach>Refuel {0} with chemfuel (cannot reach)</Rukaya_EmergencyTransport_FloatRefuelCantReach>
+  <Rukaya_EmergencyTransport_FloatRefuelNoFuel>Refuel {0} with chemfuel (no available chemfuel)</Rukaya_EmergencyTransport_FloatRefuelNoFuel>
+  <Rukaya_EmergencyTransport_FloatAssistRepair>Assist repairing {0} with repair kit</Rukaya_EmergencyTransport_FloatAssistRepair>
+
+  <!-- Quest info panel -->
+  <Rukaya_EmergencyTransport_Info_Approaching>Emergency transport entering airspace in {0}</Rukaya_EmergencyTransport_Info_Approaching>
+  <Rukaya_EmergencyTransport_Info_Landing>Emergency transport approaching to land</Rukaya_EmergencyTransport_Info_Landing>
+  <Rukaya_EmergencyTransport_Info_WaitSupply>Repair kit drop in {0} ({1} left before deadline)</Rukaya_EmergencyTransport_Info_WaitSupply>
+  <Rukaya_EmergencyTransport_Info_Servicing>Repairs {0}/{1} · Fuel {2}/{3} ({4} left before deadline)</Rukaya_EmergencyTransport_Info_Servicing>
+  <Rukaya_EmergencyTransport_Info_Departing>Emergency transport departing</Rukaya_EmergencyTransport_Info_Departing>
+  <Rukaya_EmergencyTransport_Info_Tip>The aircraft must complete repairs, refuel, and take off before the deadline expires.</Rukaya_EmergencyTransport_Info_Tip>
+</LanguageData>

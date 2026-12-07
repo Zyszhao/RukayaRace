@@ -10,4 +10,16 @@
     <solidTime>0.16</solidTime>
     <fadeOutTime>0.48</fadeOutTime>
   </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Rukaya_HazardFlameFleck</defName>
+    <graphicData>
+      <texPath>Things/Mote/FireGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.22</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+  </FleckDef>
 </Defs>

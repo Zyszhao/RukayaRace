@@ -48,16 +48,73 @@ namespace RukayaRace.Projectiles
 
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
-            if (!blockedByShield && hitThing != null && hitThing.CanEverAttachFire())
+            Map impactMap = this.Map;
+            RukayaLaserBeamExtension extension = this.def.GetModExtension<RukayaLaserBeamExtension>();
+
+            if (!blockedByShield && hitThing != null && extension != null)
             {
-                RukayaLaserBeamExtension extension = this.def.GetModExtension<RukayaLaserBeamExtension>();
-                if (extension != null && extension.igniteChance > 0f && Rand.Chance(extension.igniteChance))
+                if (extension.igniteChance > 0f && hitThing.CanEverAttachFire() && Rand.Chance(extension.igniteChance))
                 {
                     hitThing.TryAttachFire(extension.fireSize, this.launcher);
                 }
             }
 
             base.Impact(hitThing, blockedByShield);
+
+            if (!blockedByShield && extension != null && extension.thermalHediff != null && extension.thermalSeverityPerHit > 0f
+                && hitThing is Pawn targetPawn && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.health != null)
+            {
+                this.ApplyThermalStack(targetPawn, impactMap, extension);
+            }
+        }
+
+        private void ApplyThermalStack(Pawn targetPawn, Map map, RukayaLaserBeamExtension extension)
+        {
+            Hediff existing = targetPawn.health.hediffSet?.GetFirstHediffOfDef(extension.thermalHediff);
+            if (existing == null)
+            {
+                existing = HediffMaker.MakeHediff(extension.thermalHediff, targetPawn);
+                existing.Severity = extension.thermalSeverityPerHit;
+                targetPawn.health.AddHediff(existing);
+            }
+            else
+            {
+                float maxSev = extension.thermalHediff.maxSeverity > 0f ? extension.thermalHediff.maxSeverity : 1f;
+                existing.Severity = Mathf.Min(maxSev, existing.Severity + extension.thermalSeverityPerHit);
+                RukayaRace.Weapons.HediffComp_RukayaSuppression comp =
+                    existing.TryGetComp<RukayaRace.Weapons.HediffComp_RukayaSuppression>();
+                comp?.NotifyRefreshed();
+            }
+
+            if (existing.Severity >= extension.thermalBurstThreshold && extension.thermalBurstDamage > 0f)
+            {
+                existing.Severity = 0.2f;
+                DamageInfo burstInfo = new DamageInfo(
+                    DamageDefOf.Burn,
+                    extension.thermalBurstDamage,
+                    extension.thermalBurstArmorPenetration,
+                    this.ExactRotation.eulerAngles.y,
+                    this.launcher,
+                    null,
+                    this.equipmentDef ?? this.def,
+                    DamageInfo.SourceCategory.ThingOrUnknown,
+                    targetPawn);
+                targetPawn.TakeDamage(burstInfo);
+
+                if (!targetPawn.Dead && !targetPawn.Destroyed && extension.thermalBurstFireSize > 0f && targetPawn.CanEverAttachFire())
+                {
+                    targetPawn.TryAttachFire(extension.thermalBurstFireSize, this.launcher);
+                }
+
+                if (map != null && targetPawn.Spawned && targetPawn.Map == map)
+                {
+                    Vector3 center = targetPawn.TrueCenter();
+                    FleckCreationData flash = FleckMaker.GetDataStatic(center, map, FleckDefOf.ExplosionFlash, 2.2f);
+                    flash.instanceColor = new Color(1f, 0.48f, 0.18f, 1f);
+                    map.flecks.CreateFleck(flash);
+                    FleckMaker.ThrowMicroSparks(center, map);
+                }
+            }
         }
 
         private void ScheduleLaserBeam()

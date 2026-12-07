@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 接受条件 -->
+  <Rukaya_EmergencyTransport_Req_NoMap>目标基地地图当前不可用。</Rukaya_EmergencyTransport_Req_NoMap>
+  <Rukaya_EmergencyTransport_Req_NoRunway>需要划定至少 {0}×{1} 格的运输机跑道区。</Rukaya_EmergencyTransport_Req_NoRunway>
+  <Rukaya_EmergencyTransport_Req_RunwayReserved>跑道当前已被其他飞机占用。</Rukaya_EmergencyTransport_Req_RunwayReserved>
+  <Rukaya_EmergencyTransport_Req_RunwayNotRect>跑道必须是完整矩形（至少 {0}×{1} 格）。</Rukaya_EmergencyTransport_Req_RunwayNotRect>
+  <Rukaya_EmergencyTransport_Req_RunwayTooSmall>跑道尺寸不足，运输机需要至少 {0}×{1} 格的跑道。</Rukaya_EmergencyTransport_Req_RunwayTooSmall>
+  <Rukaya_EmergencyTransport_Req_RunwayMargin>跑道端点距地图边缘不足 16 格。</Rukaya_EmergencyTransport_Req_RunwayMargin>
+  <Rukaya_EmergencyTransport_Req_RunwayBlocked>跑道存在阻挡：{0}</Rukaya_EmergencyTransport_Req_RunwayBlocked>
+  <Rukaya_EmergencyTransport_Req_RunwayShoulder>跑道肩部或端部净空不足：{0}</Rukaya_EmergencyTransport_Req_RunwayShoulder>
+  <Rukaya_EmergencyTransport_Req_NoLargePad>需要建造至少一个大型飞机停机坪（15×15）。</Rukaya_EmergencyTransport_Req_NoLargePad>
+  <Rukaya_EmergencyTransport_Req_NoFreeLargePad>需要至少一个空闲的大型飞机停机坪（未绑定、未预留且周围无停放飞机）。</Rukaya_EmergencyTransport_Req_NoFreeLargePad>
+  <Rukaya_EmergencyTransport_Req_PadBlocked>大型停机坪净空受阻：{0}</Rukaya_EmergencyTransport_Req_PadBlocked>
+  <Rukaya_EmergencyTransport_Req_TaxiInBlocked>跑道至大型停机坪的 13 格宽降落滑行通道受阻：{0}</Rukaya_EmergencyTransport_Req_TaxiInBlocked>
+  <Rukaya_EmergencyTransport_Req_TaxiInNoPath>跑道降落端至大型停机坪缺少 13 格宽滑行通道。</Rukaya_EmergencyTransport_Req_TaxiInNoPath>
+  <Rukaya_EmergencyTransport_Req_TaxiOutBlocked>大型停机坪至跑道起飞端的 13 格宽滑行通道受阻：{0}</Rukaya_EmergencyTransport_Req_TaxiOutBlocked>
+  <Rukaya_EmergencyTransport_Req_TaxiOutNoPath>大型停机坪至跑道起飞端缺少 13 格宽滑行通道。</Rukaya_EmergencyTransport_Req_TaxiOutNoPath>
+  <Rukaya_EmergencyTransport_Req_Generic>需要可用的运输机跑道（至少 13×54 格）、空闲的大型停机坪（15×15 格）及畅通的滑行通道。</Rukaya_EmergencyTransport_Req_Generic>
+  <Rukaya_EmergencyTransport_Req_AlreadyActive>本基地当前已有正在停场抢修的迫降运输机。</Rukaya_EmergencyTransport_Req_AlreadyActive>
+  <Rukaya_EmergencyTransport_Req_FactionGone>发出请求的派系已不存在。</Rukaya_EmergencyTransport_Req_FactionGone>
+  <Rukaya_EmergencyTransport_Req_FactionHostile>需要与 {0} 保持中立或盟友关系。</Rukaya_EmergencyTransport_Req_FactionHostile>
+
+  <!-- 运行态通知与信件 -->
+  <Rukaya_EmergencyTransport_ArrivalHolding>{0} 暂无法降落（{1}），正在空域盘旋等待，清除障碍后将自动进近降落。</Rukaya_EmergencyTransport_ArrivalHolding>
+  <Rukaya_EmergencyTransport_RepairDone>{0} 的机体抢修已全部完成。</Rukaya_EmergencyTransport_RepairDone>
+  <Rukaya_EmergencyTransport_RefuelDone>{0} 的返航燃料已加注完成。</Rukaya_EmergencyTransport_RefuelDone>
+  <Rukaya_EmergencyTransport_Boarding>{0} 已完成修缮与加油，机组正在登机准备起飞。</Rukaya_EmergencyTransport_Boarding>
+  <Rukaya_EmergencyTransport_TaxiingOut>{0} 已登机完毕，正在滑向跑道起飞。</Rukaya_EmergencyTransport_TaxiingOut>
+  <Rukaya_EmergencyTransport_TakeoffBlocked>{0} 起飞受阻（{1}），清除障碍后将自动起飞。</Rukaya_EmergencyTransport_TakeoffBlocked>
+
+  <Rukaya_EmergencyTransport_ArrivingLabel>迫降运输机进近</Rukaya_EmergencyTransport_ArrivingLabel>
+  <Rukaya_EmergencyTransport_ArrivingText>来自 {0} 的受损运输机已进入 {1} 空域，正在对准跑道执行迫降。</Rukaya_EmergencyTransport_ArrivingText>
+  <Rukaya_EmergencyTransport_LandedLabel>迫降运输机已停稳</Rukaya_EmergencyTransport_LandedLabel>
+  <Rukaya_EmergencyTransport_LandedText>{0} 的运输机已安全滑入大型停机坪，机务人员已下机检查受损部位。\n\n{0} 将在约 {1} 后空投航空应急修补包，由机务人员自行检修。与此同时，请让殖民者为其加注化合燃料至 {2} 单位，并保持跑道畅通以便修好后起飞。</Rukaya_EmergencyTransport_LandedText>
+  <Rukaya_EmergencyTransport_LandedAmbushNote>警戒：预计 {0} 的追击敌军将在约 {1} 后抵达并试图摧毁运输机，请做好防卫准备！</Rukaya_EmergencyTransport_LandedAmbushNote>
+  <Rukaya_EmergencyTransport_SupplyDropLabel>应急维修组件已空投</Rukaya_EmergencyTransport_SupplyDropLabel>
+  <Rukaya_EmergencyTransport_SupplyDropText>{0} 已向停机坪附近空投了 {1} 份航空应急修补包。运输机机务将自动搬运这些部件完成机体修复。</Rukaya_EmergencyTransport_SupplyDropText>
+  <Rukaya_EmergencyTransport_ResupplyLabel>补投航空修补包</Rukaya_EmergencyTransport_ResupplyLabel>
+  <Rukaya_EmergencyTransport_ResupplyText>由于此前空投的修补包受损或缺失，{0} 已向基地补投了 {1} 份航空应急修补包。</Rukaya_EmergencyTransport_ResupplyText>
+  <Rukaya_EmergencyTransport_RaidLabel>追击袭击：{0}</Rukaya_EmergencyTransport_RaidLabel>
+  <Rukaya_EmergencyTransport_RaidText>来自 {1} 的 {0} 已追踪至此！她们正冲向停在基地的 {2} 迫降运输机，企图将其就地摧毁。请务必保护运输机直到完成抢修并安全起飞！</Rukaya_EmergencyTransport_RaidText>
+
+  <!-- 检视栏与右键菜单 -->
+  <Rukaya_EmergencyTransport_Inspect_Approaching>迫降任务：正在进近降落</Rukaya_EmergencyTransport_Inspect_Approaching>
+  <Rukaya_EmergencyTransport_Inspect_Departing>迫降任务：正在起飞离场</Rukaya_EmergencyTransport_Inspect_Departing>
+  <Rukaya_EmergencyTransport_Inspect_Boarding>迫降任务：检修与加油已完成，机组登机中</Rukaya_EmergencyTransport_Inspect_Boarding>
+  <Rukaya_EmergencyTransport_Inspect_WaitingSupply>机体抢修：等待空投修补包（已完成 {0}/{1}）</Rukaya_EmergencyTransport_Inspect_WaitingSupply>
+  <Rukaya_EmergencyTransport_Inspect_Repairing>机体抢修：机务自修中（已完成 {0}/{1}）</Rukaya_EmergencyTransport_Inspect_Repairing>
+  <Rukaya_EmergencyTransport_Inspect_Repaired>机体抢修：已完成</Rukaya_EmergencyTransport_Inspect_Repaired>
+  <Rukaya_EmergencyTransport_Inspect_FuelNeeded>返航燃料：{0}/{1}（需殖民者加注化合燃料）</Rukaya_EmergencyTransport_Inspect_FuelNeeded>
+  <Rukaya_EmergencyTransport_Inspect_FuelReady>返航燃料：{0}/{1}（已就绪）</Rukaya_EmergencyTransport_Inspect_FuelReady>
+
+  <Rukaya_EmergencyTransport_FloatRefuel>为 {0} 加注化合燃料</Rukaya_EmergencyTransport_FloatRefuel>
+  <Rukaya_EmergencyTransport_FloatRefuelCantReach>为 {0} 加注化合燃料（无法到达）</Rukaya_EmergencyTransport_FloatRefuelCantReach>
+  <Rukaya_EmergencyTransport_FloatRefuelNoFuel>为 {0} 加注化合燃料（缺少可用化合燃料）</Rukaya_EmergencyTransport_FloatRefuelNoFuel>
+  <Rukaya_EmergencyTransport_FloatAssistRepair>协助安装应急修补包修复 {0}</Rukaya_EmergencyTransport_FloatAssistRepair>
+
+  <!-- 任务面板状态栏 -->
+  <Rukaya_EmergencyTransport_Info_Approaching>迫降运输机预计 {0} 后进入空域</Rukaya_EmergencyTransport_Info_Approaching>
+  <Rukaya_EmergencyTransport_Info_Landing>迫降运输机正在进近降落</Rukaya_EmergencyTransport_Info_Landing>
+  <Rukaya_EmergencyTransport_Info_WaitSupply>维修组件空投剩余：{0}（滞留期限剩余 {1}）</Rukaya_EmergencyTransport_Info_WaitSupply>
+  <Rukaya_EmergencyTransport_Info_Servicing>修缮进度 {0}/{1} · 返航燃料 {2}/{3}（滞留期限剩余 {4}）</Rukaya_EmergencyTransport_Info_Servicing>
+  <Rukaya_EmergencyTransport_Info_Departing>迫降运输机正在起飞离场</Rukaya_EmergencyTransport_Info_Departing>
+  <Rukaya_EmergencyTransport_Info_Tip>运输机需在滞留期限内完成抢修、加注返航燃料并顺利起飞离场。</Rukaya_EmergencyTransport_Info_Tip>
+</LanguageData>

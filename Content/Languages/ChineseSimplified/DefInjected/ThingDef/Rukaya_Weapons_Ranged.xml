@@ -8,14 +8,16 @@
   <Bullet_Rukaya_Rifle.label>长步枪弹</Bullet_Rukaya_Rifle.label>
   <Bullet_Rukaya_AssaultRifle.label>突击步枪弹</Bullet_Rukaya_AssaultRifle.label>
   <Bullet_Rukaya_MarksmanRifle.label>精准射手步枪弹</Bullet_Rukaya_MarksmanRifle.label>
+  <Bullet_Rukaya_MarksmanRifle_Marked.label>校射标记精准射手步枪弹</Bullet_Rukaya_MarksmanRifle_Marked.label>
   <Bullet_Rukaya_Pistol.label>制式手枪弹</Bullet_Rukaya_Pistol.label>
   <Bullet_Rukaya_Pistol_Charged.label>过载制式手枪弹</Bullet_Rukaya_Pistol_Charged.label>
   <Bullet_Rukaya_SubMachinegun.label>冲锋枪弹</Bullet_Rukaya_SubMachinegun.label>
-  <Bullet_Rukaya_SubMachinegun_Charged.label>过载冲锋枪弹</Bullet_Rukaya_SubMachinegun_Charged.label>
+  <Bullet_Rukaya_SubMachinegun_Charged.label>电弧过载冲锋枪弹</Bullet_Rukaya_SubMachinegun_Charged.label>
   <Bullet_Rukaya_Machinegun.label>轻机枪弹</Bullet_Rukaya_Machinegun.label>
   <Bullet_Rukaya_Machinegun_SuppressionIncendiary.label>压制燃烧轻机枪弹</Bullet_Rukaya_Machinegun_SuppressionIncendiary.label>
   <Bullet_Rukaya_AviationMachinegun.label>高速轻机枪弹</Bullet_Rukaya_AviationMachinegun.label>
   <Bullet_Rukaya_AviationMachinegun_SuppressionIncendiary.label>高速压制燃烧轻机枪弹</Bullet_Rukaya_AviationMachinegun_SuppressionIncendiary.label>
+  <Bullet_Rukaya_AviationMachinegun_APTracer.label>高速穿甲航空机枪弹</Bullet_Rukaya_AviationMachinegun_APTracer.label>
   <Bullet_Rukaya_SmartRevolver.label>自瞄卡宾手枪弹</Bullet_Rukaya_SmartRevolver.label>
   <Bullet_Rukaya_LaserRifle.label>激光步枪脉冲束</Bullet_Rukaya_LaserRifle.label>
   <Bullet_Rukaya_LaserRifle_Active.label>活性物质激光步枪脉冲束</Bullet_Rukaya_LaserRifle_Active.label>
@@ -24,7 +26,7 @@
   <Bullet_Rukaya_PlasmaRailgun.label>等离子轨道弹丸</Bullet_Rukaya_PlasmaRailgun.label>
   <Bullet_Rukaya_PlasmaRailgun_Charged.label>充能等离子轨道弹丸</Bullet_Rukaya_PlasmaRailgun_Charged.label>
   <Rukaya_ATGM_Projectile.label>反装甲导弹</Rukaya_ATGM_Projectile.label>
-  <Rukaya_ATGM_Projectile_Charged.label>充能反装甲导弹</Rukaya_ATGM_Projectile_Charged.label>
+  <Rukaya_ATGM_Projectile_Charged.label>充能串联反装甲导弹</Rukaya_ATGM_Projectile_Charged.label>
   <Rukaya_Rocket_Projectile.label>空爆火箭弹</Rukaya_Rocket_Projectile.label>
   <Rukaya_Rocket_AirburstFragment.label>空爆火箭破片</Rukaya_Rocket_AirburstFragment.label>
   <Rukaya_AutoCannon_FlechetteShell.label>机炮破片弹</Rukaya_AutoCannon_FlechetteShell.label>
@@ -33,12 +35,14 @@
   <Rukaya_GrenadeLauncher_ArcShockGrenade.label>电弧震击榴弹</Rukaya_GrenadeLauncher_ArcShockGrenade.label>
   <Bullet_Rukaya_AutoCannon.label>机炮炮弹</Bullet_Rukaya_AutoCannon.label>
   <Bullet_Rukaya_RecoillessGun.label>无后坐力炮弹</Bullet_Rukaya_RecoillessGun.label>
-  <Bullet_Rukaya_RecoillessGun_Active.label>活性物质无后坐力炮弹</Bullet_Rukaya_RecoillessGun_Active.label>
+  <Bullet_Rukaya_RecoillessGun_Active.label>破障碎甲无后坐力炮弹</Bullet_Rukaya_RecoillessGun_Active.label>
+  <Rukaya_Recoilless_SpallFragment.label>破障碎甲破片</Rukaya_Recoilless_SpallFragment.label>
 
   <Rukaya_SignalFlareProjectile.label>信号弹筒</Rukaya_SignalFlareProjectile.label>
   <Rukaya_SignalFlare.label>卢卡娅信号弹</Rukaya_SignalFlare.label>
   <Rukaya_GrenadePistol_IncendiaryGrenadeProjectile.label>榴弹手枪燃烧弹筒</Rukaya_GrenadePistol_IncendiaryGrenadeProjectile.label>
   <Rukaya_GrenadePistol_IncendiaryGrenade.label>榴弹手枪燃烧弹筒</Rukaya_GrenadePistol_IncendiaryGrenade.label>
+  <Rukaya_GrenadePistol_FlashEMPProjectile.label>震撼 EMP 弹筒</Rukaya_GrenadePistol_FlashEMPProjectile.label>
 
   <Rukaya_Revolver.label>卢卡娅警用左轮手枪</Rukaya_Revolver.label>
   <Rukaya_Revolver.description>一把作为最后防身手段保留下来的短枪管警用左轮。它在贴身距离内紧凑而可靠，但短枪管和简陋照门使它在自卫距离外几乎谈不上精准。</Rukaya_Revolver.description>
@@ -51,30 +55,30 @@
 
   <Rukaya_MarksmanRifle.label>卢卡娅精准射手步枪</Rukaya_MarksmanRifle.label>
   <Rukaya_MarksmanRifle.description>一把为中远距离有纪律的瞄准射击打造的半自动精准射手步枪。二连发可迅速跟进射击，同时保持出色精度与全威力打击，极限射程则逊于专用狙击步枪。
-活性物质模式下，发射燃烧精准射手步枪弹药。</Rukaya_MarksmanRifle.description>
+活性物质模式下发射校射标记弹：命中目标会挂上提升全队命中率的标记，并使后续命中已标记目标的弹丸触发高穿甲追加打击。</Rukaya_MarksmanRifle.description>
 
   <Rukaya_Pistol.label>卢卡娅制式手枪</Rukaya_Pistol.label>
   <Rukaya_Pistol.description>配发给卢卡娅正规部队的制式半自动手枪，适合近距离自卫。开启活性物质模式后射速更快、射程更远，弹头附带的神经震荡效应可迅速迟滞并放倒目标以供活捉。</Rukaya_Pistol.description>
 
   <Rukaya_GrenadePistol.label>卢卡娅榴弹手枪</Rukaya_GrenadePistol.label>
-  <Rukaya_GrenadePistol.description>采用手枪握把的紧凑型榴弹发射器，以射程与杀伤半径换取便携与操控速度。开启活性物质模式后发射燃烧弹筒，在落点泼洒燃烧燃料。</Rukaya_GrenadePistol.description>
+  <Rukaya_GrenadePistol.description>采用手枪握把的紧凑型榴弹发射器，以射程与杀伤半径换取便携与操控速度。开启活性物质模式后发射震撼 EMP 弹筒，落地即爆，既能瘫痪护盾与机械体，又能致盲并打断敌对步兵且不会引燃战场。</Rukaya_GrenadePistol.description>
 
   <Rukaya_SubMachinegun.label>卢卡娅冲锋枪</Rukaya_SubMachinegun.label>
-  <Rukaya_SubMachinegun.description>用于登舰突击与近距清场的紧凑型冲锋枪，短距指向迅捷。开启活性物质模式后点射更快更稳，附带的神经震荡弹头可在持续火力下迅速放倒并活捉目标。</Rukaya_SubMachinegun.description>
+  <Rukaya_SubMachinegun.description>用于登舰突击与近距清场的紧凑型冲锋枪，短距指向迅捷。开启活性物质模式后近距点射更快更稳，弹丸具备极强停滞力，命中时有概率向附近敌对目标跳出电弧。</Rukaya_SubMachinegun.description>
 
   <Rukaya_Machinegun.label>卢卡娅轻机枪</Rukaya_Machinegun.label>
   <Rukaya_Machinegun.description>一挺偏重持续长点射而非灵巧性的班组支援轻机枪。它沉重、喧闹、操控笨拙，但当卢卡娅线列单位需要把敌人压制在原地时，这种持续压制火力就会非常有价值。
 活性物质模式会装填压制燃烧弹。每次命中都有概率点燃目标，而落点周围的敌对单位会承受压制冲击，移动、射击精度与视觉能力都会被不断拖低，直到火力压力最终消退。</Rukaya_Machinegun.description>
 
   <Rukaya_AviationMachinegun.label>卢卡娅航空机枪</Rukaya_AviationMachinegun.label>
-  <Rukaya_AviationMachinegun.description>源自航空机载武器的重型电驱多管机枪，能以极高射速倾泻全威力弹幕，但常规供弹在持续射击时容易卡壳。开启活性物质模式后可稳定供弹避免卡壳，并改打压制燃烧弹。</Rukaya_AviationMachinegun.description>
+  <Rukaya_AviationMachinegun.description>源自航空机载武器的重型电驱多管机枪，能以极高射速倾泻全威力弹幕，但常规供弹在持续射击时容易卡壳。开启活性物质模式后可稳定供弹彻底消除卡壳，大幅提高连发射速，并改打高伤害高穿甲航空弹。</Rukaya_AviationMachinegun.description>
 
   <Rukaya_GrenadeLauncher.label>卢卡娅榴弹发射器</Rukaya_GrenadeLauncher.label>
   <Rukaya_GrenadeLauncher.description>一具供步兵班组支援使用的肩射式榴弹发射器。它过于迟缓也过于专门，无法取代步枪，但能让正规部队稳定地把爆炸火力投送到掩体后方、轻型工事和密集敌群之中。
 活性物质模式会装填电弧震击榴弹。它的搜索范围比爆炸本身更远，会在落点周围锁定至多十个敌对单位，并以火焰灼伤与强力 EMP 放电同时抽击每个目标。</Rukaya_GrenadeLauncher.description>
 
   <Rukaya_RecoillessGun.label>卢卡娅无后坐力炮</Rukaya_RecoillessGun.label>
-  <Rukaya_RecoillessGun.description>从固定炮架拆下改装为单兵携行的无后坐力炮，笨重而瞄准缓慢。常规弹药为高穿单体穿甲弹；开启活性物质模式后改打穿透更深并附带爆炸伤害的过载弹。</Rukaya_RecoillessGun.description>
+  <Rukaya_RecoillessGun.description>从固定炮架拆下改装为单兵携行的无后坐力炮，笨重而瞄准缓慢。常规弹药为高穿单体穿甲弹；开启活性物质模式后改打破障碎甲弹，能强力摧毁工事掩体并向前方锥形区域喷射高速背甲破片，杀伤掩体后方的敌人。</Rukaya_RecoillessGun.description>
 
   <Rukaya_AssaultRifleGrenade.label>卢卡娅突击步枪（榴弹）</Rukaya_AssaultRifleGrenade.label>
   <Rukaya_AssaultRifleGrenade.description>一把装有下挂信号弹投射器的标准突击步枪。它保留了普通步枪的实用作战定位，同时为使用者提供一种有限但灵活的支援手段，用来暴露隐藏威胁、照亮目标区域，并以一次性爆发把点燃的燃料泼洒到一片区域。</Rukaya_AssaultRifleGrenade.description>
@@ -95,20 +99,19 @@
   <Rukaya_AirburstRocket.description>一具为民兵火力组打造的粗犷三联发射器。它能越过掩体投射缓慢且不够精确的小型火箭齐射，以精度和装填速度换取足以驱散集群进攻者的爆压。</Rukaya_AirburstRocket.description>
 
   <Rukaya_PlasmaShotgun.label>卢卡娅等离子霰弹枪</Rukaya_PlasmaShotgun.label>
-  <Rukaya_PlasmaShotgun.description>一把围绕宽幅扩散腔构建的近距离突击等离子投射器。它能在短距离内抛出一股高密度超高温粒子流，撕开轻甲目标并压制掩体后方，但随着交战距离拉长，散布衰减也会迅速变得明显。
-未充能时，它会一次喷出三发等离子散射束；充能模式则改为单发高压射击，单发命中后会附带更强的压制冲击、更大的爆炸范围与更高的伤害。</Rukaya_PlasmaShotgun.description>
+  <Rukaya_PlasmaShotgun.description>一把围绕宽幅扩散腔构建的近距离突击等离子投射器。普通模式下一次喷出三发短距等离子散射束；开启活性物质模式则切换为单发高压爆破弹，在爆炸点留下仅伤敌对单位的持续电击力场，敌军触碰即持续受电击并大幅减速。</Rukaya_PlasmaShotgun.description>
 
   <Rukaya_PlasmaRailgun.label>卢卡娅等离子狙击枪</Rukaya_PlasmaRailgun.label>
-  <Rukaya_PlasmaRailgun.description>以磁轨超高速发射等离子包覆弹芯的远程精密步枪。射速缓慢但穿透极深，开启活性物质模式可进一步提高直击伤害与穿甲能力。</Rukaya_PlasmaRailgun.description>
+  <Rukaya_PlasmaRailgun.description>以磁轨超高速发射等离子包覆弹芯的远程精密步枪。射速缓慢但穿透极深；开启活性物质模式后发射贯穿磁轨脉冲，在落点引发小型等离子爆破、贯穿弹道上的多名敌对目标，并留下仅伤敌对单位的持续高能尾迹，触碰即持续灼伤敌人。</Rukaya_PlasmaRailgun.description>
 
   <Rukaya_LaserRifle.label>卢卡娅激光步枪</Rukaya_LaserRifle.label>
-  <Rukaya_LaserRifle.description>一把以高度准直热脉冲取代传统弹丸质量的制式长枪。在普通步兵交战距离内，它的光束几乎不会明显发散，因此对于暴露人员与轻防护目标来说，是一种非常稳定的中距离主战武器。</Rukaya_LaserRifle.description>
+  <Rukaya_LaserRifle.description>一把以高度准直热脉冲取代传统弹丸质量的制式长枪，在步兵常规交战距离内几乎不发散。开启活性物质模式后，每次命中都会为目标叠加“热聚焦”层数，持续放大其承受伤害，叠满后爆发一次高穿甲烧蚀伤害。</Rukaya_LaserRifle.description>
 
   <Rukaya_SmartRevolver.label>卢卡娅自瞄卡宾手枪</Rukaya_SmartRevolver.label>
-  <Rukaya_SmartRevolver.description>一把安装了紧凑预测瞄准组件的高端副武器。它依旧沿用左轮结构来保证可靠性，但火控辅助让它能够以反常的速度咬住目标，并在这种体量下打出异常优秀的命中精度。命中的弹丸大多会被导引向头部；灌注活性物质后，每一发都会被过载驱动，造成更高的伤害、更稳的瞄准、更快的射击循环与更远的射程。</Rukaya_SmartRevolver.description>
+  <Rukaya_SmartRevolver.description>一把装配瞬时预测火控的高端近距副武器，能够完全消除射击前摇。常规模式下具备一定锁头概率；开启活性物质模式后会大幅提升连发射速、穿甲能力与锁头概率。</Rukaya_SmartRevolver.description>
 
   <Rukaya_ATGMLauncher.label>卢卡娅肩扛导弹发射器</Rukaya_ATGMLauncher.label>
-  <Rukaya_ATGMLauncher.description>配发给反装甲小组的肩射视线制导导弹，对雷达锁定目标具备更强的穿甲威力。开启活性物质模式后发射高速充能导弹，命中时泼洒燃烧燃料并引发连锁电涌。</Rukaya_ATGMLauncher.description>
+  <Rukaya_ATGMLauncher.description>配发给反装甲小组的肩射视线制导导弹，对雷达锁定目标具备更强的穿甲威力。开启活性物质模式后发射超高速串联聚能导弹，命中瞬间先以 EMP 脉冲破除护盾，再以超高穿甲射流贯通重甲与工事，且对雷达锁定目标自动转为射后不理制导。</Rukaya_ATGMLauncher.description>
 
   <Rukaya_AutoCannon.label>卢卡娅单兵机炮</Rukaya_AutoCannon.label>
   <Rukaya_AutoCannon.description>一门为粗暴直射支援而非优雅射击打造的人携式机炮。它的每次点射都代价高昂、声势惊人，携行时也极其折磨人，但作为交换，它能用沉重炮弹撕碎坚固掩体，并压垮一切暴露在火线中的目标。</Rukaya_AutoCannon.description>

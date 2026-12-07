@@ -13,6 +13,7 @@ namespace RukayaRace.Projectiles
         public float missDeviationRadius = 2.8f;
         public float radarLockArmorPenetration = 1.35f;
         public int radarLockDamageAmount = -1;
+        public bool radarLockFireAndForget = false;
         public bool smokeBreaksGuidance = true;
         public bool requireLineOfSight = true;
         public float guidanceGlowSize = 0.5f;

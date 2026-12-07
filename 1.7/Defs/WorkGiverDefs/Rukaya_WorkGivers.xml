@@ -37,4 +37,21 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <WorkGiverDef>
+    <defName>Rukaya_RefuelGuestAircraft</defName>
+    <label>refuel visiting Rukaya transport aircraft</label>
+    <!-- 中文：为迫降的卢卡娅运输机加注燃料 -->
+    <giverClass>RukayaAviation.WorkGiver_RukayaRefuelGuestAircraft</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>140</priorityInType>
+    <verb>refuel</verb>
+    <!-- 中文：加注燃料 -->
+    <gerund>refueling</gerund>
+    <!-- 中文：正在加注燃料 -->
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
 </Defs>

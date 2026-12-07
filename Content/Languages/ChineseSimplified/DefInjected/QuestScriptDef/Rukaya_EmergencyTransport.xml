@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 机械故障迫降 -->
+  <Rukaya_EmergencyTransport_Mechanical.questNameRules.rulesStrings.0>questName-&gt;迫降运输机：[askerFaction_name]</Rukaya_EmergencyTransport_Mechanical.questNameRules.rulesStrings.0>
+  <Rukaya_EmergencyTransport_Mechanical.questNameRules.rulesStrings.1>questName-&gt;故障迫降的[askerFaction_pawnSingular]运输机</Rukaya_EmergencyTransport_Mechanical.questNameRules.rulesStrings.1>
+  <Rukaya_EmergencyTransport_Mechanical.questNameRules.rulesStrings.2>questName-&gt;[askerFaction_pawnSingular]运输机机械故障迫降</Rukaya_EmergencyTransport_Mechanical.questNameRules.rulesStrings.2>
+  <Rukaya_EmergencyTransport_Mechanical.questDescriptionRules.rulesStrings.0>questDescription-&gt;隶属于[askerFaction_name]的一架运输机在途经本空域时突发严重液压与动力故障，且剩余油料告急。[asker_nameDef]正请求在[map_definite]的机场紧急迫降。\n\n接收此请求需要基地具备一条可供运输机起降的可用跑道（至少13×54格）、一个空闲的大型飞机停机坪（15×15格），以及两者间畅通的13格宽滑行通道。\n\n运输机停稳后，机上[mechanicCount]名机务人员将下机排查故障。约[supplyDropDelay_duration]后，[askerFaction_name]会空投[repairPartsNeeded]份航空应急修补包，由机务人员自行完成抢修。你的殖民地需保障机场安全与净空，并为其加注化合燃料至[targetFuel]单位。\n\n检修与加油全部完成后，运输机将沿跑道起飞离场（须在[maxStayTicks_duration]内放飞），随后[askerFaction_name]会兑现你选定的报酬。</Rukaya_EmergencyTransport_Mechanical.questDescriptionRules.rulesStrings.0>
+  <Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.0>questSuccessLetterLabel-&gt;运输机顺利离场：[resolvedQuestName]</Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.0>
+  <Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.1>questSuccessLetterText-&gt;来自[askerFaction_name]的运输机已完成抢修与加油，并从[map_definite]安全起飞离场。[asker_nameDef]对你及时开放机场协助迫降表示诚挚感谢。</Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.1>
+  <Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.2>questDestroyedLetterLabel-&gt;运输机损毁：[resolvedQuestName]</Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.2>
+  <Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.3>questDestroyedLetterText-&gt;迫降的[askerFaction_name]运输机在离场前被彻底摧毁，你与[askerFaction_name]的关系因此恶化。\n\n任务“[resolvedQuestName]”已失败。</Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.3>
+  <Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.4>questTimeoutLetterLabel-&gt;运输机滞留超时：[resolvedQuestName]</Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.4>
+  <Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.5>questTimeoutLetterText-&gt;[askerFaction_name]的运输机未能在规定期限内完成修缮、加油并起飞，机组被迫放弃航程。\n\n任务“[resolvedQuestName]”已失败。</Rukaya_EmergencyTransport_Mechanical.questContentRules.rulesStrings.5>
+
+  <!-- 遭到地面伏击迫降 -->
+  <Rukaya_EmergencyTransport_Ambush.questNameRules.rulesStrings.0>questName-&gt;遭伏击迫降的[askerFaction_pawnSingular]运输机</Rukaya_EmergencyTransport_Ambush.questNameRules.rulesStrings.0>
+  <Rukaya_EmergencyTransport_Ambush.questNameRules.rulesStrings.1>questName-&gt;遇袭迫降：[askerFaction_name]运输机</Rukaya_EmergencyTransport_Ambush.questNameRules.rulesStrings.1>
+  <Rukaya_EmergencyTransport_Ambush.questNameRules.rulesStrings.2>questName-&gt;遭敌追击的迫降运输机</Rukaya_EmergencyTransport_Ambush.questNameRules.rulesStrings.2>
+  <Rukaya_EmergencyTransport_Ambush.questDescriptionRules.rulesStrings.0>questDescription-&gt;隶属于[askerFaction_name]的一架运输机在低空飞行时遭到[enemyFaction_name]的地面伏击，发动机与燃油管路中弹受损。[asker_nameDef]正紧急请求在[map_definite]的机场迫降抢修。\n\n接收此请求需要基地具备一条可供运输机起降的可用跑道（至少13×54格）、一个空闲的大型飞机停机坪（15×15格），以及两者间畅通的13格宽滑行通道。\n\n警告：来自[enemyFaction_name]的[enemyFaction_pawnsPlural]已经锁定了这架受损运输机的降落航迹，将在其着陆后约[raidDelay_duration]发起追击袭击，企图在地面摧毁飞机。机上将有[guardCount]名武装护卫与[mechanicCount]名机务下机协助防卫并抢修。\n\n着陆约[supplyDropDelay_duration]后，[askerFaction_name]会空投[repairPartsNeeded]份航空应急修补包，由机务人员自行抢修。请你保护好运输机、维持跑道畅通，并为其加注化合燃料至[targetFuel]单位。飞机在[maxStayTicks_duration]内顺利起飞离场后，[askerFaction_name]将给予丰厚报酬。</Rukaya_EmergencyTransport_Ambush.questDescriptionRules.rulesStrings.0>
+  <Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.0>questSuccessLetterLabel-&gt;运输机突出重围离场：[resolvedQuestName]</Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.0>
+  <Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.1>questSuccessLetterText-&gt;尽管遭到[enemyFaction_name]的追击，来自[askerFaction_name]的运输机仍在你的掩护下完成抢修与加油，并从[map_definite]安全起飞离场。[asker_nameDef]高度赞扬了你的防卫与机场保障。</Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.1>
+  <Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.2>questDestroyedLetterLabel-&gt;运输机损毁：[resolvedQuestName]</Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.2>
+  <Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.3>questDestroyedLetterText-&gt;迫降的[askerFaction_name]运输机在脱险起飞前被摧毁，你与[askerFaction_name]的关系因此恶化。\n\n任务“[resolvedQuestName]”已失败。</Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.3>
+  <Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.4>questTimeoutLetterLabel-&gt;运输机滞留超时：[resolvedQuestName]</Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.4>
+  <Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.5>questTimeoutLetterText-&gt;[askerFaction_name]的运输机未能在规定期限内完成修缮、加油并起飞，机组被迫放弃航程。\n\n任务“[resolvedQuestName]”已失败。</Rukaya_EmergencyTransport_Ambush.questContentRules.rulesStrings.5>
+</LanguageData>

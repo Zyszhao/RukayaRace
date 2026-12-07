@@ -198,11 +198,6 @@
     <!-- 中文：野外着陆点 -->
     <worldObjectClass>MapParent</worldObjectClass><texture>Rukaya/UI/Aviation/Rukaya_Landing</texture><expandingIcon>true</expandingIcon><selectable>true</selectable><canHaveFaction>true</canHaveFaction><mapGenerator>Encounter</mapGenerator>
   </WorldObjectDef>
-  <IncidentDef>
-    <defName>RAV_AirRaid</defName><label>air raid</label>
-    <!-- 中文：飞机空袭 -->
-    <workerClass>RukayaAviation.IncidentWorker_AirRaid</workerClass><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><baseChance>1</baseChance><minThreatPoints>800</minThreatPoints><earliestDay>20</earliestDay><letterDef>ThreatBig</letterDef><pointsScaleable>true</pointsScaleable>
-  </IncidentDef>
   <FleckDef ParentName="FleckBase">
     <defName>RAV_EngineJet</defName>
     <altitudeLayer>MetaOverlays</altitudeLayer><altitudeLayerIncOffset>0.05</altitudeLayerIncOffset>
