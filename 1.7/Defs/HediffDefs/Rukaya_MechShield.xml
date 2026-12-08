@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       Rukaya 护盾型机械体 · 专用 Hediff
+       - Rukaya_MechShieldProjected    ：受护盾车链接保护时的状态显示（真实数值由宿主与地图网络维护）
+       - Rukaya_MechShieldBroken       ：单盾被常规火力打爆或宿主失联后的重组冷却
+       - Rukaya_MechShieldEmpDisrupted ：个体吃 EMP 后的独立失稳冷却
+       ============================================================ -->
+
+  <HediffDef>
+    <defName>Rukaya_MechShieldProjected</defName>
+    <label>projected active-matter shield</label>
+    <!-- 中文：活性投射护盾 -->
+    <description>An individual directional energy barrier projected by a nearby Rukaya shield mechanoid. It intercepts incoming ranged and explosive attacks without obstructing outgoing fire, and breaks immediately if hit by EMP.</description>
+    <!-- 中文翻译：由附近卢卡娅护盾机械体投射的独立定向能量护盾。它可拦截来袭的远程与爆炸伤害而不阻碍向外射击，若受到EMP打击将立即崩解。 -->
+    <hediffClass>RukayaRace.Shield.Hediff_RukayaProjectedShield</hediffClass>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <defaultLabelColor>(0.45, 0.92, 1)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Rukaya_MechShieldBroken</defName>
+    <label>shield link cooldown</label>
+    <!-- 中文：护盾重组冷却 -->
+    <description>This unit's projected barrier recently collapsed and its resonance receiver is re-stabilizing. No Rukaya shield mechanoid can project a new barrier onto this unit until the cooldown expires.</description>
+    <!-- 中文翻译：该单位的投射护盾刚刚崩解，接收场正在重新稳定。冷却结束前，任何卢卡娅护盾机械体都无法再次为其建立护盾链接。 -->
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <defaultLabelColor>(1, 0.78, 0.4)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+        <leaveFreshWounds>true</leaveFreshWounds>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Rukaya_MechShieldEmpDisrupted</defName>
+    <label>shield link EMP disruption</label>
+    <!-- 中文：护盾场EMP失稳 -->
+    <description>An electromagnetic pulse disrupted the projected shield field around this unit. No Rukaya shield mechanoid can re-establish a shield link with this unit until the interference clears.</description>
+    <!-- 中文翻译：电磁脉冲扰乱了该单位周围的投射护盾场。干扰消退前，任何卢卡娅护盾机械体都无法重新与其建立护盾链接。 -->
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <defaultLabelColor>(0.72, 0.58, 1)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+        <leaveFreshWounds>true</leaveFreshWounds>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+</Defs>

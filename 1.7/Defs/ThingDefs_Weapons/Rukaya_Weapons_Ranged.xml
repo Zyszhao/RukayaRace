@@ -182,8 +182,8 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>20</damageAmountBase>
-      <armorPenetrationBase>0.38</armorPenetrationBase>
+      <damageAmountBase>18</damageAmountBase>
+      <armorPenetrationBase>0.36</armorPenetrationBase>
       <stoppingPower>1.45</stoppingPower>
       <speed>76</speed>
     </projectile>
@@ -235,8 +235,8 @@
     </modExtensions>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>20</damageAmountBase>
-      <armorPenetrationBase>0.42</armorPenetrationBase>
+      <damageAmountBase>19</damageAmountBase>
+      <armorPenetrationBase>0.44</armorPenetrationBase>
       <stoppingPower>1.55</stoppingPower>
       <speed>80</speed>
     </projectile>
@@ -313,6 +313,7 @@
         <maxChainTargets>2</maxChainTargets>
         <chainDamage>8</chainDamage>
         <chainArmorPenetration>0.25</chainArmorPenetration>
+        <chainDamageDef>Rukaya_PlasmaBurn</chainDamageDef>
         <chainEmpDamage>6</chainEmpDamage>
         <arcSegments>4</arcSegments>
         <arcJitterRadius>0.35</arcJitterRadius>
@@ -355,7 +356,7 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>13</damageAmountBase>
+      <damageAmountBase>12</damageAmountBase>
       <armorPenetrationBase>0.24</armorPenetrationBase>
       <stoppingPower>1.05</stoppingPower>
       <speed>78</speed>
@@ -432,8 +433,8 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>18</damageAmountBase>
-      <armorPenetrationBase>0.52</armorPenetrationBase>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>0.42</armorPenetrationBase>
       <stoppingPower>1.3</stoppingPower>
       <speed>92</speed>
     </projectile>
@@ -501,6 +502,23 @@
     <buildingDamageFactorImpassable>4.0</buildingDamageFactorImpassable>
   </DamageDef>
 
+  <DamageDef>
+    <defName>Rukaya_PlasmaBurn</defName>
+    <label>directed energy ablation</label>
+    <!-- 中文：高能烧蚀 -->
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} has been burned to death.</deathMessage>
+    <!-- 中文翻译：{0} 被高能光束烧蚀致死。 -->
+    <hediff>Burn</hediff>
+    <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
+    <impactSoundType>Bullet</impactSoundType>
+    <armorCategory>Sharp</armorCategory>
+    <overkillPctToDestroyPart>0~0.7</overkillPctToDestroyPart>
+    <isRanged>true</isRanged>
+    <makesAnimalsFlee>true</makesAnimalsFlee>
+  </DamageDef>
+
   <ThingDef ParentName="BaseBullet">
     <defName>Bullet_Rukaya_SmartRevolver</defName>
     <label>smart revolver round</label>
@@ -512,9 +530,9 @@
     <projectile>
       <damageDef>Rukaya_SmartShot</damageDef>
       <damageAmountBase>11</damageAmountBase>
-      <armorPenetrationBase>0.22</armorPenetrationBase>
+      <armorPenetrationBase>0.24</armorPenetrationBase>
       <stoppingPower>1.0</stoppingPower>
-      <speed>65</speed>
+      <speed>68</speed>
     </projectile>
   </ThingDef>
 
@@ -530,8 +548,8 @@
     </graphicData>
     <projectile>
       <damageDef>Rukaya_SmartShot</damageDef>
-      <damageAmountBase>15</damageAmountBase>
-      <armorPenetrationBase>0.45</armorPenetrationBase>
+      <damageAmountBase>16</damageAmountBase>
+      <armorPenetrationBase>0.48</armorPenetrationBase>
       <stoppingPower>1.25</stoppingPower>
       <speed>78</speed>
     </projectile>
@@ -558,10 +576,10 @@
       </li>
     </modExtensions>
     <projectile>
-      <damageDef>Burn</damageDef>
-      <damageAmountBase>17</damageAmountBase>
-      <armorPenetrationBase>0.46</armorPenetrationBase>
-      <stoppingPower>0.8</stoppingPower>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>16</damageAmountBase>
+      <armorPenetrationBase>0.52</armorPenetrationBase>
+      <stoppingPower>0.85</stoppingPower>
       <speed>86</speed>
     </projectile>
   </ThingDef>
@@ -593,10 +611,10 @@
       </li>
     </modExtensions>
     <projectile>
-      <damageDef>Burn</damageDef>
-      <damageAmountBase>22</damageAmountBase>
-      <armorPenetrationBase>0.65</armorPenetrationBase>
-      <stoppingPower>0.85</stoppingPower>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>0.68</armorPenetrationBase>
+      <stoppingPower>0.95</stoppingPower>
       <speed>86</speed>
     </projectile>
   </ThingDef>
@@ -622,10 +640,10 @@
       </li>
     </modExtensions>
     <projectile>
-      <damageDef>Burn</damageDef>
-      <damageAmountBase>14</damageAmountBase>
-      <armorPenetrationBase>0.24</armorPenetrationBase>
-      <stoppingPower>0.7</stoppingPower>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>0.42</armorPenetrationBase>
+      <stoppingPower>0.9</stoppingPower>
       <speed>66</speed>
     </projectile>
   </ThingDef>
@@ -648,15 +666,16 @@
         <impactGlowSize>2.1</impactGlowSize>
         <glowColor>(0.55,1,1,1)</glowColor>
         <glowIntervalTicks>0</glowIntervalTicks>
-        <directDamage>6</directDamage>
-        <directArmorPenetration>0.24</directArmorPenetration>
-        <directDamageDef>Burn</directDamageDef>
+        <directDamage>12</directDamage>
+        <directArmorPenetration>0.56</directArmorPenetration>
+        <directDamageDef>Rukaya_PlasmaBurn</directDamageDef>
         <zoneRadius>2.2</zoneRadius>
         <zoneDurationTicks>270</zoneDurationTicks>
         <zoneHitIntervalTicks>24</zoneHitIntervalTicks>
-        <zoneDamageAmount>7</zoneDamageAmount>
-        <zoneArmorPenetration>0.30</zoneArmorPenetration>
-        <zoneEmpDamage>8</zoneEmpDamage>
+        <zoneDamageAmount>9</zoneDamageAmount>
+        <zoneArmorPenetration>0.48</zoneArmorPenetration>
+        <zoneDamageDef>Rukaya_PlasmaBurn</zoneDamageDef>
+        <zoneEmpDamage>10</zoneEmpDamage>
         <slowHediff>Rukaya_PlasmaShockSlow</slowHediff>
         <slowSeverityPerHit>0.45</slowSeverityPerHit>
         <zoneParticleColor>(0.42,0.72,1,0.92)</zoneParticleColor>
@@ -666,10 +685,10 @@
       </li>
     </modExtensions>
     <projectile>
-      <damageDef>Burn</damageDef>
-      <damageAmountBase>18</damageAmountBase>
-      <armorPenetrationBase>0.32</armorPenetrationBase>
-      <stoppingPower>1.1</stoppingPower>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>22</damageAmountBase>
+      <armorPenetrationBase>0.56</armorPenetrationBase>
+      <stoppingPower>1.2</stoppingPower>
       <speed>66</speed>
       <explosionRadius>1.9</explosionRadius>
       <soundExplode>Explosion_Flame</soundExplode>
@@ -733,7 +752,7 @@
         <impactAoERadius>1.8</impactAoERadius>
         <impactAoEDamage>22</impactAoEDamage>
         <impactAoEArmorPenetration>0.55</impactAoEArmorPenetration>
-        <impactAoEDamageDef>Burn</impactAoEDamageDef>
+        <impactAoEDamageDef>Rukaya_PlasmaBurn</impactAoEDamageDef>
         <impactAoESound>Explosion_Flame</impactAoESound>
         <maxPierceTargets>3</maxPierceTargets>
         <pierceDamageFalloff>0.78</pierceDamageFalloff>
@@ -744,7 +763,7 @@
         <trailHitIntervalTicks>24</trailHitIntervalTicks>
         <trailDamageAmount>9</trailDamageAmount>
         <trailArmorPenetration>0.45</trailArmorPenetration>
-        <trailDamageDef>Burn</trailDamageDef>
+        <trailDamageDef>Rukaya_PlasmaBurn</trailDamageDef>
         <trailParticleColor>(0.35,0.88,1,0.92)</trailParticleColor>
         <trailSparkColor>(0.82,0.96,1,1)</trailSparkColor>
         <trailParticleScale>0.9</trailParticleScale>
@@ -1993,17 +2012,19 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
       <AccuracyShort>0.82</AccuracyShort>
       <AccuracyMedium>0.9</AccuracyMedium>
       <AccuracyLong>0.8</AccuracyLong>
-      <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.05</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>24</Rukaya_ActiveMatterContainer>
+      <Steel>75</Steel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>12</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_MarksmanRifle</defaultProjectile>
-        <warmupTime>1.85</warmupTime>
+        <warmupTime>1.35</warmupTime>
         <range>40.9</range>
         <burstShotCount>2</burstShotCount>
         <ticksBetweenBurstShots>9</ticksBetweenBurstShots>
@@ -2024,9 +2045,9 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_MarksmanRifle</normalProjectile>
         <activeProjectile>Bullet_Rukaya_MarksmanRifle_Marked</activeProjectile>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>90</maxCapacity>
-        <defaultLoad>30</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>180</maxCapacity>
+        <defaultLoad>60</defaultLoad>
         <activeCostPerUse>2</activeCostPerUse>
         <aiModePolicy>AnyHostileTarget</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2061,7 +2082,9 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
       <RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>10</Rukaya_ActiveMatterContainer>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>6</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2087,9 +2110,9 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
         <activeWarmupMultiplier>0.75</activeWarmupMultiplier>
         <activeCooldownMultiplier>0.75</activeCooldownMultiplier>
         <activeRangeMultiplier>1.4</activeRangeMultiplier>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>60</maxCapacity>
-        <defaultLoad>30</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>120</maxCapacity>
+        <defaultLoad>60</defaultLoad>
         <activeCostPerUse>1</activeCostPerUse>
         <aiModePolicy>CloseOrArmored</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2124,7 +2147,9 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
       <RangedWeapon_Cooldown>2.1</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>12</Rukaya_ActiveMatterContainer>
+      <Steel>40</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>8</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2152,9 +2177,9 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Proj_GrenadeFrag</normalProjectile>
         <activeProjectile>Rukaya_GrenadePistol_FlashEMPProjectile</activeProjectile>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>60</maxCapacity>
-        <defaultLoad>30</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>120</maxCapacity>
+        <defaultLoad>60</defaultLoad>
         <activeCostPerUse>4</activeCostPerUse>
         <aiModePolicy>GroupedTargets</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2190,7 +2215,9 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
       <RangedWeapon_Cooldown>1.1</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>14</Rukaya_ActiveMatterContainer>
+      <Steel>55</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>8</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2222,9 +2249,9 @@ Active matter mode fires ballistic marking rounds: hits paint the target to impr
         <activeWarmupMultiplier>0.78</activeWarmupMultiplier>
         <activeCooldownMultiplier>0.78</activeCooldownMultiplier>
         <activeRangeMultiplier>1</activeRangeMultiplier>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>90</maxCapacity>
-        <defaultLoad>30</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>180</maxCapacity>
+        <defaultLoad>60</defaultLoad>
         <activeCostPerUse>1</activeCostPerUse>
         <aiModePolicy>CloseOrArmored</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2262,7 +2289,9 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
       <RangedWeapon_Cooldown>1.3</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>18</Rukaya_ActiveMatterContainer>
+      <Steel>85</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>12</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2289,10 +2318,10 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_Machinegun</normalProjectile>
         <activeProjectile>Bullet_Rukaya_Machinegun_SuppressionIncendiary</activeProjectile>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>150</maxCapacity>
-        <defaultLoad>30</defaultLoad>
-        <activeCostPerUse>4</activeCostPerUse>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>300</maxCapacity>
+        <defaultLoad>60</defaultLoad>
+        <activeCostPerUse>2</activeCostPerUse>
         <aiModePolicy>GroupedTargets</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
         <aiCarryContainers>1</aiCarryContainers>
@@ -2310,7 +2339,7 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
     <defName>Rukaya_AviationMachinegun</defName>
     <label>Rukaya aviation machine gun</label>
     <!-- 中文：卢卡娅航空机枪 -->
-    <description>A heavy, electrically driven rotary machine gun originally built for aircraft mounts. It fires full-power rounds in blistering bursts, though conventional feeds risk jamming under sustained fire. Active matter mode stabilizes the feed to eliminate jams, doubles burst fire rate, and fires high-velocity armor-piercing rounds.</description>
+    <description>A heavy, electrically driven rotary machine gun originally built for aircraft mounts. It fires full-power rounds in blistering bursts, though conventional feeds risk jamming under sustained fire. Active matter mode stabilizes the feed to eliminate jams, accelerates burst fire rate, and fires high-velocity armor-piercing rounds.</description>
     <!-- 中文翻译：源自航空机载武器的重型电驱多管机枪，能以极高射速倾泻全威力弹幕，但常规供弹在持续射击时容易卡壳。开启活性物质模式后可稳定供弹彻底消除卡壳，大幅提高连发射速，并改打高伤害高穿甲航空弹。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_AviationMachinegun</texPath>
@@ -2324,21 +2353,23 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
       <AccuracyShort>0.25</AccuracyShort>
       <AccuracyMedium>0.25</AccuracyMedium>
       <AccuracyLong>0.18</AccuracyLong>
-      <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.1</RangedWeapon_Cooldown>
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.25</MoveSpeed>
     </equippedStatOffsets>
     <costList>
-      <Rukaya_ActiveMatterContainer>42</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>5</ComponentSpacer>
+      <Plasteel>75</Plasteel>
+      <Steel>65</Steel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>24</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
         <verbClass>RukayaRace.Weapons.Verb_RukayaAviationMachinegunShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AviationMachinegun</defaultProjectile>
-        <warmupTime>2.55</warmupTime>
+        <warmupTime>2.1</warmupTime>
         <range>30.9</range>
         <burstShotCount>25</burstShotCount>
         <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
@@ -2375,10 +2406,10 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_AviationMachinegun</normalProjectile>
         <activeProjectile>Bullet_Rukaya_AviationMachinegun_APTracer</activeProjectile>
-        <activeTicksBetweenBurstShotsMultiplier>0.5</activeTicksBetweenBurstShotsMultiplier>
-        <unitsPerContainer>60</unitsPerContainer>
-        <maxCapacity>360</maxCapacity>
-        <defaultLoad>360</defaultLoad>
+        <activeTicksBetweenBurstShotsMultiplier>0.75</activeTicksBetweenBurstShotsMultiplier>
+        <unitsPerContainer>120</unitsPerContainer>
+        <maxCapacity>720</maxCapacity>
+        <defaultLoad>720</defaultLoad>
         <activeCostPerUse>1</activeCostPerUse>
         <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2416,7 +2447,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>16</Rukaya_ActiveMatterContainer>
+      <Steel>70</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>10</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2447,9 +2480,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Rukaya_GrenadeLauncher_Grenade</normalProjectile>
         <activeProjectile>Rukaya_GrenadeLauncher_ArcShockGrenade</activeProjectile>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>60</maxCapacity>
-        <defaultLoad>30</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>120</maxCapacity>
+        <defaultLoad>60</defaultLoad>
         <activeCostPerUse>6</activeCostPerUse>
         <aiModePolicy>GroupedTargets</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2490,7 +2523,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AimingDelayFactor>0.35</AimingDelayFactor>
     </equippedStatOffsets>
     <costList>
-      <Rukaya_ActiveMatterContainer>26</Rukaya_ActiveMatterContainer>
+      <Steel>95</Steel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>14</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2520,9 +2555,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_RecoillessGun</normalProjectile>
         <activeProjectile>Bullet_Rukaya_RecoillessGun_Active</activeProjectile>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>30</maxCapacity>
-        <defaultLoad>15</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>60</maxCapacity>
+        <defaultLoad>30</defaultLoad>
         <activeCostPerUse>4</activeCostPerUse>
         <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2558,7 +2593,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <RangedWeapon_Cooldown>1.65</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>20</Rukaya_ActiveMatterContainer>
+      <Steel>80</Steel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>10</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2624,7 +2661,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <RangedWeapon_Cooldown>1.7</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>20</Rukaya_ActiveMatterContainer>
+      <Steel>80</Steel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>10</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2690,7 +2729,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <RangedWeapon_Cooldown>1.75</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>22</Rukaya_ActiveMatterContainer>
+      <Steel>80</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>12</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2807,8 +2848,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <RangedWeapon_Cooldown>1.55</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>28</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>3</ComponentSpacer>
+      <Plasteel>45</Plasteel>
+      <Steel>30</Steel>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>16</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2838,9 +2881,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_PlasmaShotgun</normalProjectile>
         <activeProjectile>Bullet_Rukaya_PlasmaShotgun_Charged</activeProjectile>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>45</maxCapacity>
-        <defaultLoad>15</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>90</maxCapacity>
+        <defaultLoad>30</defaultLoad>
         <activeCostPerUse>2</activeCostPerUse>
         <aiModePolicy>CloseOrArmored</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2876,8 +2919,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <RangedWeapon_Cooldown>2.8</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>34</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>5</ComponentSpacer>
+      <Plasteel>65</Plasteel>
+      <Steel>35</Steel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>20</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -2903,9 +2948,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_PlasmaRailgun</normalProjectile>
         <activeProjectile>Bullet_Rukaya_PlasmaRailgun_Charged</activeProjectile>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>45</maxCapacity>
-        <defaultLoad>15</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>90</maxCapacity>
+        <defaultLoad>30</defaultLoad>
         <activeCostPerUse>3</activeCostPerUse>
         <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2938,18 +2983,20 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.84</AccuracyShort>
       <AccuracyMedium>0.88</AccuracyMedium>
       <AccuracyLong>0.76</AccuracyLong>
-      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.75</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>30</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>4</ComponentSpacer>
+      <Plasteel>55</Plasteel>
+      <Steel>30</Steel>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>18</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_LaserRifle</defaultProjectile>
-        <warmupTime>1.85</warmupTime>
+        <warmupTime>1.45</warmupTime>
         <range>35.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
@@ -2966,9 +3013,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_LaserRifle</normalProjectile>
         <activeProjectile>Bullet_Rukaya_LaserRifle_Active</activeProjectile>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>45</maxCapacity>
-        <defaultLoad>15</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>90</maxCapacity>
+        <defaultLoad>30</defaultLoad>
         <activeCostPerUse>2</activeCostPerUse>
         <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -2994,17 +3041,18 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
-      <WorkToMake>58000</WorkToMake>
+      <WorkToMake>24000</WorkToMake>
       <Mass>1.9</Mass>
       <AccuracyTouch>0.92</AccuracyTouch>
       <AccuracyShort>0.95</AccuracyShort>
       <AccuracyMedium>0.9</AccuracyMedium>
       <AccuracyLong>0.75</AccuracyLong>
-      <RangedWeapon_Cooldown>1.4</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>18</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>3</ComponentSpacer>
+      <Steel>35</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>6</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -3021,7 +3069,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       </li>
     </verbs>
     <weaponTags>
-      <li>Rukaya_T3_Ranged</li>
+      <li>Rukaya_T2_Ranged</li>
     </weaponTags>
     <comps>
       <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
@@ -3035,9 +3083,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeCooldownMultiplier>0.72</activeCooldownMultiplier>
         <activeRangeMultiplier>1</activeRangeMultiplier>
         <activeTicksBetweenBurstShotsMultiplier>0.8</activeTicksBetweenBurstShotsMultiplier>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>30</maxCapacity>
-        <defaultLoad>15</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>60</maxCapacity>
+        <defaultLoad>30</defaultLoad>
         <activeCostPerUse>1</activeCostPerUse>
         <aiModePolicy>CloseOrArmored</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -3077,8 +3125,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AimingDelayFactor>0.25</AimingDelayFactor>
     </equippedStatOffsets>
     <costList>
-      <Rukaya_ActiveMatterContainer>36</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>5</ComponentSpacer>
+      <Plasteel>50</Plasteel>
+      <Steel>50</Steel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>20</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -3109,9 +3159,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Rukaya_ATGM_Projectile</normalProjectile>
         <activeProjectile>Rukaya_ATGM_Projectile_Charged</activeProjectile>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>30</maxCapacity>
-        <defaultLoad>15</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>60</maxCapacity>
+        <defaultLoad>30</defaultLoad>
         <activeCostPerUse>3</activeCostPerUse>
         <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -3153,8 +3203,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AimingDelayFactor>0.3</AimingDelayFactor>
     </equippedStatOffsets>
     <costList>
-      <Rukaya_ActiveMatterContainer>38</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>6</ComponentSpacer>
+      <Plasteel>65</Plasteel>
+      <Steel>60</Steel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>22</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -3183,9 +3235,9 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
         <normalProjectile>Bullet_Rukaya_AutoCannon</normalProjectile>
         <activeProjectile>Rukaya_AutoCannon_FlechetteShell</activeProjectile>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>45</maxCapacity>
-        <defaultLoad>15</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>90</maxCapacity>
+        <defaultLoad>30</defaultLoad>
         <activeCostPerUse>3</activeCostPerUse>
         <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
@@ -3223,10 +3275,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     </modExtensions>
     <projectile>
       <damageDef>Arrow</damageDef>
-      <damageAmountBase>18</damageAmountBase>
-      <armorPenetrationBase>0.45</armorPenetrationBase>
-      <stoppingPower>1.2</stoppingPower>
-      <speed>50</speed>
+      <damageAmountBase>34</damageAmountBase>
+      <armorPenetrationBase>0.95</armorPenetrationBase>
+      <stoppingPower>1.8</stoppingPower>
+      <speed>72</speed>
     </projectile>
   </ThingDef>
 
@@ -3240,10 +3292,27 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>22</damageAmountBase>
-      <armorPenetrationBase>0.38</armorPenetrationBase>
+      <damageAmountBase>23</damageAmountBase>
+      <armorPenetrationBase>0.56</armorPenetrationBase>
       <stoppingPower>1.7</stoppingPower>
-      <speed>78</speed>
+      <speed>86</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_Prototype</defName>
+    <label>prototype armor-piercing round</label>
+    <!-- 中文：原型穿甲步枪弹 -->
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>0.54</armorPenetrationBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>88</speed>
     </projectile>
   </ThingDef>
 
@@ -3353,16 +3422,17 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <statBases>
       <WorkToMake>72000</WorkToMake>
       <Mass>2.2</Mass>
-      <AccuracyTouch>0.82</AccuracyTouch>
-      <AccuracyShort>0.92</AccuracyShort>
-      <AccuracyMedium>0.88</AccuracyMedium>
-      <AccuracyLong>0.7</AccuracyLong>
-      <RangedWeapon_Cooldown>1.3</RangedWeapon_Cooldown>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.96</AccuracyShort>
+      <AccuracyMedium>0.94</AccuracyMedium>
+      <AccuracyLong>0.84</AccuracyLong>
+      <RangedWeapon_Cooldown>1.1</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Steel>40</Steel>
-      <ComponentSpacer>2</ComponentSpacer>
-      <Rukaya_ActiveMatterContainer>12</Rukaya_ActiveMatterContainer>
+      <Plasteel>50</Plasteel>
+      <Steel>30</Steel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>16</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -3371,8 +3441,8 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Phantom</defaultProjectile>
-        <warmupTime>1.4</warmupTime>
-        <range>30.9</range>
+        <warmupTime>1.45</warmupTime>
+        <range>36.9</range>
         <soundCast>Bow_Recurve</soundCast>
       </li>
     </verbs>
@@ -3407,15 +3477,17 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <statBases>
       <WorkToMake>88000</WorkToMake>
       <Mass>3.6</Mass>
-      <AccuracyTouch>0.72</AccuracyTouch>
-      <AccuracyShort>0.84</AccuracyShort>
-      <AccuracyMedium>0.78</AccuracyMedium>
-      <AccuracyLong>0.58</AccuracyLong>
-      <RangedWeapon_Cooldown>3.35</RangedWeapon_Cooldown>
+      <AccuracyTouch>0.78</AccuracyTouch>
+      <AccuracyShort>0.88</AccuracyShort>
+      <AccuracyMedium>0.84</AccuracyMedium>
+      <AccuracyLong>0.68</AccuracyLong>
+      <RangedWeapon_Cooldown>1.95</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>28</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>4</ComponentSpacer>
+      <Plasteel>60</Plasteel>
+      <Steel>30</Steel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>18</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -3424,10 +3496,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Peacekeeper</defaultProjectile>
-        <warmupTime>1.15</warmupTime>
+        <warmupTime>1.55</warmupTime>
         <range>30.9</range>
         <burstShotCount>6</burstShotCount>
-        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
         <soundCast>Shot_Revolver</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>11</muzzleFlashScale>
@@ -3448,15 +3520,17 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <statBases>
       <WorkToMake>86000</WorkToMake>
       <Mass>5.4</Mass>
-      <AccuracyTouch>0.68</AccuracyTouch>
-      <AccuracyShort>0.86</AccuracyShort>
-      <AccuracyMedium>0.82</AccuracyMedium>
-      <AccuracyLong>0.74</AccuracyLong>
-      <RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
+      <AccuracyTouch>0.78</AccuracyTouch>
+      <AccuracyShort>0.9</AccuracyShort>
+      <AccuracyMedium>0.88</AccuracyMedium>
+      <AccuracyLong>0.8</AccuracyLong>
+      <RangedWeapon_Cooldown>1.15</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>32</Rukaya_ActiveMatterContainer>
-      <ComponentSpacer>5</ComponentSpacer>
+      <Plasteel>65</Plasteel>
+      <Steel>35</Steel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>20</Rukaya_ActiveMatterContainer>
     </costList>
     <verbs>
       <li>
@@ -3464,11 +3538,11 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <!-- 中文：原型步枪点射 -->
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_Rukaya_AssaultRifle</defaultProjectile>
-        <warmupTime>1.05</warmupTime>
+        <defaultProjectile>Bullet_Rukaya_Prototype</defaultProjectile>
+        <warmupTime>1.15</warmupTime>
         <range>34.9</range>
         <burstShotCount>3</burstShotCount>
-        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
         <soundCast>Shot_AssaultRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>

@@ -52,7 +52,8 @@
     </graphicData>
     <projectile>
       <damageDef>Bomb</damageDef>
-      <damageAmountBase>24</damageAmountBase>
+      <damageAmountBase>32</damageAmountBase>
+      <armorPenetrationBase>0.45</armorPenetrationBase>
       <explosionRadius>2.4</explosionRadius>
       <speed>42</speed>
       <arcHeightFactor>0.4</arcHeightFactor>

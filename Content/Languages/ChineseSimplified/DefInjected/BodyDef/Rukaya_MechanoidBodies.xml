@@ -5,6 +5,7 @@
        必须分别放在 DefInjected/BodyDef 与 DefInjected/BodyPartDef 目录下） -->
   <Rukaya_MechanoidChassis.label>卢卡娅机械底盘</Rukaya_MechanoidChassis.label>
   <Rukaya_MechRadarBody.label>卢卡娅雷达车底盘</Rukaya_MechRadarBody.label>
+  <Rukaya_MechShieldBody.label>卢卡娅护盾车底盘</Rukaya_MechShieldBody.label>
 
 
   <Rukaya_MechanoidChassis.corePart.customLabel>底盘车体</Rukaya_MechanoidChassis.corePart.customLabel>
@@ -43,5 +44,25 @@
   <Rukaya_MechRadarBody.corePart.parts.11.customLabel>右螺旋推进筒</Rukaya_MechRadarBody.corePart.parts.11.customLabel>
   <Rukaya_MechRadarBody.corePart.parts.11.parts.0.customLabel>右螺旋叶片</Rukaya_MechRadarBody.corePart.parts.11.parts.0.customLabel>
   <Rukaya_MechRadarBody.corePart.parts.11.parts.1.customLabel>右螺旋传动轴</Rukaya_MechRadarBody.corePart.parts.11.parts.1.customLabel>
+
+  <Rukaya_MechShieldBody.corePart.customLabel>底盘车体</Rukaya_MechShieldBody.corePart.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.0.customLabel>湿件计算核心</Rukaya_MechShieldBody.corePart.parts.0.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.1.customLabel>主发电机</Rukaya_MechShieldBody.corePart.parts.1.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.2.customLabel>辅助发电机</Rukaya_MechShieldBody.corePart.parts.2.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.3.customLabel>冷却液再处理器</Rukaya_MechShieldBody.corePart.parts.3.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.4.customLabel>前部活性物质电容罐</Rukaya_MechShieldBody.corePart.parts.4.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.5.customLabel>后部活性物质电容罐</Rukaya_MechShieldBody.corePart.parts.5.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.6.customLabel>护盾发射塔</Rukaya_MechShieldBody.corePart.parts.6.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.6.parts.0.customLabel>力场投射核心</Rukaya_MechShieldBody.corePart.parts.6.parts.0.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.7.customLabel>装甲外壳</Rukaya_MechShieldBody.corePart.parts.7.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.8.customLabel>前倾斜装甲板</Rukaya_MechShieldBody.corePart.parts.8.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.9.customLabel>左侧装甲板</Rukaya_MechShieldBody.corePart.parts.9.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.10.customLabel>右侧装甲板</Rukaya_MechShieldBody.corePart.parts.10.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.11.customLabel>左螺旋推进筒</Rukaya_MechShieldBody.corePart.parts.11.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.11.parts.0.customLabel>左螺旋叶片</Rukaya_MechShieldBody.corePart.parts.11.parts.0.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.11.parts.1.customLabel>左螺旋传动轴</Rukaya_MechShieldBody.corePart.parts.11.parts.1.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.12.customLabel>右螺旋推进筒</Rukaya_MechShieldBody.corePart.parts.12.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.12.parts.0.customLabel>右螺旋叶片</Rukaya_MechShieldBody.corePart.parts.12.parts.0.customLabel>
+  <Rukaya_MechShieldBody.corePart.parts.12.parts.1.customLabel>右螺旋传动轴</Rukaya_MechShieldBody.corePart.parts.12.parts.1.customLabel>
 
 </LanguageData>

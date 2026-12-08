@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rukaya_ShieldProjectorGizmoTitle>Projected shield net</Rukaya_ShieldProjectorGizmoTitle>
+  <Rukaya_ShieldProjectorGizmoLinks>{0} / {1} links</Rukaya_ShieldProjectorGizmoLinks>
+  <Rukaya_ShieldProjectorGizmoEmp>EMP down: {0}</Rukaya_ShieldProjectorGizmoEmp>
+  <Rukaya_ShieldProjectorGizmoOffline>Offline</Rukaya_ShieldProjectorGizmoOffline>
+  <Rukaya_ShieldProjectorGizmoTooltip>Linked allies: {0} / {1}
+Current recharge per target: {2}/s (total output {3}/s divided across linked units)
+Per-target capacity: {4} standard / {5} heavy
+Projection range: {6} cells
+
+Rules:
+- Shoot-through personal barriers absorb incoming ranged and explosive hits (including the breaking blow).
+- Breaking a single shield or hitting an individual target with EMP drops only that target's shield into cooldown.
+- Hitting this projector with EMP disables it and collapses all linked shields without applying EMP to linked allies.</Rukaya_ShieldProjectorGizmoTooltip>
+
+  <Rukaya_ShieldProjectorInspectActive>Projected shields: {0}/{1} ({2}/s each)</Rukaya_ShieldProjectorInspectActive>
+  <Rukaya_ShieldProjectorInspectEmp>Shield projector disabled by EMP ({0} left)</Rukaya_ShieldProjectorInspectEmp>
+  <Rukaya_ShieldProjectorInspectOffline>Shield projector: inactive</Rukaya_ShieldProjectorInspectOffline>
+
+  <Rukaya_ShieldProjectedHediffTip>Source: {0}
+Shield: {1} / {2}
+Recharge rate: {3}/s</Rukaya_ShieldProjectedHediffTip>
+
+</LanguageData>

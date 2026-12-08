@@ -10,7 +10,8 @@ namespace RukayaRace.Radar
         internal static bool IsNonCombatRadar(Pawn pawn)
         {
             return pawn?.kindDef?.canMeleeAttack == false
-                && Patch_Pawn_MechanitorTracker_CanCommandTo.RadarDefs.Contains(pawn.def);
+                && (Patch_Pawn_MechanitorTracker_CanCommandTo.RadarDefs.Contains(pawn.def)
+                    || RukayaRace.Shield.CompRukayaMechShieldProjector.IsShieldProjectorDef(pawn.def));
         }
     }
 

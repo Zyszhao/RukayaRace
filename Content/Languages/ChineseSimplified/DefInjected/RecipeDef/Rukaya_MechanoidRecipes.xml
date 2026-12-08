@@ -33,4 +33,8 @@
   <Rukaya_GestateMechanoid_Radar.description>培育一台搭载旋转雷达阵列的无武装卢卡娅通用机械“雷达型”。</Rukaya_GestateMechanoid_Radar.description>
   <Rukaya_GestateMechanoid_Radar.jobString>正在培育机械体。</Rukaya_GestateMechanoid_Radar.jobString>
 
+  <Rukaya_GestateMechanoid_Shield.label>培育卢卡娅通用机械“护盾型”</Rukaya_GestateMechanoid_Shield.label>
+  <Rukaya_GestateMechanoid_Shield.description>培育一台搭载双活性物质电容罐与定向护盾发射塔的无武装卢卡娅通用机械“护盾型”。</Rukaya_GestateMechanoid_Shield.description>
+  <Rukaya_GestateMechanoid_Shield.jobString>正在培育机械体。</Rukaya_GestateMechanoid_Shield.jobString>
+
 </LanguageData>

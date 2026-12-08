@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rukaya_MechShieldProjected.label>活性投射护盾</Rukaya_MechShieldProjected.label>
+  <Rukaya_MechShieldProjected.description>由附近卢卡娅护盾机械体投射的独立定向能量护盾。它可拦截来袭的远程与爆炸伤害而不阻碍向外射击，若受到EMP打击将立即崩解。</Rukaya_MechShieldProjected.description>
+
+  <Rukaya_MechShieldBroken.label>护盾重组冷却</Rukaya_MechShieldBroken.label>
+  <Rukaya_MechShieldBroken.description>该单位的投射护盾刚刚崩解，接收场正在重新稳定。冷却结束前，任何卢卡娅护盾机械体都无法再次为其建立护盾链接。</Rukaya_MechShieldBroken.description>
+
+  <Rukaya_MechShieldEmpDisrupted.label>护盾场EMP失稳</Rukaya_MechShieldEmpDisrupted.label>
+  <Rukaya_MechShieldEmpDisrupted.description>电磁脉冲扰乱了该单位周围的投射护盾场。干扰消退前，任何卢卡娅护盾机械体都无法重新与其建立护盾链接。</Rukaya_MechShieldEmpDisrupted.description>
+
+</LanguageData>

@@ -17,4 +17,9 @@
   <Rukaya_RadarAntenna.label>雷达天线</Rukaya_RadarAntenna.label>
   <Rukaya_RadarProcessor.label>信号处理机</Rukaya_RadarProcessor.label>
 
+  <!-- 护盾车专用模块 -->
+  <Rukaya_ShieldPylon.label>护盾发射塔</Rukaya_ShieldPylon.label>
+  <Rukaya_ShieldCore.label>力场投射核心</Rukaya_ShieldCore.label>
+  <Rukaya_ShieldCapacitor.label>活性物质电容罐</Rukaya_ShieldCapacitor.label>
+
 </LanguageData>

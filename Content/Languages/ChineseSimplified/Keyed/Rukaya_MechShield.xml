@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rukaya_ShieldProjectorGizmoTitle>投射护盾网络</Rukaya_ShieldProjectorGizmoTitle>
+  <Rukaya_ShieldProjectorGizmoLinks>{0} / {1} 链接</Rukaya_ShieldProjectorGizmoLinks>
+  <Rukaya_ShieldProjectorGizmoEmp>EMP 瘫痪：{0}</Rukaya_ShieldProjectorGizmoEmp>
+  <Rukaya_ShieldProjectorGizmoOffline>离线</Rukaya_ShieldProjectorGizmoOffline>
+  <Rukaya_ShieldProjectorGizmoTooltip>当前链接友军：{0} / {1}
+当前单目标回盾速率：{2}/秒（总输出功率 {3}/秒 按总链接人数分摊）
+单盾上限：标准单位 {4} / 大型单位 {5}
+投射半径：{6} 格
+
+规则说明：
+- 允许受保护单位向外射击，仅拦截远程与爆炸伤害，破盾一击伤害全额吸收。
+- 单个目标护盾被击破或受 EMP 打击时仅断开该目标并进入独立冷却。
+- 本体受 EMP 打击将瘫痪投射器并立即断开全部链接护盾（不对连线友军传导 EMP）。</Rukaya_ShieldProjectorGizmoTooltip>
+
+  <Rukaya_ShieldProjectorInspectActive>投射护盾链接：{0}/{1}（单目标回盾 {2}/秒）</Rukaya_ShieldProjectorInspectActive>
+  <Rukaya_ShieldProjectorInspectEmp>护盾投射器 EMP 瘫痪（剩余 {0}）</Rukaya_ShieldProjectorInspectEmp>
+  <Rukaya_ShieldProjectorInspectOffline>护盾投射器：未激活</Rukaya_ShieldProjectorInspectOffline>
+
+  <Rukaya_ShieldProjectedHediffTip>投射来源：{0}
+当前护盾值：{1} / {2}
+当前回盾速率：{3}/秒</Rukaya_ShieldProjectedHediffTip>
+
+</LanguageData>

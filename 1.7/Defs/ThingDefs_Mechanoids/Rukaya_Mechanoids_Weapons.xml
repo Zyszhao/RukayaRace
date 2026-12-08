@@ -78,7 +78,7 @@
 
         <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
         <canGoWild>false</canGoWild>
-        <range>19.9</range>
+        <range>27.9</range>
         <warmupTime>0.0166667</warmupTime>
         <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
         <burstShotCount>24</burstShotCount>
@@ -244,10 +244,10 @@
       <texPath>Rukaya/Mechanoids/Rukaya_MechTurretPlasma</texPath>
     </graphicData>
     <statBases>
-      <AccuracyTouch>0.45</AccuracyTouch>
-      <AccuracyShort>0.65</AccuracyShort>
-      <AccuracyMedium>0.80</AccuracyMedium>
-      <AccuracyLong>0.85</AccuracyLong>
+      <AccuracyTouch>0.65</AccuracyTouch>
+      <AccuracyShort>0.82</AccuracyShort>
+      <AccuracyMedium>0.92</AccuracyMedium>
+      <AccuracyLong>0.92</AccuracyLong>
     </statBases>
     <verbs>
       <li>
@@ -263,7 +263,7 @@
         <soundCast>Shot_ChargeBlaster</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>12</muzzleFlashScale>
-        <defaultCooldownTime>3.0</defaultCooldownTime>
+        <defaultCooldownTime>2.1</defaultCooldownTime>
         <forcedMissRadius>0</forcedMissRadius>
 
         <linkedBodyPartsGroup>Rukaya_TurretMount</linkedBodyPartsGroup>
@@ -303,9 +303,9 @@
       </li>
     </modExtensions>
     <projectile>
-      <damageDef>Burn</damageDef>
-      <damageAmountBase>20</damageAmountBase>
-      <armorPenetrationBase>0.30</armorPenetrationBase>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>16</damageAmountBase>
+      <armorPenetrationBase>0.52</armorPenetrationBase>
       <stoppingPower>0.9</stoppingPower>
       <speed>86</speed>
     </projectile>
@@ -466,7 +466,7 @@
     <!-- 中文：卢卡娅机械等离子弹丸 -->
     <description>A focused active-matter plasma bolt fired by Rukaya plasma turrets, tearing through heavy armor along a blazing blue-white path.</description>
     <!-- 中文翻译：卢卡娅等离子炮塔发射的聚焦活性物质等离子束，沿灼热的蓝白轨迹贯通重甲。 -->
-    <thingClass>RukayaRace.Projectiles.Projectile_RukayaMechPlasmaPulse</thingClass>
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaPlasmaRailgunCharged</thingClass>
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_Plasma_Projectile</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -482,6 +482,27 @@
         <beamDurationTicks>60</beamDurationTicks>
         <beamFadeFraction>0.85</beamFadeFraction>
         <impactGlowSize>2.2</impactGlowSize>
+      </li>
+      <li Class="RukayaRace.Projectiles.RukayaPlasmaRailgunProjectileExtension">
+        <impactAoERadius>1.8</impactAoERadius>
+        <impactAoEDamage>24</impactAoEDamage>
+        <impactAoEArmorPenetration>0.65</impactAoEArmorPenetration>
+        <impactAoEDamageDef>Rukaya_PlasmaBurn</impactAoEDamageDef>
+        <impactAoESound>Explosion_Flame</impactAoESound>
+        <maxPierceTargets>3</maxPierceTargets>
+        <pierceDamageFalloff>0.75</pierceDamageFalloff>
+        <pierceExtensionCells>6</pierceExtensionCells>
+        <pierceLineHalfWidth>0.75</pierceLineHalfWidth>
+        <safeStartOffset>2</safeStartOffset>
+        <trailDurationTicks>210</trailDurationTicks>
+        <trailHitIntervalTicks>24</trailHitIntervalTicks>
+        <trailDamageAmount>10</trailDamageAmount>
+        <trailArmorPenetration>0.50</trailArmorPenetration>
+        <trailDamageDef>Rukaya_PlasmaBurn</trailDamageDef>
+        <trailParticleColor>(0.35,0.88,1,0.92)</trailParticleColor>
+        <trailSparkColor>(0.82,0.96,1,1)</trailSparkColor>
+        <trailParticleScale>0.95</trailParticleScale>
+        <trailParticleIntervalTicks>6</trailParticleIntervalTicks>
       </li>
     </modExtensions>
     <projectile>

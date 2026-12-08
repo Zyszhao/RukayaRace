@@ -30,6 +30,10 @@
   <Rukaya_MechRadar.description>搭载旋转雷达阵列的无武装支援机械体，可为友军提供瞄准辅助、标记附近敌军以配合制导武器与反隐身，并延伸所属机械师的指挥范围。</Rukaya_MechRadar.description>
   <Rukaya_MechRadar.tools.0.label>底盘车体</Rukaya_MechRadar.tools.0.label>
 
+  <Rukaya_MechShield.label>卢卡娅通用机械“护盾型”</Rukaya_MechShield.label>
+  <Rukaya_MechShield.description>搭载双活性物质电容罐与定向力场发射塔的无武装支援机械体。它可同时为周围最多十名友军（包括人类与机械体）投射可向外射击的独立能量护盾，并按当前总链接人数分摊回盾速率。单体目标受EMP打击仅断开自身护盾并进入冷却，本体受EMP打击则会立即令全体链接护盾失效。</Rukaya_MechShield.description>
+  <Rukaya_MechShield.tools.0.label>底盘车体</Rukaya_MechShield.tools.0.label>
+
   <!-- 具体 Def 继承的攻击部位；列表下标按 XML 继承后的顺序。 -->
   <Rukaya_MechChassis_Laser.tools.0.label>撞角挡板</Rukaya_MechChassis_Laser.tools.0.label>
   <Rukaya_MechChassis_MachineCannon.tools.0.label>撞角挡板</Rukaya_MechChassis_MachineCannon.tools.0.label>

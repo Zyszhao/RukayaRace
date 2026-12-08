@@ -166,6 +166,7 @@
           <Rukaya_MechChassis_Mortar>1</Rukaya_MechChassis_Mortar>
           <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
           <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
+          <Rukaya_MechShield>1</Rukaya_MechShield>
         </options>
       </li>
       <!-- ========== Combat：特战队与机械支援 ========== -->
@@ -191,6 +192,7 @@
           <Rukaya_MechChassis_Mortar>1</Rukaya_MechChassis_Mortar>
           <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
           <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
+          <Rukaya_MechShield>1</Rukaya_MechShield>
         </options>
       </li>
       <!-- ========== Combat：纯机械体袭击 ========== -->
@@ -211,6 +213,7 @@
           <Rukaya_MechChassis_Mortar>1</Rukaya_MechChassis_Mortar>
           <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
           <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
+          <Rukaya_MechShield>1</Rukaya_MechShield>
         </options>
       </li>
       <!-- ========== Peaceful：平民为主，带少量民兵与一名军官 ========== -->

@@ -182,14 +182,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>75</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>7</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>24</count>
+        <count>12</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -213,14 +231,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>10</count>
+        <count>6</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -244,14 +280,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>12</count>
+        <count>8</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -275,14 +329,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>55</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>14</count>
+        <count>8</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -306,14 +378,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>85</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>18</count>
+        <count>12</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -337,14 +427,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>70</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>16</count>
+        <count>10</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -368,14 +476,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>95</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>7</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>26</count>
+        <count>14</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -399,14 +525,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>80</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>7</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>20</count>
+        <count>10</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -430,14 +574,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>80</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>7</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>20</count>
+        <count>10</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -461,14 +623,32 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>80</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>22</count>
+        <count>12</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -532,10 +712,18 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>28</count>
+        <count>45</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
       </li>
       <li>
         <filter>
@@ -543,13 +731,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>3</count>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>16</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -572,10 +770,18 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>34</count>
+        <count>65</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>35</count>
       </li>
       <li>
         <filter>
@@ -583,13 +789,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>5</count>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -612,7 +828,15 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>55</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
           </thingDefs>
         </filter>
         <count>30</count>
@@ -623,13 +847,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>4</count>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>18</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -647,39 +881,48 @@
     <label>craft smart revolver</label>
     <!-- 中文翻译：制作自瞄卡宾手枪 -->
     <workAmount>1000</workAmount>
-    <formingTicks>52000</formingTicks>
+    <formingTicks>24000</formingTicks>
     <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>35</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
       <li>
         <filter>
           <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>18</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>ComponentSpacer</li>
-          </thingDefs>
-        </filter>
-        <count>3</count>
+        <count>6</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
         <li>Rukaya_ActiveMatterContainer</li>
-        <li>ComponentSpacer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
       <Rukaya_SmartRevolver>1</Rukaya_SmartRevolver>
     </products>
-    <researchPrerequisite>Rukaya_Weapon_III</researchPrerequisite>
+    <researchPrerequisite>Rukaya_Weapon_II</researchPrerequisite>
     <skillRequirements>
-      <Crafting>8</Crafting>
+      <Crafting>6</Crafting>
     </skillRequirements>
-    <displayPriority>453</displayPriority>
+    <displayPriority>433</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="Rukaya_MakeAdvancedRangedWeaponBase">
@@ -692,10 +935,18 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>36</count>
+        <count>50</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
       </li>
       <li>
         <filter>
@@ -703,13 +954,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>5</count>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -732,10 +993,18 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>38</count>
+        <count>65</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
       </li>
       <li>
         <filter>
@@ -743,13 +1012,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>6</count>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>22</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -774,10 +1053,18 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>42</count>
+        <count>75</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>65</count>
       </li>
       <li>
         <filter>
@@ -785,13 +1072,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>5</count>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>24</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -828,10 +1125,18 @@
       <li>
         <filter>
           <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>40</count>
+        <count>30</count>
       </li>
       <li>
         <filter>
@@ -839,7 +1144,7 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>2</count>
+        <count>3</count>
       </li>
       <li>
         <filter>
@@ -847,11 +1152,12 @@
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>12</count>
+        <count>16</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
+        <li>Plasteel</li>
         <li>Steel</li>
         <li>ComponentSpacer</li>
         <li>Rukaya_ActiveMatterContainer</li>
@@ -879,10 +1185,18 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>28</count>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
       </li>
       <li>
         <filter>
@@ -890,13 +1204,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>4</count>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>18</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -921,10 +1245,18 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Rukaya_ActiveMatterContainer</li>
+            <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>32</count>
+        <count>65</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>35</count>
       </li>
       <li>
         <filter>
@@ -932,13 +1264,23 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>5</count>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Rukaya_ActiveMatterContainer</li>
+        <li>Plasteel</li>
+        <li>Steel</li>
         <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>

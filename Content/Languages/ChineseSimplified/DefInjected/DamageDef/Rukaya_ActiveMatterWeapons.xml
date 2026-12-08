@@ -9,5 +9,7 @@
   <Rukaya_PowerSwordThrust.deathMessage>{0} 被刺杀身亡。</Rukaya_PowerSwordThrust.deathMessage>
   <Rukaya_TandemHEAT.label>串联聚能穿甲射流</Rukaya_TandemHEAT.label>
   <Rukaya_BreachingHESH.label>碎甲破障爆轰</Rukaya_BreachingHESH.label>
+  <Rukaya_PlasmaBurn.label>高能烧蚀</Rukaya_PlasmaBurn.label>
+  <Rukaya_PlasmaBurn.deathMessage>{0} 被高能光束烧蚀致死。</Rukaya_PlasmaBurn.deathMessage>
 
 </LanguageData>

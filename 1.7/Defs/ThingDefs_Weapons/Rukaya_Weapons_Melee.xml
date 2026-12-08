@@ -461,7 +461,9 @@
       <Mass>0.8</Mass>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>12</Rukaya_ActiveMatterContainer>
+      <Steel>35</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>6</Rukaya_ActiveMatterContainer>
     </costList>
     <weaponClasses>
       <li>Melee</li>
@@ -499,9 +501,9 @@
     <comps>
       <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>30</maxCapacity>
-        <defaultLoad>30</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>60</maxCapacity>
+        <defaultLoad>60</defaultLoad>
         <activeCostPerUse>10</activeCostPerUse>
         <activeTools>
           <li>
@@ -560,7 +562,9 @@
       <ConstructSuccessChance>0.05</ConstructSuccessChance>
     </equippedStatOffsets>
     <costList>
-      <Rukaya_ActiveMatterContainer>18</Rukaya_ActiveMatterContainer>
+      <Steel>75</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>10</Rukaya_ActiveMatterContainer>
     </costList>
     <weaponClasses Inherit="False">
       <li>MeleeBlunt</li>
@@ -598,9 +602,9 @@
     <comps>
       <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>60</maxCapacity>
-        <defaultLoad>60</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>120</maxCapacity>
+        <defaultLoad>120</defaultLoad>
         <activeCostPerUse>10</activeCostPerUse>
         <activeTools>
           <li>
@@ -654,7 +658,9 @@
       <Mass>1.7</Mass>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>16</Rukaya_ActiveMatterContainer>
+      <Steel>45</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>8</Rukaya_ActiveMatterContainer>
     </costList>
     <weaponClasses Inherit="False">
       <li>MeleeBlunt</li>
@@ -684,9 +690,9 @@
     <comps>
       <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
-        <unitsPerContainer>30</unitsPerContainer>
-        <maxCapacity>60</maxCapacity>
-        <defaultLoad>60</defaultLoad>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>120</maxCapacity>
+        <defaultLoad>120</defaultLoad>
         <activeCostPerUse>5</activeCostPerUse>
         <activeTools>
           <li>
@@ -741,7 +747,10 @@
       <Mass>2.6</Mass>
     </statBases>
     <costList>
-      <Rukaya_ActiveMatterContainer>40</Rukaya_ActiveMatterContainer>
+      <Plasteel>55</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>16</Rukaya_ActiveMatterContainer>
     </costList>
     <weaponTags>
       <li>Rukaya_T3_Melee</li>
@@ -780,9 +789,9 @@
     <comps>
       <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
         <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
-        <unitsPerContainer>15</unitsPerContainer>
-        <maxCapacity>60</maxCapacity>
-        <defaultLoad>30</defaultLoad>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>120</maxCapacity>
+        <defaultLoad>60</defaultLoad>
         <activeCostPerUse>5</activeCostPerUse>
         <activeTools>
           <li>

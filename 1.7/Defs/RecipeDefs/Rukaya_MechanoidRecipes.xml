@@ -298,4 +298,60 @@
     </products>
   </RecipeDef>
 
+  <RecipeDef ParentName="Rukaya_BaseMechanoidRecipe">
+    <defName>Rukaya_GestateMechanoid_Shield</defName>
+    <label>gestate Rukaya shield mechanoid</label>
+    <!-- 中文：培育卢卡娅通用机械“护盾型” -->
+    <description>Gestate an unarmed Rukaya shield mechanoid equipped with twin active-matter capacitor tanks and a directional shield emitter pylon.</description>
+    <!-- 中文翻译：培育一台搭载双活性物质电容罐与定向护盾发射塔的无武装卢卡娅通用机械“护盾型”。 -->
+    <descriptionHyperlinks>
+      <ThingDef>Rukaya_MechShield</ThingDef>
+    </descriptionHyperlinks>
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>200</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>300</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>12</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SubcoreHigh</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <products>
+      <Rukaya_MechShield>1</Rukaya_MechShield>
+    </products>
+  </RecipeDef>
+
 </Defs>

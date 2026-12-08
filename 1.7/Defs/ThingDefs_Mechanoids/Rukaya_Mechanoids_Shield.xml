@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       Rukaya 机械体（Mechanoids）· 护盾型（独立支援载具）
+       贴图：Content/Textures/Rukaya/Mechanoids/Rukaya_MechShield_{east,north,south}.png
+       炮塔：无 —— 纯护盾投射载具，不挂载 CompProperties_TurretGun。
+       身体结构：Rukaya_MechShieldBody —— 双活性物质电容罐 + 护盾发射塔 / 力场投射核心
+       核心机制：
+         - 半径 10.9 格内最多同时向 10 名友军（人类与机械体均可，不含护盾车本体）投射可向外射击的独立护盾；
+         - 总回盾功率由当前总链接人数均摊；
+         - 破盾那击伤害整发吸收，单盾被打破或个体中 EMP 后仅个体掉盾并进入独立冷却；
+         - 本体中 EMP 后进入瘫痪冷却并立即断开全体友军护盾，但不向连线友军传导 EMP 伤害或眩晕。
+       ============================================================ -->
+
+  <ThingDef ParentName="Rukaya_BaseMechChassis">
+    <defName>Rukaya_MechShield</defName>
+    <label>Rukaya shield mechanoid</label>
+    <!-- 中文：卢卡娅通用机械“护盾型” -->
+    <description>An unarmed support mechanoid fitted with twin active-matter capacitor tanks and a directional field emitter pylon. It projects individual shoot-through energy shields to up to ten nearby allies, sharing its total recharge output across all linked units. Electromagnetic pulses disrupt linked targets individually, while an EMP hit on the projector chassis collapses every active link at once.</description>
+    <!-- 中文翻译：搭载双活性物质电容罐与定向力场发射塔的无武装支援机械体。它可同时为周围最多十名友军（包括人类与机械体）投射可向外射击的独立能量护盾，并按当前总链接人数分摊回盾速率。单体目标受EMP打击仅断开自身护盾并进入冷却，本体受EMP打击则会立即令全体链接护盾失效。 -->
+    <statBases>
+      <MoveSpeed>1.6</MoveSpeed>
+      <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.8</ArmorRating_Heat>
+      <PsychicSensitivity>0.75</PsychicSensitivity>
+      <BandwidthCost MayRequire="Ludeon.RimWorld.Biotech">4</BandwidthCost>
+      <ControlTakingTime MayRequire="Ludeon.RimWorld.Biotech">12</ControlTakingTime>
+      <MechEnergyLossPerHP MayRequire="Ludeon.RimWorld.Biotech">0.2</MechEnergyLossPerHP>
+      <WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">4</WastepacksPerRecharge>
+      <CarryingCapacity>60</CarryingCapacity>
+      <StaggerDurationFactor>0</StaggerDurationFactor>
+      <MechEnergyUsageFactor>0.5</MechEnergyUsageFactor>
+    </statBases>
+    <tools Inherit="False">
+      <li>
+        <label>chassis hull</label>
+        <!-- 中文：底盘车体 -->
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>7</power>
+        <cooldownTime>3.4</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <body>Rukaya_MechShieldBody</body>
+    </race>
+    <comps>
+      <li Class="RukayaRace.Shield.CompProperties_RukayaMechShieldProjector">
+        <requireAwake>true</requireAwake>
+        <requireEnergy>true</requireEnergy>
+        <minEnergyPercent>0</minEnergyPercent>
+        <shieldRange>10.9</shieldRange>
+        <maxLinks>10</maxLinks>
+        <scanIntervalTicks>20</scanIntervalTicks>
+        <baseShieldMax>80</baseShieldMax>
+        <largeUnitBodySizeThreshold>1.8</largeUnitBodySizeThreshold>
+        <largeUnitShieldMax>120</largeUnitShieldMax>
+        <initialShieldFraction>0.35</initialShieldFraction>
+        <totalRechargePerSecond>40</totalRechargePerSecond>
+        <maxSingleRechargePerSecond>12</maxSingleRechargePerSecond>
+        <hostEmpCooldownTicks>1500</hostEmpCooldownTicks>
+        <targetEmpCooldownTicks>900</targetEmpCooldownTicks>
+        <targetBreakCooldownTicks>900</targetBreakCooldownTicks>
+        <hostCollapseGraceCooldownTicks>180</hostCollapseGraceCooldownTicks>
+        <shieldColor>(0.45, 0.92, 1, 1)</shieldColor>
+        <projectedHediff>Rukaya_MechShieldProjected</projectedHediff>
+        <brokenCooldownHediff>Rukaya_MechShieldBroken</brokenCooldownHediff>
+        <empDisruptedHediff>Rukaya_MechShieldEmpDisrupted</empDisruptedHediff>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="Rukaya_BaseMechanoidKind">
+    <defName>Rukaya_MechShield</defName>
+    <label>Rukaya shield mechanoid</label>
+    <!-- 中文：卢卡娅通用机械“护盾型” -->
+    <race>Rukaya_MechShield</race>
+    <combatPower>260</combatPower>
+    <!-- 限制每支袭击编队最多出现 1 台护盾型，避免敌方护盾海。 -->
+    <maxPerGroup>1</maxPerGroup>
+    <!-- 必须保持 isFighter=true 才能进入 Combat 袭击池；同时禁用近战并由 AI 护航补丁负责跟随掩护。 -->
+    <isFighter>true</isFighter>
+    <canMeleeAttack>false</canMeleeAttack>
+    <weaponTags />
+    <lifeStages Inherit="False">
+      <li MayRequire="Ludeon.RimWorld.Biotech">
+        <bodyGraphicData>
+          <texPath>Rukaya/Mechanoids/Rukaya_MechShield</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3</drawSize>
+          <shadowData>
+            <volume>(0.6, 0.8, 0.6)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Rukaya/Mechanoids/Rukaya_MechShield</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3</drawSize>
+          <shadowData>
+            <volume>(0.6, 0.8, 0.6)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>
