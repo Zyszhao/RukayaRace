@@ -295,7 +295,7 @@
     <label>Rukaya regular rifleman</label>
     <!-- 中文：卢卡娅正规军步枪手 -->
     <combatPower>110</combatPower>
-    <weaponMoney>300~1200</weaponMoney>
+    <weaponMoney>400~1200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_Rifle</li>
     </weaponTags>
@@ -354,7 +354,7 @@
     <label>Rukaya regular grenadier</label>
     <!-- 中文：卢卡娅正规军掷弹兵 -->
     <combatPower>110</combatPower>
-    <weaponMoney>300~1200</weaponMoney>
+    <weaponMoney>350~1200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_GrenadeLauncher</li>
     </weaponTags>
@@ -409,7 +409,7 @@
     <label>Rukaya regular machinegunner</label>
     <!-- 中文：卢卡娅正规军机枪手 -->
     <combatPower>125</combatPower>
-    <weaponMoney>400~1500</weaponMoney>
+    <weaponMoney>600~1500</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_LMG</li>
     </weaponTags>
@@ -464,7 +464,7 @@
     <label>Rukaya regular marksman</label>
     <!-- 中文：卢卡娅正规军精确射手 -->
     <combatPower>115</combatPower>
-    <weaponMoney>400~1500</weaponMoney>
+    <weaponMoney>700~1500</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_Marksman</li>
     </weaponTags>
@@ -520,7 +520,7 @@
     <!-- 中文：卢卡娅正规军无后坐力炮手 -->
     <combatPower>130</combatPower>
     <maxPerGroup>1</maxPerGroup>
-    <weaponMoney>500~1600</weaponMoney>
+    <weaponMoney>800~1600</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_Recoilless</li>
     </weaponTags>
@@ -702,7 +702,7 @@
     <!-- 中文：卢卡娅正规军狙击手 -->
     <combatPower>135</combatPower>
     <maxPerGroup>1</maxPerGroup>
-    <weaponMoney>400~1500</weaponMoney>
+    <weaponMoney>700~1500</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_Marksman</li>
     </weaponTags>
@@ -861,7 +861,7 @@
     <label>Rukaya special operations sniper</label>
     <!-- 中文：卢卡娅特战狙击手 -->
     <maxPerGroup>1</maxPerGroup>
-    <weaponMoney>1500~3000</weaponMoney>
+    <weaponMoney>1800~3000</weaponMoney>
     <weaponTags>
       <li>Rukaya_T3_Sniper</li>
     </weaponTags>
@@ -914,7 +914,7 @@
     <defName>Rukaya_SpetsnazBlade</defName>
     <label>Rukaya special operations blade</label>
     <!-- 中文：卢卡娅特战近战兵 -->
-    <weaponMoney>800~2000</weaponMoney>
+    <weaponMoney>1500~2200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T3_MeleeBlade</li>
     </weaponTags>
