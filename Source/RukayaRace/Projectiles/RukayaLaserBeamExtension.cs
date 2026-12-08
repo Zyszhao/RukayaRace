@@ -21,6 +21,7 @@ namespace RukayaRace.Projectiles
         public float thermalBurstThreshold = 0.99f;
         public float thermalBurstDamage = 24f;
         public float thermalBurstArmorPenetration = 0.95f;
+        public DamageDef thermalBurstDamageDef;
         public float thermalBurstFireSize = 0.75f;
 
         public Color beamColor = new Color(1f, 0.45f, 0.24f, 1f);

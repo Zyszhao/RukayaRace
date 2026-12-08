@@ -89,8 +89,11 @@ namespace RukayaRace.Projectiles
             if (existing.Severity >= extension.thermalBurstThreshold && extension.thermalBurstDamage > 0f)
             {
                 existing.Severity = 0.2f;
+                DamageDef burstDamageDef = extension.thermalBurstDamageDef
+                    ?? this.def?.projectile?.damageDef
+                    ?? DamageDefOf.Burn;
                 DamageInfo burstInfo = new DamageInfo(
-                    DamageDefOf.Burn,
+                    burstDamageDef,
                     extension.thermalBurstDamage,
                     extension.thermalBurstArmorPenetration,
                     this.ExactRotation.eulerAngles.y,
