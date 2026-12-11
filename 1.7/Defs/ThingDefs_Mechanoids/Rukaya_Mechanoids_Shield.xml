@@ -78,7 +78,7 @@
     <label>Rukaya shield mechanoid</label>
     <!-- 中文：卢卡娅通用机械“护盾型” -->
     <race>Rukaya_MechShield</race>
-    <combatPower>260</combatPower>
+    <combatPower>380</combatPower>
     <!-- 限制每支袭击编队最多出现 1 台护盾型，避免敌方护盾海。 -->
     <maxPerGroup>1</maxPerGroup>
     <!-- 必须保持 isFighter=true 才能进入 Combat 袭击池；同时禁用近战并由 AI 护航补丁负责跟随掩护。 -->

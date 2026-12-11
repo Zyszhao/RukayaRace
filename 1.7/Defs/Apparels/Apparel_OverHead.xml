@@ -387,9 +387,9 @@
       <WorkToMake>21000</WorkToMake>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
-      <ArmorRating_Sharp>1.06</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.54</ArmorRating_Heat>
+      <ArmorRating_Sharp>1.30</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.75</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.75</ArmorRating_Heat>
       <Insulation_Cold>4</Insulation_Cold>
       <Insulation_Heat>2</Insulation_Heat>
     </statBases>
@@ -404,7 +404,7 @@
       <useWornGraphicMask>false</useWornGraphicMask>
       <developmentalStageFilter>Child, Adult</developmentalStageFilter>
       <bodyPartGroups>
-        <li>UpperHead</li>
+        <li>FullHead</li>
       </bodyPartGroups>
       <renderSkipFlags>
         <li>Hair</li>
@@ -458,9 +458,9 @@
       <WorkToMake>26250</WorkToMake>
       <DeteriorationRate>2</DeteriorationRate>
       <Beauty>-3</Beauty>
-      <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+      <ArmorRating_Sharp>1.50</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.90</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.85</ArmorRating_Heat>
       <Insulation_Cold>4</Insulation_Cold>
       <Insulation_Heat>2</Insulation_Heat>
     </statBases>
@@ -475,7 +475,7 @@
       <useWornGraphicMask>false</useWornGraphicMask>
       <developmentalStageFilter>Child, Adult</developmentalStageFilter>
       <bodyPartGroups>
-        <li>UpperHead</li>
+        <li>FullHead</li>
       </bodyPartGroups>
       <renderSkipFlags>
         <li>Hair</li>

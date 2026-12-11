@@ -42,6 +42,9 @@
   <Rukaya_RegularSniper.label>卢卡娅正规军狙击手</Rukaya_RegularSniper.label>
   <Rukaya_RegularSniper.labelPlural>卢卡娅正规军狙击手</Rukaya_RegularSniper.labelPlural>
 
+  <Rukaya_RegularAirburst.label>卢卡娅正规军空爆手</Rukaya_RegularAirburst.label>
+  <Rukaya_RegularAirburst.labelPlural>卢卡娅正规军空爆手</Rukaya_RegularAirburst.labelPlural>
+
   <Rukaya_Commissar.label>卢卡娅政委</Rukaya_Commissar.label>
   <Rukaya_Commissar.labelPlural>卢卡娅政委</Rukaya_Commissar.labelPlural>
 
@@ -69,5 +72,8 @@
 
   <Rukaya_SpetsnazBlade.label>卢卡娅特战近战兵</Rukaya_SpetsnazBlade.label>
   <Rukaya_SpetsnazBlade.labelPlural>卢卡娅特战近战兵</Rukaya_SpetsnazBlade.labelPlural>
+
+  <Rukaya_SpetsnazAirburst.label>卢卡娅特战空爆手</Rukaya_SpetsnazAirburst.label>
+  <Rukaya_SpetsnazAirburst.labelPlural>卢卡娅特战空爆手</Rukaya_SpetsnazAirburst.labelPlural>
 
 </LanguageData>

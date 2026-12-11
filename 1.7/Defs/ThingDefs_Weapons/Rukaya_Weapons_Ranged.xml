@@ -182,8 +182,8 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>18</damageAmountBase>
-      <armorPenetrationBase>0.36</armorPenetrationBase>
+      <damageAmountBase>22</damageAmountBase>
+      <armorPenetrationBase>0.48</armorPenetrationBase>
       <stoppingPower>1.45</stoppingPower>
       <speed>76</speed>
     </projectile>
@@ -356,8 +356,8 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>13</damageAmountBase>
-      <armorPenetrationBase>0.26</armorPenetrationBase>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>0.36</armorPenetrationBase>
       <stoppingPower>1.05</stoppingPower>
       <speed>78</speed>
     </projectile>
@@ -1067,8 +1067,8 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>50</damageAmountBase>
-      <armorPenetrationBase>0.65</armorPenetrationBase>
+      <damageAmountBase>68</damageAmountBase>
+      <armorPenetrationBase>0.90</armorPenetrationBase>
       <stoppingPower>2.5</stoppingPower>
       <speed>58</speed>
     </projectile>
@@ -1087,8 +1087,8 @@
     </graphicData>
     <modExtensions>
       <li Class="RukayaRace.Projectiles.RukayaSpallingProjectileExtension">
-        <directDamage>55</directDamage>
-        <directArmorPenetration>0.85</directArmorPenetration>
+        <directDamage>72</directDamage>
+        <directArmorPenetration>1.05</directArmorPenetration>
         <directDamageDef>Rukaya_BreachingHESH</directDamageDef>
         <spallFragmentProjectile>Rukaya_Recoilless_SpallFragment</spallFragmentProjectile>
         <spallCount>6</spallCount>
@@ -2300,7 +2300,7 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Machinegun</defaultProjectile>
         <warmupTime>1.95</warmupTime>
-        <range>28.9</range>
+        <range>30.9</range>
         <burstShotCount>6</burstShotCount>
         <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
         <soundCast>Shot_Minigun</soundCast>
@@ -2350,11 +2350,11 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
     <statBases>
       <WorkToMake>90000</WorkToMake>
       <Mass>9.5</Mass>
-      <AccuracyTouch>0.28</AccuracyTouch>
-      <AccuracyShort>0.34</AccuracyShort>
-      <AccuracyMedium>0.34</AccuracyMedium>
-      <AccuracyLong>0.24</AccuracyLong>
-      <RangedWeapon_Cooldown>1.95</RangedWeapon_Cooldown>
+      <AccuracyTouch>0.38</AccuracyTouch>
+      <AccuracyShort>0.44</AccuracyShort>
+      <AccuracyMedium>0.42</AccuracyMedium>
+      <AccuracyLong>0.30</AccuracyLong>
+      <RangedWeapon_Cooldown>1.55</RangedWeapon_Cooldown>
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.25</MoveSpeed>
@@ -2398,8 +2398,8 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
     </tools>
     <modExtensions>
       <li Class="RukayaRace.Weapons.RukayaAviationMachinegunJamExtension">
-        <jamChancePerShot>0.03</jamChancePerShot>
-        <jamCooldownMultiplier>2.5</jamCooldownMultiplier>
+        <jamChancePerShot>0.01</jamChancePerShot>
+        <jamCooldownMultiplier>1.6</jamCooldownMultiplier>
       </li>
     </modExtensions>
     <comps>
@@ -2517,7 +2517,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.44</AccuracyShort>
       <AccuracyMedium>0.32</AccuracyMedium>
       <AccuracyLong>0.16</AccuracyLong>
-      <RangedWeapon_Cooldown>3.8</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>3.0</RangedWeapon_Cooldown>
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.32</MoveSpeed>
@@ -2535,7 +2535,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_RecoillessGun</defaultProjectile>
-        <warmupTime>3.7</warmupTime>
+        <warmupTime>3.0</warmupTime>
         <range>31.9</range>
         <soundCast>ThumpCannon_Fire</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>

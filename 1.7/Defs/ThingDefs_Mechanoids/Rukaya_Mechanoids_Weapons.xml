@@ -149,7 +149,7 @@
 
         <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
         <minRange>12</minRange>
-        <range>26.9</range>
+        <range>35.9</range>
         <warmupTime>2.5</warmupTime>
         <burstShotCount>1</burstShotCount>
         <soundCast>RocketswarmLauncher_Fire</soundCast>
@@ -545,7 +545,7 @@
       <damageDef>Bomb</damageDef>
       <damageAmountBase>34</damageAmountBase>
       <armorPenetrationBase>0.6</armorPenetrationBase>
-      <speed>55</speed>
+      <speed>80</speed>
       <explosionRadius>1.9</explosionRadius>
       <flyOverhead>true</flyOverhead>
       <soundExplode>Explosion_Rocket</soundExplode>
@@ -570,7 +570,7 @@
       <damageDef>Bomb</damageDef>
       <damageAmountBase>22</damageAmountBase>
       <armorPenetrationBase>0.5</armorPenetrationBase>
-      <speed>55</speed>
+      <speed>80</speed>
       <explosionRadius>1.3</explosionRadius>
       <soundExplode>Explosion_Flame</soundExplode>
       <preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>

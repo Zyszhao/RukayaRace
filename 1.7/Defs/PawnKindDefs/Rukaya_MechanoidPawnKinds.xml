@@ -53,6 +53,7 @@
     <label>Rukaya laser mechanoid</label>
     <!-- 中文：卢卡娅通用机械“激光型” -->
     <race>Rukaya_MechChassis_Laser</race>
+    <combatPower>700</combatPower>
   </PawnKindDef>
 
   <PawnKindDef ParentName="Rukaya_BaseMechanoidKind">
@@ -60,6 +61,7 @@
     <label>Rukaya autocannon mechanoid</label>
     <!-- 中文：卢卡娅通用机械“机炮型” -->
     <race>Rukaya_MechChassis_MachineCannon</race>
+    <combatPower>550</combatPower>
   </PawnKindDef>
 
   <PawnKindDef ParentName="Rukaya_BaseMechanoidKind">
@@ -67,6 +69,7 @@
     <label>Rukaya line-charge mechanoid</label>
     <!-- 中文：卢卡娅通用机械“扫雷索型” -->
     <race>Rukaya_MechChassis_MineSweeper</race>
+    <combatPower>600</combatPower>
   </PawnKindDef>
 
   <PawnKindDef ParentName="Rukaya_BaseMechanoidKind">
@@ -74,6 +77,7 @@
     <label>Rukaya missile mechanoid</label>
     <!-- 中文：卢卡娅通用机械“导弹型” -->
     <race>Rukaya_MechChassis_SAMLauncher</race>
+    <combatPower>600</combatPower>
   </PawnKindDef>
 
   <PawnKindDef ParentName="Rukaya_BaseMechanoidKind">
@@ -81,6 +85,7 @@
     <label>Rukaya mortar mechanoid</label>
     <!-- 中文：卢卡娅通用机械“迫击炮型” -->
     <race>Rukaya_MechChassis_Mortar</race>
+    <combatPower>750</combatPower>
   </PawnKindDef>
 
   <PawnKindDef ParentName="Rukaya_BaseMechanoidKind">
@@ -88,6 +93,7 @@
     <label>Rukaya plasma mechanoid</label>
     <!-- 中文：卢卡娅通用机械“等离子型” -->
     <race>Rukaya_MechChassis_Plasma</race>
+    <combatPower>600</combatPower>
   </PawnKindDef>
 
   <PawnKindDef ParentName="Rukaya_BaseMechanoidKind">
@@ -95,6 +101,7 @@
     <label>Rukaya rocket mechanoid</label>
     <!-- 中文：卢卡娅通用机械“火箭型” -->
     <race>Rukaya_MechChassis_Rocket</race>
+    <combatPower>750</combatPower>
   </PawnKindDef>
 
 </Defs>

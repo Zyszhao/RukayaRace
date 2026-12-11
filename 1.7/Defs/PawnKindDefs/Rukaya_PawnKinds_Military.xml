@@ -82,7 +82,7 @@
 
   <!-- 特战队公共基线：精英装备、高抗性、生物锁武器 -->
   <PawnKindDef ParentName="Rukaya_MilitaryPawnBase" Name="Rukaya_SpecialOpsPawnBase" Abstract="True">
-    <combatPower>240</combatPower>
+    <combatPower>270</combatPower>
     <itemQuality>Masterwork</itemQuality>
     <gearHealthRange>0.9~1.0</gearHealthRange>
     <initialWillRange>60~90</initialWillRange>
@@ -100,13 +100,16 @@
       <li>Rukaya_PowerArmor</li>
       <li>Rukaya_Underwear</li>
     </apparelTags>
+    <apparelRequired>
+      <li>Rukaya_CombatBodysuit</li>
+    </apparelRequired>
     <specificApparelRequirements>
       <li>
         <bodyPartGroup>Torso</bodyPartGroup>
         <requiredTag>Rukaya_PowerArmor</requiredTag>
       </li>
       <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
+        <bodyPartGroup>FullHead</bodyPartGroup>
         <requiredTag>Rukaya_PowerArmor</requiredTag>
       </li>
     </specificApparelRequirements>
@@ -129,7 +132,7 @@
     <defName>Rukaya_Militia</defName>
     <label>Rukaya militia</label>
     <!-- 中文：卢卡娅民兵 -->
-    <combatPower>60</combatPower>
+    <combatPower>70</combatPower>
     <gearHealthRange>0.5~1.0</gearHealthRange>
     <weaponMoney>400~1200</weaponMoney>
     <weaponTags>
@@ -184,7 +187,7 @@
     <defName>Rukaya_MilitiaMelee</defName>
     <label>Rukaya militia melee</label>
     <!-- 中文：卢卡娅民兵近战兵 -->
-    <combatPower>60</combatPower>
+    <combatPower>70</combatPower>
     <gearHealthRange>0.5~1.0</gearHealthRange>
     <weaponMoney>400~1200</weaponMoney>
     <weaponTags>
@@ -240,7 +243,7 @@
     <defName>Rukaya_MilitiaSupport</defName>
     <label>Rukaya militia support</label>
     <!-- 中文：卢卡娅民兵支援兵 -->
-    <combatPower>75</combatPower>
+    <combatPower>220</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <gearHealthRange>0.5~1.0</gearHealthRange>
     <weaponMoney>700~1500</weaponMoney>
@@ -294,7 +297,7 @@
     <defName>Rukaya_RegularRifleman</defName>
     <label>Rukaya regular rifleman</label>
     <!-- 中文：卢卡娅正规军步枪手 -->
-    <combatPower>110</combatPower>
+    <combatPower>125</combatPower>
     <weaponMoney>400~1200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_Rifle</li>
@@ -353,7 +356,7 @@
     <defName>Rukaya_RegularGrenadier</defName>
     <label>Rukaya regular grenadier</label>
     <!-- 中文：卢卡娅正规军掷弹兵 -->
-    <combatPower>110</combatPower>
+    <combatPower>150</combatPower>
     <weaponMoney>350~1200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_GrenadeLauncher</li>
@@ -408,7 +411,7 @@
     <defName>Rukaya_RegularMachinegunner</defName>
     <label>Rukaya regular machinegunner</label>
     <!-- 中文：卢卡娅正规军机枪手 -->
-    <combatPower>125</combatPower>
+    <combatPower>135</combatPower>
     <weaponMoney>600~1500</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_LMG</li>
@@ -463,7 +466,7 @@
     <defName>Rukaya_RegularMarksman</defName>
     <label>Rukaya regular marksman</label>
     <!-- 中文：卢卡娅正规军精确射手 -->
-    <combatPower>115</combatPower>
+    <combatPower>130</combatPower>
     <weaponMoney>700~1500</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_Marksman</li>
@@ -518,7 +521,7 @@
     <defName>Rukaya_RegularRecoilless</defName>
     <label>Rukaya regular recoilless gunner</label>
     <!-- 中文：卢卡娅正规军无后坐力炮手 -->
-    <combatPower>130</combatPower>
+    <combatPower>145</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <weaponMoney>800~1600</weaponMoney>
     <weaponTags>
@@ -569,7 +572,7 @@
     </skills>
   </PawnKindDef>
 
-  <!-- 正规军破门手：固定抽取 T1 十字镐，以 Demolish 攻击承担低级破墙袭击。 -->
+  <!-- 正规军破门手：固定抽取 T1 十字镐，以 Demolish 攻击承担低级破墙袭击，配发护盾腰带掩护近身。 -->
   <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
     <defName>Rukaya_RegularBreacher</defName>
     <label>Rukaya regular breacher</label>
@@ -582,6 +585,9 @@
       <li>Rukaya_T1_BreachingPickaxe</li>
     </weaponTags>
     <apparelMoney>2000~3500</apparelMoney>
+    <apparelRequired>
+      <li>Apparel_ShieldBelt</li>
+    </apparelRequired>
     <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
          与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
          所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
@@ -630,12 +636,12 @@
     </skills>
   </PawnKindDef>
 
-  <!-- 正规军工兵：T1 越级岗位，工兵铲 / 战地十字镐 -->
+  <!-- 正规军工兵：T1 越级岗位，工兵铲 / 战地十字镐，配发护盾腰带掩护近身。 -->
   <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
     <defName>Rukaya_RegularSapper</defName>
     <label>Rukaya regular sapper</label>
     <!-- 中文：卢卡娅正规军工兵 -->
-    <combatPower>95</combatPower>
+    <combatPower>105</combatPower>
     <!-- Mining 4~9 已满足原版备用工兵的最低采矿等级；工具自带 Demolish。 -->
     <canBeSapper>true</canBeSapper>
     <weaponMoney>300~1200</weaponMoney>
@@ -643,6 +649,9 @@
       <li>Rukaya_T1_MeleeTool</li>
     </weaponTags>
     <apparelMoney>2000~3500</apparelMoney>
+    <apparelRequired>
+      <li>Apparel_ShieldBelt</li>
+    </apparelRequired>
     <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
          与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
          所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
@@ -700,7 +709,7 @@
     <defName>Rukaya_RegularSniper</defName>
     <label>Rukaya regular sniper</label>
     <!-- 中文：卢卡娅正规军狙击手 -->
-    <combatPower>135</combatPower>
+    <combatPower>145</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <weaponMoney>700~1500</weaponMoney>
     <weaponTags>
@@ -747,6 +756,55 @@
       <li>
         <skill>Shooting</skill>
         <range>9~14</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- 正规军空爆手：三联空爆发射器，每队至多一名 -->
+  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+    <defName>Rukaya_RegularAirburst</defName>
+    <label>Rukaya regular airburst gunner</label>
+    <!-- 中文：卢卡娅正规军空爆手 -->
+    <combatPower>250</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <weaponMoney>700~1500</weaponMoney>
+    <weaponTags>
+      <li>Rukaya_T1_SupportLauncher</li>
+    </weaponTags>
+    <apparelMoney>2000~3500</apparelMoney>
+    <apparelTags>
+      <li>Rukaya_Dress_Service</li>
+      <li>Rukaya_Underwear</li>
+    </apparelTags>
+    <apparelDisallowTags>
+      <li>Rukaya_PowerArmor</li>
+    </apparelDisallowTags>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <requiredTag>Rukaya_Dress_Service</requiredTag>
+      </li>
+      <li>
+        <bodyPartGroup>UpperHead</bodyPartGroup>
+        <apparelLayer>Overhead</apparelLayer>
+        <requiredTag>Rukaya_Dress_Service</requiredTag>
+      </li>
+    </specificApparelRequirements>
+    <backstoryFiltersOverride>
+      <li>
+        <categoriesChildhood>
+          <li>Rukaya_ChildGeneral</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultGeneral</li>
+        </categoriesAdulthood>
+      </li>
+    </backstoryFiltersOverride>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>7~12</range>
       </li>
     </skills>
   </PawnKindDef>
@@ -909,7 +967,7 @@
     </skills>
   </PawnKindDef>
 
-  <!-- 特战近战：动力剑 -->
+  <!-- 特战近战：动力剑，配发护盾腰带 -->
   <PawnKindDef ParentName="Rukaya_SpecialOpsPawnBase">
     <defName>Rukaya_SpetsnazBlade</defName>
     <label>Rukaya special operations blade</label>
@@ -918,6 +976,9 @@
     <weaponTags>
       <li>Rukaya_T3_MeleeBlade</li>
     </weaponTags>
+    <apparelRequired>
+      <li>Apparel_ShieldBelt</li>
+    </apparelRequired>
     <skills>
       <li>
         <skill>Melee</skill>
@@ -926,6 +987,29 @@
       <li>
         <skill>Shooting</skill>
         <range>4~8</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- 特战空爆手：三联空爆发射器 + 动力甲，每队至多一名 -->
+  <PawnKindDef ParentName="Rukaya_SpecialOpsPawnBase">
+    <defName>Rukaya_SpetsnazAirburst</defName>
+    <label>Rukaya special operations airburst gunner</label>
+    <!-- 中文：卢卡娅特战空爆手 -->
+    <combatPower>300</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <weaponMoney>1500~3000</weaponMoney>
+    <weaponTags>
+      <li>Rukaya_T1_SupportLauncher</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~16</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>5~10</range>
       </li>
     </skills>
   </PawnKindDef>

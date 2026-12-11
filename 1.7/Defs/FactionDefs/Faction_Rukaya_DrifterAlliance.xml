@@ -49,59 +49,43 @@
     <visitorTraderKinds Inherit="false" />
     <baseTraderKinds Inherit="false" />
     <canRequestTraders>false</canRequestTraders>
+    <maxPawnCostPerTotalPointsCurve Inherit="False">
+      <points>
+        <li>(0, 75)</li>
+        <li>(400, 145)</li>
+        <li>(900, 230)</li>
+        <li>(1500, 320)</li>
+        <li>(2500, 560)</li>
+        <li>(3500, 760)</li>
+        <li>(10000, 1200)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
 
     <!-- ============================================================================
          生成组 pawnGroupMakers
          ============================================================================
-         词条与岗位定义见 1.6/Defs/PawnKindDefs/Rukaya_PawnKinds_Military.xml，
+         词条与岗位定义见 1.7/Defs/PawnKindDefs/Rukaya_PawnKinds_Military.xml，
          岗位清单见 设计文档/卢卡娅_PawnKind四级体系与武器服装词条建议.md。
 
-         Combat 四个人类编组 + 三种机械化编组；Settlement 保留四个人类编组：
-           1) 全是特战队          —— 稀有（commonality 5），全员动力甲 T3
-           2) 全是正规军，带军官   —— 主力（commonality 100）
-           3) 正规军与民兵混合     —— 常备（commonality 30）
-           4) 民兵为主            —— 常见（commonality 45）
-           5) 正规军与机械支援    —— 常备（仅 Combat，commonality 30）
-           6) 特战队与机械支援    —— 低频（仅 Combat，commonality 10）
-           7) 纯机械体            —— 稀有（仅 Combat，commonality 5）
+         Combat 统一七个主力编组 + 领袖保底组（与残星兵团队列对齐，日常不刷军官）；
+         Settlement 保留四个人类编组：
+           1) 正规军主力            —— commonality 100
+           2) 正规军与民兵混编      —— commonality 35
+           3) 民兵应急              —— commonality 20
+           4) 正规军与机械支援      —— 仅 Combat，commonality 35
+           5) 纯特战队              —— commonality 15，全员动力甲 T3 + 紧身衣
+           6) 特战队与机械支援      —— 仅 Combat，commonality 15
+           7) 纯机械体              —— 仅 Combat，commonality 5
+           8) 领袖生成保底组        —— commonality 0.01（供 TryGenerateNewLeader 扫描）
          三种机械化编组参考 Miho：机械体直接加入 options、统一扣除袭击点数，不另行追加免费单位。
-         纯机械与特战机械组排除 Siege、Sappers、Breaching，避免选择缺少对应人类专职兵的策略；
-         原四组仍承担围攻、工兵与破墙。机械体受继承的单兵点数上限限制，低点数时这些组不可用。
+         纯特战、特战机械与纯机械组排除工兵与破墙策略，避免选择缺少对应人类专职兵的策略；
+         常规四组仍承担围攻、工兵与破墙。机械体与特战队受 maxPawnCostPerTotalPointsCurve 分档放行。
          混合 options 是随机候选池，不保证每次都抽到其中的每一种兵种。
-         Peaceful / Trader：平民为主，带少量民兵与一名军官（外事/护卫性质）。
-
-         说明 1：Rukaya_Commissar 是派系领袖专用 kind（factionLeader=true）。
-                 Faction.TryGenerateNewLeader 只扫 kindDef = Combat 的生成组，
-                 所以它必须留在 Combat 组里（这里是「全是正规军，带军官」）。
-        说明 2：Rukaya_Officer 不承担领袖身份，但装备偏好与领袖一致；
-                 它被放进「全是正规军，带军官」「民兵为主」两组（Combat 与 Settlement 各一组）
-                 以及 Peaceful / Trader，以保证"日常刷得出来"；
-                 「正规军与民兵混合」组按需求只放正规军与民兵，**不带军官**。
-        说明 3：maxPerGroup 已在 kind 上限制（无后坐力炮手 / 狙击手 / 特战狙击 /
-                 反装甲 / 民兵支援每队至多 1 名），因此权重不需要额外压低。
-        说明 4（Trader 组现状）：本派系 caravanTraderKinds / visitorTraderKinds /
-                 baseTraderKinds 全部显式清空且 canRequestTraders=false，
-                 而原版 PawnGroupKindWorker_Trader 只读取 PawnGroupMaker 的
-                 traders / carriers / guards 三个列表、完全不看 options。
-                 所以这里按需求写的 options 目前**不会实际触发**，只是把
-                 "平民为主 + 少量民兵"的编成意图落在 Def 上；等将来补
-                 TraderKindDef + 商队驮兽并恢复 canRequestTraders 时，
-                 需要把这一组改写成 traders / carriers / guards 三列表形式。
+         Peaceful / Trader / Settlement：保留军官带队与平民护卫配置。
          ============================================================================ -->
     <pawnGroupMakers Inherit="false">
-      <!-- ========== Combat：全是特战队（稀有） ========== -->
-      <li>
-        <kindDef>Combat</kindDef>
-        <commonality>5</commonality>
-        <options>
-          <Rukaya_SpetsnazAssault>8</Rukaya_SpetsnazAssault>
-          <Rukaya_SpetsnazSupport>2</Rukaya_SpetsnazSupport>
-          <Rukaya_SpetsnazSniper>1</Rukaya_SpetsnazSniper>
-          <Rukaya_SpetsnazBlade>1</Rukaya_SpetsnazBlade>
-          <Rukaya_SpetsnazAntiArmor>1</Rukaya_SpetsnazAntiArmor>
-        </options>
-      </li>
-      <!-- ========== Combat：全是正规军，带军官（主力） ========== -->
+      <!-- ========== Combat：正规军主力（不刷军官） ========== -->
       <li>
         <kindDef>Combat</kindDef>
         <commonality>100</commonality>
@@ -112,67 +96,87 @@
           <Rukaya_RegularMarksman>3</Rukaya_RegularMarksman>
           <Rukaya_RegularBreacher>3</Rukaya_RegularBreacher>
           <Rukaya_RegularSapper>2</Rukaya_RegularSapper>
-          <Rukaya_RegularRecoilless>1</Rukaya_RegularRecoilless>
+          <Rukaya_RegularRecoilless>2</Rukaya_RegularRecoilless>
           <Rukaya_RegularSniper>1</Rukaya_RegularSniper>
-          <Rukaya_Officer>4</Rukaya_Officer>
-          <Rukaya_Commissar>1</Rukaya_Commissar>
+          <Rukaya_RegularAirburst>1</Rukaya_RegularAirburst>
         </options>
       </li>
-      <!-- ========== Combat：正规军与民兵混合（只有正规军 + 民兵，不带军官） ========== -->
+      <!-- ========== Combat：正规军与民兵混编 ========== -->
       <li>
         <kindDef>Combat</kindDef>
-        <commonality>30</commonality>
+        <commonality>35</commonality>
         <options>
-          <Rukaya_RegularRifleman>10</Rukaya_RegularRifleman>
+          <Rukaya_RegularRifleman>12</Rukaya_RegularRifleman>
+          <Rukaya_RegularGrenadier>2</Rukaya_RegularGrenadier>
           <Rukaya_RegularMachinegunner>2</Rukaya_RegularMachinegunner>
-          <Rukaya_RegularMarksman>1</Rukaya_RegularMarksman>
-          <Rukaya_Militia>12</Rukaya_Militia>
+          <Rukaya_RegularMarksman>2</Rukaya_RegularMarksman>
+          <Rukaya_RegularBreacher>2</Rukaya_RegularBreacher>
+          <Rukaya_RegularSapper>1</Rukaya_RegularSapper>
+          <Rukaya_Militia>10</Rukaya_Militia>
           <Rukaya_MilitiaMelee>6</Rukaya_MilitiaMelee>
           <Rukaya_MilitiaSupport>1</Rukaya_MilitiaSupport>
         </options>
       </li>
-      <!-- ========== Combat：民兵为主（带一名军官带队） ========== -->
+      <!-- ========== Combat：民兵应急 ========== -->
       <li>
         <kindDef>Combat</kindDef>
-        <commonality>45</commonality>
+        <commonality>20</commonality>
         <options>
-          <Rukaya_Militia>20</Rukaya_Militia>
-          <Rukaya_MilitiaMelee>12</Rukaya_MilitiaMelee>
-          <Rukaya_MilitiaSupport>2</Rukaya_MilitiaSupport>
-          <Rukaya_RegularRifleman>3</Rukaya_RegularRifleman>
+          <Rukaya_Militia>18</Rukaya_Militia>
+          <Rukaya_MilitiaMelee>10</Rukaya_MilitiaMelee>
+          <Rukaya_MilitiaSupport>1</Rukaya_MilitiaSupport>
+          <Rukaya_RegularRifleman>6</Rukaya_RegularRifleman>
+          <Rukaya_RegularBreacher>2</Rukaya_RegularBreacher>
           <Rukaya_RegularSapper>1</Rukaya_RegularSapper>
-          <Rukaya_Officer>1</Rukaya_Officer>
         </options>
       </li>
-      <!-- ========== Combat：正规军与机械支援（参考 Miho 的混合 options） ========== -->
+      <!-- ========== Combat：正规军与机械支援 ========== -->
       <li>
         <kindDef>Combat</kindDef>
-        <commonality>30</commonality>
+        <commonality>35</commonality>
         <disallowedStrategies>
           <li>Siege</li>
         </disallowedStrategies>
         <options>
-          <Rukaya_RegularRifleman>20</Rukaya_RegularRifleman>
+          <Rukaya_RegularRifleman>18</Rukaya_RegularRifleman>
           <Rukaya_RegularGrenadier>4</Rukaya_RegularGrenadier>
           <Rukaya_RegularMachinegunner>3</Rukaya_RegularMachinegunner>
           <Rukaya_RegularMarksman>3</Rukaya_RegularMarksman>
-          <Rukaya_RegularBreacher>3</Rukaya_RegularBreacher>
+          <Rukaya_RegularBreacher>2</Rukaya_RegularBreacher>
           <Rukaya_RegularSapper>2</Rukaya_RegularSapper>
-          <Rukaya_Officer>2</Rukaya_Officer>
+          <Rukaya_RegularAirburst>1</Rukaya_RegularAirburst>
           <Rukaya_MechChassis_Laser>3</Rukaya_MechChassis_Laser>
           <Rukaya_MechChassis_MachineCannon>3</Rukaya_MechChassis_MachineCannon>
+          <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
+          <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
           <Rukaya_MechChassis_MineSweeper>1</Rukaya_MechChassis_MineSweeper>
           <Rukaya_MechChassis_SAMLauncher>1</Rukaya_MechChassis_SAMLauncher>
           <Rukaya_MechChassis_Mortar>1</Rukaya_MechChassis_Mortar>
-          <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
-          <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
           <Rukaya_MechShield>1</Rukaya_MechShield>
+        </options>
+      </li>
+      <!-- ========== Combat：纯特战队 ========== -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>15</commonality>
+        <disallowedStrategies>
+          <li>ImmediateAttackSappers</li>
+          <li>ImmediateAttackBreaching</li>
+          <li>ImmediateAttackBreachingSmart</li>
+        </disallowedStrategies>
+        <options>
+          <Rukaya_SpetsnazAssault>8</Rukaya_SpetsnazAssault>
+          <Rukaya_SpetsnazSupport>2</Rukaya_SpetsnazSupport>
+          <Rukaya_SpetsnazSniper>1</Rukaya_SpetsnazSniper>
+          <Rukaya_SpetsnazBlade>2</Rukaya_SpetsnazBlade>
+          <Rukaya_SpetsnazAntiArmor>1</Rukaya_SpetsnazAntiArmor>
+          <Rukaya_SpetsnazAirburst>1</Rukaya_SpetsnazAirburst>
         </options>
       </li>
       <!-- ========== Combat：特战队与机械支援 ========== -->
       <li>
         <kindDef>Combat</kindDef>
-        <commonality>10</commonality>
+        <commonality>15</commonality>
         <disallowedStrategies>
           <li>Siege</li>
           <li>ImmediateAttackSappers</li>
@@ -183,19 +187,20 @@
           <Rukaya_SpetsnazAssault>8</Rukaya_SpetsnazAssault>
           <Rukaya_SpetsnazSupport>2</Rukaya_SpetsnazSupport>
           <Rukaya_SpetsnazSniper>1</Rukaya_SpetsnazSniper>
-          <Rukaya_SpetsnazBlade>1</Rukaya_SpetsnazBlade>
+          <Rukaya_SpetsnazBlade>2</Rukaya_SpetsnazBlade>
           <Rukaya_SpetsnazAntiArmor>1</Rukaya_SpetsnazAntiArmor>
+          <Rukaya_SpetsnazAirburst>1</Rukaya_SpetsnazAirburst>
           <Rukaya_MechChassis_Laser>3</Rukaya_MechChassis_Laser>
           <Rukaya_MechChassis_MachineCannon>3</Rukaya_MechChassis_MachineCannon>
+          <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
+          <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
           <Rukaya_MechChassis_MineSweeper>1</Rukaya_MechChassis_MineSweeper>
           <Rukaya_MechChassis_SAMLauncher>1</Rukaya_MechChassis_SAMLauncher>
           <Rukaya_MechChassis_Mortar>1</Rukaya_MechChassis_Mortar>
-          <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
-          <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
           <Rukaya_MechShield>1</Rukaya_MechShield>
         </options>
       </li>
-      <!-- ========== Combat：纯机械体袭击 ========== -->
+      <!-- ========== Combat：纯机械体 ========== -->
       <li>
         <kindDef>Combat</kindDef>
         <commonality>5</commonality>
@@ -208,12 +213,21 @@
         <options>
           <Rukaya_MechChassis_Laser>3</Rukaya_MechChassis_Laser>
           <Rukaya_MechChassis_MachineCannon>3</Rukaya_MechChassis_MachineCannon>
+          <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
+          <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
           <Rukaya_MechChassis_MineSweeper>1</Rukaya_MechChassis_MineSweeper>
           <Rukaya_MechChassis_SAMLauncher>1</Rukaya_MechChassis_SAMLauncher>
           <Rukaya_MechChassis_Mortar>1</Rukaya_MechChassis_Mortar>
-          <Rukaya_MechChassis_Plasma>2</Rukaya_MechChassis_Plasma>
-          <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
           <Rukaya_MechShield>1</Rukaya_MechShield>
+        </options>
+      </li>
+      <!-- ========== Combat：领袖生成保底组（供 TryGenerateNewLeader 扫描） ========== -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>0.01</commonality>
+        <options>
+          <Rukaya_Commissar>1</Rukaya_Commissar>
+          <Rukaya_RegularRifleman>10</Rukaya_RegularRifleman>
         </options>
       </li>
       <!-- ========== Peaceful：平民为主，带少量民兵与一名军官 ========== -->
