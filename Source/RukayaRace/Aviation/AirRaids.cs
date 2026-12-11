@@ -6,6 +6,8 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
+using Verse.AI.Group;
 
 namespace RukayaAviation;
 
@@ -336,6 +338,8 @@ public static class AirRaids
 {
     private const int InitialSupportDelayTicks = 420;
     private const int StaggerSupportDelayTicks = 240;
+    private const int RaidTargetRescanIntervalTicks = 120;
+    private const int RaidNoTargetExitDelayTicks = 900;
 
     public static Faction HostileFaction()
     {
@@ -388,7 +392,7 @@ public static class AirRaids
     }
 
     // Strict anti-EVP enemy air-support loadout:
-    // Wing/center pylons only; only Cannon, Rocket, Bomb, or IncendiaryBomb.
+    // Wing/center pylons only; prioritizes Bombs > Rockets > Cannon.
     // Never equips ActiveMatterMissile, ClusterBomb, or GroundMissile.
     private static void ConfigureSupportLoadout(Aircraft plane, bool heavy)
     {
@@ -401,6 +405,7 @@ public static class AirRaids
 
         StoreKind weapon;
         int roundsPerPylon;
+        int secondaryRocketPerPylon = 0;
         int maxPasses;
         int duration;
         int rocketSalvo = 4;
@@ -409,68 +414,76 @@ public static class AirRaids
         float roll = Rand.Value;
         if (!heavy)
         {
-            if (roll < 0.35f)
+            if (roll < 0.40f)
             {
-                weapon = StoreKind.Cannon;
-                roundsPerPylon = 60; // 120 rounds total across 2 pylons
-                maxPasses = 3;
-                duration = 5400;
+                weapon = StoreKind.Bomb;
+                roundsPerPylon = 4; // 8 HE bombs on inner pair (2 passes)
+                secondaryRocketPerPylon = 4; // 8 rockets on outer pair (2 passes)
+                rocketSalvo = 4;
+                maxPasses = 4;
+                duration = 12000;
             }
-            else if (roll < 0.70f)
+            else if (roll < 0.55f)
+            {
+                weapon = StoreKind.IncendiaryBomb;
+                roundsPerPylon = 4; // 8 incendiary bombs on inner pair (2 passes)
+                secondaryRocketPerPylon = 4; // 8 rockets on outer pair (2 passes)
+                rocketSalvo = 4;
+                maxPasses = 4;
+                duration = 12000;
+            }
+            else if (roll < 0.90f)
             {
                 weapon = StoreKind.Rocket;
                 roundsPerPylon = 8; // 16 rockets total across 2 pylons
                 rocketSalvo = 4;
                 maxPasses = 4;
-                duration = 6000;
-            }
-            else if (roll < 0.90f)
-            {
-                weapon = StoreKind.Bomb;
-                roundsPerPylon = 4; // 8 HE bombs total across 2 pylons
-                maxPasses = 3;
-                duration = 5400;
+                duration = 12000;
             }
             else
             {
-                weapon = StoreKind.IncendiaryBomb;
-                roundsPerPylon = 4; // 8 incendiary bombs total across 2 pylons
+                weapon = StoreKind.Cannon;
+                roundsPerPylon = 60; // 120 rounds total across 2 pylons
                 maxPasses = 3;
-                duration = 5400;
+                duration = 12000;
             }
         }
         else
         {
-            if (roll < 0.30f)
+            if (roll < 0.45f)
+            {
+                weapon = StoreKind.Bomb;
+                roundsPerPylon = 8; // 4+4 wing + 8 center = 16 HE bombs total
+                secondaryRocketPerPylon = 6; // 12 rockets on mid pair
+                rocketSalvo = 6;
+                maxPasses = 5;
+                duration = 15000;
+                useCenterPylon = true;
+            }
+            else if (roll < 0.60f)
+            {
+                weapon = StoreKind.IncendiaryBomb;
+                roundsPerPylon = 8; // 4+4 wing + 8 center = 16 incendiary bombs total
+                secondaryRocketPerPylon = 6; // 12 rockets on mid pair
+                rocketSalvo = 6;
+                maxPasses = 5;
+                duration = 15000;
+                useCenterPylon = true;
+            }
+            else if (roll < 0.90f)
             {
                 weapon = StoreKind.Rocket;
                 roundsPerPylon = 15; // 30 rockets total across 2 pylons
                 rocketSalvo = 6;
                 maxPasses = 5;
-                duration = 7200;
+                duration = 15000;
             }
-            else if (roll < 0.50f)
+            else
             {
                 weapon = StoreKind.Cannon;
                 roundsPerPylon = 80; // 160 rounds total across 2 pylons
                 maxPasses = 4;
-                duration = 6600;
-            }
-            else if (roll < 0.85f)
-            {
-                weapon = StoreKind.Bomb;
-                roundsPerPylon = 8; // 4+4 wing + up to 8 center = 16 HE bombs total
-                maxPasses = 4;
-                duration = 7200;
-                useCenterPylon = true;
-            }
-            else
-            {
-                weapon = StoreKind.IncendiaryBomb;
-                roundsPerPylon = 8; // 4+4 wing + up to 8 center = 16 incendiary bombs total
-                maxPasses = 4;
-                duration = 7200;
-                useCenterPylon = true;
+                duration = 15000;
             }
         }
 
@@ -492,6 +505,17 @@ public static class AirRaids
             plane.mounts[centerIndex].kind = weapon;
             plane.mounts[centerIndex].rounds = Math.Min(roundsPerPylon, plane.StoreCapacity(centerIndex, weapon));
         }
+
+        if (secondaryRocketPerPylon > 0)
+        {
+            for (int offset = -2; offset <= 2; offset += 4)
+            {
+                int index = plane.CenterHardpoint + offset;
+                if (!plane.CanMount(index, StoreKind.Rocket)) continue;
+                plane.mounts[index].kind = StoreKind.Rocket;
+                plane.mounts[index].rounds = Math.Min(secondaryRocketPerPylon, plane.StoreCapacity(index, StoreKind.Rocket));
+            }
+        }
     }
 
     private static AttackKind SelectAllowedRaidWeapon(Aircraft p)
@@ -503,94 +527,140 @@ public static class AirRaids
         return AttackKind.None;
     }
 
-    private static bool TrySelectRaidTargetCenter(Map map, Faction raidFaction, int margin, out IntVec3 center)
+    public static void CheckGroundForceSync(Aircraft p)
     {
+        if (p == null || !p.raid || p.raidExiting || p.Map == null || p.Faction == null) return;
+
+        int activeFighters = 0;
+        List<Pawn> factionPawns = p.Map.mapPawns.SpawnedPawnsInFaction(p.Faction);
+        for (int i = 0; i < factionPawns.Count; i++)
+        {
+            Pawn pawn = factionPawns[i];
+            if (pawn == null || pawn.Dead || pawn.Downed) continue;
+            if (!IsGroundPawnRetreating(pawn))
+                activeFighters++;
+        }
+
+        if (activeFighters > 0)
+        {
+            p.raidHadGroundForce = true;
+            return;
+        }
+
+        if (p.raidHadGroundForce)
+            p.BeginRaidExit();
+    }
+
+    private static bool IsGroundPawnRetreating(Pawn pawn)
+    {
+        if (pawn.MentalStateDef == MentalStateDefOf.PanicFlee)
+            return true;
+
+        DutyDef dutyDef = pawn.mindState?.duty?.def;
+        if (dutyDef != null && (dutyDef == DutyDefOf.ExitMapBest
+            || dutyDef == DutyDefOf.ExitMapBestAndDefendSelf
+            || dutyDef == DutyDefOf.ExitMapRandom
+            || dutyDef == DutyDefOf.ExitMapNearDutyTarget))
+        {
+            return true;
+        }
+
+        LordToil toil = pawn.GetLord()?.CurLordToil;
+        return toil is LordToil_PanicFlee or LordToil_ExitMap or LordToil_ExitMapTraderFighting;
+    }
+
+    private static bool TryOrderReachableRaidPass(Aircraft p, AttackKind kind, int margin, int halfSpan, out bool anyHostileOnMap)
+    {
+        Map map = p.Map;
+        Faction raidFaction = p.Faction;
+        anyHostileOnMap = false;
+
         bool InSafeArea(IntVec3 pos)
             => pos.x >= margin && pos.x <= map.Size.x - 1 - margin
             && pos.z >= margin && pos.z <= map.Size.z - 1 - margin;
 
-        IntVec3 ClampToSafeArea(IntVec3 pos)
-            => new IntVec3(
-                Mathf.Clamp(pos.x, margin, map.Size.x - 1 - margin),
-                0,
-                Mathf.Clamp(pos.z, margin, map.Size.z - 1 - margin));
-
-        // 1. Any living hostile pawn (player, hostile NPC factions, mechanoids, insectoids) in safe area.
-        List<IntVec3> hostilePawnsInSafeArea = new();
-        List<IntVec3> hostilePawnsOutsideSafeArea = new();
+        List<IntVec3> safeHostilePawns = new();
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn pawn = pawns[i];
             if (pawn == null || pawn.Dead || pawn.Downed || pawn.Position.Fogged(map)) continue;
             if (pawn.Faction == null || !pawn.Faction.HostileTo(raidFaction)) continue;
+            anyHostileOnMap = true;
             if (InSafeArea(pawn.Position))
-                hostilePawnsInSafeArea.Add(pawn.Position);
-            else
-                hostilePawnsOutsideSafeArea.Add(pawn.Position);
+                safeHostilePawns.Add(pawn.Position);
         }
 
-        if (hostilePawnsInSafeArea.Count > 0)
-        {
-            center = hostilePawnsInSafeArea.RandomElement();
-            return true;
-        }
-
-        // 2. Hostile combat turrets / buildings in safe area.
-        List<IntVec3> hostileTurrets = new();
+        List<IntVec3> safeHostileTurrets = new();
         if (Faction.OfPlayer != null && Faction.OfPlayer.HostileTo(raidFaction))
         {
             foreach (Building b in map.listerBuildings.allBuildingsColonistCombatTargets.OfType<Building>())
             {
-                if (b.Spawned && !(b is Aircraft) && !b.Position.Fogged(map) && InSafeArea(b.Position))
-                    hostileTurrets.Add(b.Position);
+                if (b.Spawned && !(b is Aircraft) && !b.Position.Fogged(map))
+                {
+                    anyHostileOnMap = true;
+                    if (InSafeArea(b.Position))
+                        safeHostileTurrets.Add(b.Position);
+                }
             }
         }
 
-        foreach (Building_Turret turret in map.listerThings.AllThings.OfType<Building_Turret>())
-        {
-            if (turret.Spawned && turret.Faction != null && turret.Faction.HostileTo(raidFaction)
-                && !turret.Position.Fogged(map) && InSafeArea(turret.Position)
-                && !hostileTurrets.Contains(turret.Position))
-            {
-                hostileTurrets.Add(turret.Position);
-            }
-        }
-
-        if (hostileTurrets.Count > 0)
-        {
-            center = hostileTurrets.RandomElement();
-            return true;
-        }
-
-        // 3. Living hostile pawns outside safe margin (e.g. edge skirmishes in NPC-vs-NPC or Arena).
-        if (hostilePawnsOutsideSafeArea.Count > 0)
-        {
-            center = ClampToSafeArea(hostilePawnsOutsideSafeArea.RandomElement());
-            return true;
-        }
-
-        // 4. Any non-aircraft hostile building.
-        List<IntVec3> hostileBuildings = new();
+        List<IntVec3> safeHostileBuildings = new();
         IReadOnlyList<Thing> allThings = map.listerThings.AllThings;
         for (int i = 0; i < allThings.Count; i++)
         {
-            Thing t = allThings[i];
-            if (t is Building && !(t is Aircraft) && t.Spawned
-                && t.Faction != null && t.Faction.HostileTo(raidFaction)
-                && !t.Position.Fogged(map))
+            if (allThings[i] is not Building b || b is Aircraft || !b.Spawned) continue;
+            if (b.Faction == null || !b.Faction.HostileTo(raidFaction) || b.Position.Fogged(map)) continue;
+            anyHostileOnMap = true;
+            if (!InSafeArea(b.Position)) continue;
+            if (b is Building_Turret)
             {
-                hostileBuildings.Add(t.Position);
+                if (!safeHostileTurrets.Contains(b.Position))
+                    safeHostileTurrets.Add(b.Position);
+            }
+            else
+            {
+                safeHostileBuildings.Add(b.Position);
             }
         }
 
-        if (hostileBuildings.Count > 0)
+        List<IntVec3> candidates = new();
+        safeHostilePawns.Shuffle();
+        for (int i = 0; i < Math.Min(8, safeHostilePawns.Count); i++)
+            candidates.Add(safeHostilePawns[i]);
+
+        safeHostileTurrets.Shuffle();
+        for (int i = 0; i < Math.Min(4, safeHostileTurrets.Count); i++)
         {
-            center = ClampToSafeArea(hostileBuildings.RandomElement());
-            return true;
+            if (!candidates.Contains(safeHostileTurrets[i]))
+                candidates.Add(safeHostileTurrets[i]);
         }
 
-        center = IntVec3.Invalid;
+        safeHostileBuildings.Shuffle();
+        for (int i = 0; i < Math.Min(4, safeHostileBuildings.Count); i++)
+        {
+            if (!candidates.Contains(safeHostileBuildings[i]))
+                candidates.Add(safeHostileBuildings[i]);
+        }
+
+        if (candidates.Count == 0)
+            return false;
+
+        IntVec3[] dirs = p.passes % 2 == 0
+            ? new[] { IntVec3.East, IntVec3.West, IntVec3.North, IntVec3.South }
+            : new[] { IntVec3.West, IntVec3.East, IntVec3.South, IntVec3.North };
+
+        for (int c = 0; c < candidates.Count; c++)
+        {
+            IntVec3 center = candidates[c];
+            for (int i = 0; i < dirs.Length; i++)
+            {
+                IntVec3 dir = dirs[i];
+                if (p.OrderAttack(kind, center - dir * halfSpan, center + dir * halfSpan, silent: true))
+                    return true;
+            }
+        }
+
         return false;
     }
 
@@ -605,23 +675,33 @@ public static class AirRaids
 
         int margin = Math.Min(56, Math.Max(46, Math.Min(p.Map.Size.x, p.Map.Size.z) / 2 - 4));
         int halfSpan = Math.Min(12, Math.Max(4, margin - 44));
-        if (!TrySelectRaidTargetCenter(p.Map, p.Faction, margin, out IntVec3 center))
+        if (TryOrderReachableRaidPass(p, kind, margin, halfSpan, out bool anyHostileOnMap))
+        {
+            p.raidNoTargetStartTick = 0;
+            p.raidNextScanTick = 0;
+            p.passes++;
+            return;
+        }
+
+        int now = Find.TickManager.TicksGame;
+        if (anyHostileOnMap)
+        {
+            p.raidNoTargetStartTick = 0;
+            p.raidNextScanTick = now + RaidTargetRescanIntervalTicks;
+            if (p.Heavy && !p.loitering) p.Loiter();
+            return;
+        }
+
+        if (p.raidNoTargetStartTick <= 0)
+            p.raidNoTargetStartTick = now;
+
+        if (now - p.raidNoTargetStartTick >= RaidNoTargetExitDelayTicks)
         {
             p.BeginRaidExit();
             return;
         }
 
-        IntVec3[] dirs = p.passes % 2 == 0
-            ? new[] { IntVec3.East, IntVec3.West, IntVec3.North, IntVec3.South }
-            : new[] { IntVec3.West, IntVec3.East, IntVec3.South, IntVec3.North };
-
-        p.passes++;
-        for (int i = 0; i < dirs.Length; i++)
-        {
-            IntVec3 dir = dirs[i];
-            if (p.OrderAttack(kind, center - dir * halfSpan, center + dir * halfSpan, silent: true))
-                return;
-        }
-        p.BeginRaidExit();
+        p.raidNextScanTick = now + RaidTargetRescanIntervalTicks;
+        if (p.Heavy && !p.loitering) p.Loiter();
     }
 }

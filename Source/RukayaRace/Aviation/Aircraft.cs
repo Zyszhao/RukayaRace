@@ -87,6 +87,9 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
     public bool raidEntering, raidExiting;
     public int raidDuration = 3600;
     public int raidMaxPasses;
+    public int raidNoTargetStartTick;
+    public int raidNextScanTick;
+    public bool raidHadGroundForce;
     public bool landingRequested;
     public bool pendingLanding;
     public bool landingReversedOverride;
@@ -692,6 +695,8 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         if (flybyExiting || worldExiting) { TickFlybyExit(); return; }
         if (playerAirdropActive) { TickPlayerAirdrop(); return; }
         if (raid && !raidExiting && (ageTicks >= raidDuration || HitPoints < MaxHitPoints * 0.35f || !HasAnyMountedRounds() && (Heavy || FixedCannon.rounds <= 0))) BeginRaidExit();
+        if (raid && !raidExiting && !raidEntering && this.IsHashIntervalTick(60))
+            AirRaids.CheckGroundForceSync(this);
         if (raid && (raidEntering || raidExiting)) { TickRaidTransit(); return; }
         if (attackPhase != AttackPhase.None) { TickAttack(); SetPositionSafely(); return; }
         if (landingRequested && Heavy)
@@ -723,7 +728,14 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
                 return;
             }
         }
-        if (loitering) { TickLoiter(); return; }
+        if (loitering)
+        {
+            TickLoiter();
+            if (raid && !raidExiting && !raidEntering && attackPhase == AttackPhase.None
+                && Find.TickManager.TicksGame >= raidNextScanTick)
+                AirRaids.RaidPass(this);
+            return;
+        }
         if (Heavy && !exactMoveRoute && !landingRequested && routeIndex < route.Count)
         {
             // Upgrade saved point-chasing orders as well as post-takeoff moves.
@@ -753,7 +765,11 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
                 if (Heavy) yaw = (AV.Flat(EffectiveLandingEnd) - AV.Flat(EffectiveLandingStart)).AngleFlat();
                 return;
             }
-            if (raid) { AirRaids.RaidPass(this); }
+            if (raid)
+            {
+                if (Find.TickManager.TicksGame >= raidNextScanTick) AirRaids.RaidPass(this);
+                return;
+            }
             else if (Heavy) { Loiter(); return; }
         }
         if (routeIndex < route.Count)
@@ -1267,6 +1283,9 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         Scribe_Values.Look(ref loitering, "loitering"); Scribe_Values.Look(ref loiterCenter, "loiterCenter"); Scribe_Values.Look(ref loiterAngle, "loiterAngle"); Scribe_Values.Look(ref loiterDirection, "loiterDirection", 1);
         Scribe_Values.Look(ref raidEntering, "raidEntering"); Scribe_Values.Look(ref raidExiting, "raidExiting"); Scribe_Values.Look(ref raidDuration, "raidDuration", 3600);
         Scribe_Values.Look(ref raidMaxPasses, "ravRaidMaxPasses", 0);
+        Scribe_Values.Look(ref raidNoTargetStartTick, "ravRaidNoTargetStartTick", 0);
+        Scribe_Values.Look(ref raidNextScanTick, "ravRaidNextScanTick", 0);
+        Scribe_Values.Look(ref raidHadGroundForce, "ravRaidHadGroundForce", false);
         Scribe_Values.Look(ref raid, "raid"); Scribe_Values.Look(ref ageTicks, "ageTicks"); Scribe_Values.Look(ref passes, "passes");
         Scribe_Values.Look(ref phaseTicks, "phaseTicks"); Scribe_Values.Look(ref nextShot, "nextShot");
         Scribe_Values.Look(ref worldDestination, "worldDestination"); Scribe_Values.Look(ref worldDeparture, "worldDeparture");
