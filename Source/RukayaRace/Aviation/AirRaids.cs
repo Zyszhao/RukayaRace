@@ -388,7 +388,7 @@ public static class AirRaids
     }
 
     // Strict anti-EVP enemy air-support loadout:
-    // Only inner wing pylon pair; only Cannon, Rocket, or small quantities of Bomb/IncendiaryBomb.
+    // Wing/center pylons only; only Cannon, Rocket, Bomb, or IncendiaryBomb.
     // Never equips ActiveMatterMissile, ClusterBomb, or GroundMissile.
     private static void ConfigureSupportLoadout(Aircraft plane, bool heavy)
     {
@@ -404,70 +404,73 @@ public static class AirRaids
         int maxPasses;
         int duration;
         int rocketSalvo = 4;
+        bool useCenterPylon = false;
 
         float roll = Rand.Value;
         if (!heavy)
         {
-            if (roll < 0.40f)
+            if (roll < 0.35f)
             {
                 weapon = StoreKind.Cannon;
-                roundsPerPylon = 30; // 60 rounds total across 2 pylons
-                maxPasses = 2;
-                duration = 3600;
+                roundsPerPylon = 60; // 120 rounds total across 2 pylons
+                maxPasses = 3;
+                duration = 5400;
             }
-            else if (roll < 0.75f)
+            else if (roll < 0.70f)
             {
                 weapon = StoreKind.Rocket;
-                roundsPerPylon = 4; // 8 rockets total across 2 pylons
+                roundsPerPylon = 8; // 16 rockets total across 2 pylons
                 rocketSalvo = 4;
-                maxPasses = 2;
-                duration = 3600;
+                maxPasses = 4;
+                duration = 6000;
             }
             else if (roll < 0.90f)
             {
                 weapon = StoreKind.Bomb;
-                roundsPerPylon = 1; // 2 HE bombs total
-                maxPasses = 1;
-                duration = 3200;
+                roundsPerPylon = 4; // 8 HE bombs total across 2 pylons
+                maxPasses = 3;
+                duration = 5400;
             }
             else
             {
                 weapon = StoreKind.IncendiaryBomb;
-                roundsPerPylon = 1; // 2 incendiary bombs total
-                maxPasses = 1;
-                duration = 3200;
+                roundsPerPylon = 4; // 8 incendiary bombs total across 2 pylons
+                maxPasses = 3;
+                duration = 5400;
             }
         }
         else
         {
-            if (roll < 0.35f)
+            if (roll < 0.30f)
             {
                 weapon = StoreKind.Rocket;
-                roundsPerPylon = 6; // 12 rockets total across 2 pylons
+                roundsPerPylon = 15; // 30 rockets total across 2 pylons
                 rocketSalvo = 6;
-                maxPasses = 2;
-                duration = 4800;
+                maxPasses = 5;
+                duration = 7200;
             }
-            else if (roll < 0.60f)
+            else if (roll < 0.50f)
             {
                 weapon = StoreKind.Cannon;
-                roundsPerPylon = 40; // 80 rounds total across 2 pylons
-                maxPasses = 2;
-                duration = 4800;
+                roundsPerPylon = 80; // 160 rounds total across 2 pylons
+                maxPasses = 4;
+                duration = 6600;
             }
             else if (roll < 0.85f)
             {
                 weapon = StoreKind.Bomb;
-                roundsPerPylon = 2; // 4 HE bombs total, single pass
-                maxPasses = 1;
-                duration = 4200;
+                roundsPerPylon = 8; // 4+4 wing + up to 8 center = 16 HE bombs total
+                maxPasses = 4;
+                duration = 7200;
+                useCenterPylon = true;
             }
             else
             {
                 weapon = StoreKind.IncendiaryBomb;
-                roundsPerPylon = 2; // 4 incendiary bombs total, single pass
-                maxPasses = 1;
-                duration = 4200;
+                roundsPerPylon = 8; // 4+4 wing + up to 8 center = 16 incendiary bombs total
+                maxPasses = 4;
+                duration = 7200;
+                useCenterPylon = true;
             }
         }
 
@@ -482,6 +485,13 @@ public static class AirRaids
             plane.mounts[index].kind = weapon;
             plane.mounts[index].rounds = Math.Min(roundsPerPylon, plane.StoreCapacity(index, weapon));
         }
+
+        if (useCenterPylon && plane.CanMount(plane.CenterHardpoint, weapon))
+        {
+            int centerIndex = plane.CenterHardpoint;
+            plane.mounts[centerIndex].kind = weapon;
+            plane.mounts[centerIndex].rounds = Math.Min(roundsPerPylon, plane.StoreCapacity(centerIndex, weapon));
+        }
     }
 
     private static AttackKind SelectAllowedRaidWeapon(Aircraft p)
@@ -493,48 +503,101 @@ public static class AirRaids
         return AttackKind.None;
     }
 
-    private static IntVec3 SelectRaidTargetCenter(Map map, Faction raidFaction, int margin)
+    private static bool TrySelectRaidTargetCenter(Map map, Faction raidFaction, int margin, out IntVec3 center)
     {
         bool InSafeArea(IntVec3 pos)
             => pos.x >= margin && pos.x <= map.Size.x - 1 - margin
             && pos.z >= margin && pos.z <= map.Size.z - 1 - margin;
 
-        // Prefer active defenders (colonists, player mechs, defensive turrets) for authentic close air support.
-        List<IntVec3> priorityTargets = new();
+        IntVec3 ClampToSafeArea(IntVec3 pos)
+            => new IntVec3(
+                Mathf.Clamp(pos.x, margin, map.Size.x - 1 - margin),
+                0,
+                Mathf.Clamp(pos.z, margin, map.Size.z - 1 - margin));
+
+        // 1. Any living hostile pawn (player, hostile NPC factions, mechanoids, insectoids) in safe area.
+        List<IntVec3> hostilePawnsInSafeArea = new();
+        List<IntVec3> hostilePawnsOutsideSafeArea = new();
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn pawn = pawns[i];
             if (pawn == null || pawn.Dead || pawn.Downed || pawn.Position.Fogged(map)) continue;
             if (pawn.Faction == null || !pawn.Faction.HostileTo(raidFaction)) continue;
-            if (!pawn.IsColonist && !(pawn.Faction == Faction.OfPlayer && pawn.RaceProps.IsMechanoid)) continue;
-            if (InSafeArea(pawn.Position)) priorityTargets.Add(pawn.Position);
+            if (InSafeArea(pawn.Position))
+                hostilePawnsInSafeArea.Add(pawn.Position);
+            else
+                hostilePawnsOutsideSafeArea.Add(pawn.Position);
         }
 
-        if (priorityTargets.Count > 0)
-            return priorityTargets.RandomElement();
+        if (hostilePawnsInSafeArea.Count > 0)
+        {
+            center = hostilePawnsInSafeArea.RandomElement();
+            return true;
+        }
 
-        List<Building> turrets = map.listerBuildings.allBuildingsColonistCombatTargets
-            .OfType<Building>()
-            .Where(b => b.Spawned && !(b is Aircraft) && !b.Position.Fogged(map) && InSafeArea(b.Position))
-            .ToList();
-        if (turrets.Count > 0)
-            return turrets.RandomElement().Position;
+        // 2. Hostile combat turrets / buildings in safe area.
+        List<IntVec3> hostileTurrets = new();
+        if (Faction.OfPlayer != null && Faction.OfPlayer.HostileTo(raidFaction))
+        {
+            foreach (Building b in map.listerBuildings.allBuildingsColonistCombatTargets.OfType<Building>())
+            {
+                if (b.Spawned && !(b is Aircraft) && !b.Position.Fogged(map) && InSafeArea(b.Position))
+                    hostileTurrets.Add(b.Position);
+            }
+        }
 
-        IntVec3 buildingCenter = map.listerThings.AllThings
-            .Where(t => t.Faction == Faction.OfPlayer && t is Building && !(t is Aircraft) && !t.Position.Fogged(map))
-            .Select(t => t.Position)
-            .RandomElementWithFallback(map.Center);
-        return new IntVec3(
-            Mathf.Clamp(buildingCenter.x, margin, map.Size.x - 1 - margin),
-            0,
-            Mathf.Clamp(buildingCenter.z, margin, map.Size.z - 1 - margin));
+        foreach (Building_Turret turret in map.listerThings.AllThings.OfType<Building_Turret>())
+        {
+            if (turret.Spawned && turret.Faction != null && turret.Faction.HostileTo(raidFaction)
+                && !turret.Position.Fogged(map) && InSafeArea(turret.Position)
+                && !hostileTurrets.Contains(turret.Position))
+            {
+                hostileTurrets.Add(turret.Position);
+            }
+        }
+
+        if (hostileTurrets.Count > 0)
+        {
+            center = hostileTurrets.RandomElement();
+            return true;
+        }
+
+        // 3. Living hostile pawns outside safe margin (e.g. edge skirmishes in NPC-vs-NPC or Arena).
+        if (hostilePawnsOutsideSafeArea.Count > 0)
+        {
+            center = ClampToSafeArea(hostilePawnsOutsideSafeArea.RandomElement());
+            return true;
+        }
+
+        // 4. Any non-aircraft hostile building.
+        List<IntVec3> hostileBuildings = new();
+        IReadOnlyList<Thing> allThings = map.listerThings.AllThings;
+        for (int i = 0; i < allThings.Count; i++)
+        {
+            Thing t = allThings[i];
+            if (t is Building && !(t is Aircraft) && t.Spawned
+                && t.Faction != null && t.Faction.HostileTo(raidFaction)
+                && !t.Position.Fogged(map))
+            {
+                hostileBuildings.Add(t.Position);
+            }
+        }
+
+        if (hostileBuildings.Count > 0)
+        {
+            center = ClampToSafeArea(hostileBuildings.RandomElement());
+            return true;
+        }
+
+        center = IntVec3.Invalid;
+        return false;
     }
 
     public static void RaidPass(Aircraft p)
     {
         if (p.raidExiting || p.Map == null) return;
-        int maxPasses = p.raidMaxPasses > 0 ? p.raidMaxPasses : (p.Heavy ? 1 : 2);
+        int maxPasses = p.raidMaxPasses > 0 ? p.raidMaxPasses : (p.Heavy ? 4 : 3);
         if (p.passes >= maxPasses || p.ageTicks >= p.raidDuration) { p.BeginRaidExit(); return; }
 
         AttackKind kind = SelectAllowedRaidWeapon(p);
@@ -542,7 +605,11 @@ public static class AirRaids
 
         int margin = Math.Min(56, Math.Max(46, Math.Min(p.Map.Size.x, p.Map.Size.z) / 2 - 4));
         int halfSpan = Math.Min(12, Math.Max(4, margin - 44));
-        IntVec3 center = SelectRaidTargetCenter(p.Map, p.Faction, margin);
+        if (!TrySelectRaidTargetCenter(p.Map, p.Faction, margin, out IntVec3 center))
+        {
+            p.BeginRaidExit();
+            return;
+        }
 
         IntVec3[] dirs = p.passes % 2 == 0
             ? new[] { IntVec3.East, IntVec3.West, IntVec3.North, IntVec3.South }
