@@ -16,7 +16,8 @@
     <basicMemberKind>Rukaya_Colonist</basicMemberKind>
     <xenotypeSet Inherit="False">
       <xenotypeChances>
-        <Rukaya_Xenotype>1</Rukaya_Xenotype>
+        <Rukaya_Xenotype>0.75</Rukaya_Xenotype>
+        <Rukaya_Xenotype_Insectivorous>0.25</Rukaya_Xenotype_Insectivorous>
       </xenotypeChances>
     </xenotypeSet>
     <requiredMemes MayRequire="Ludeon.RimWorld.Ideology">
@@ -171,6 +172,7 @@
           <Rukaya_SpetsnazBlade>2</Rukaya_SpetsnazBlade>
           <Rukaya_SpetsnazAntiArmor>1</Rukaya_SpetsnazAntiArmor>
           <Rukaya_SpetsnazAirburst>1</Rukaya_SpetsnazAirburst>
+          <Rukaya_SpetsnazGrenadier>1</Rukaya_SpetsnazGrenadier>
         </options>
       </li>
       <!-- ========== Combat：特战队与机械支援 ========== -->
@@ -190,6 +192,7 @@
           <Rukaya_SpetsnazBlade>2</Rukaya_SpetsnazBlade>
           <Rukaya_SpetsnazAntiArmor>1</Rukaya_SpetsnazAntiArmor>
           <Rukaya_SpetsnazAirburst>1</Rukaya_SpetsnazAirburst>
+          <Rukaya_SpetsnazGrenadier>1</Rukaya_SpetsnazGrenadier>
           <Rukaya_MechChassis_Laser>3</Rukaya_MechChassis_Laser>
           <Rukaya_MechChassis_MachineCannon>3</Rukaya_MechChassis_MachineCannon>
           <Rukaya_MechChassis_Rocket>2</Rukaya_MechChassis_Rocket>
@@ -264,6 +267,7 @@
           <Rukaya_SpetsnazSniper>1</Rukaya_SpetsnazSniper>
           <Rukaya_SpetsnazBlade>1</Rukaya_SpetsnazBlade>
           <Rukaya_SpetsnazAntiArmor>1</Rukaya_SpetsnazAntiArmor>
+          <Rukaya_SpetsnazGrenadier>1</Rukaya_SpetsnazGrenadier>
         </options>
       </li>
       <li>

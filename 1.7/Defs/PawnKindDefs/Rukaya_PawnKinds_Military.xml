@@ -891,7 +891,7 @@
 
   <!-- ==================== 特战队（Special Operations）· T3 ==================== -->
 
-  <!-- 特战突击手：激光步枪 / 等离子霰弹枪 -->
+  <!-- 特战突击手：激光步枪 / 等离子霰弹枪 / 自瞄卡宾手枪 -->
   <PawnKindDef ParentName="Rukaya_SpecialOpsPawnBase">
     <defName>Rukaya_SpetsnazAssault</defName>
     <label>Rukaya special operations assault</label>
@@ -900,6 +900,7 @@
     <weaponTags>
       <li>Rukaya_T3_Laser</li>
       <li>Rukaya_T3_Shotgun</li>
+      <li>Rukaya_T3_SmartPistol</li>
     </weaponTags>
     <skills>
       <li>
@@ -967,7 +968,7 @@
     </skills>
   </PawnKindDef>
 
-  <!-- 特战近战：动力剑，配发护盾腰带 -->
+  <!-- 特战近战：动力剑 / 爆破锤，配发护盾腰带 -->
   <PawnKindDef ParentName="Rukaya_SpecialOpsPawnBase">
     <defName>Rukaya_SpetsnazBlade</defName>
     <label>Rukaya special operations blade</label>
@@ -975,6 +976,7 @@
     <weaponMoney>1500~2200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T3_MeleeBlade</li>
+      <li>Rukaya_T2_BreachingHammer</li>
     </weaponTags>
     <apparelRequired>
       <li>Apparel_ShieldBelt</li>
@@ -1010,6 +1012,28 @@
       <li>
         <skill>Melee</skill>
         <range>5~10</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- 特战掷弹手：榴弹发射器（电弧震击控场/破甲）+ 动力甲，每队至多一名 -->
+  <PawnKindDef ParentName="Rukaya_SpecialOpsPawnBase">
+    <defName>Rukaya_SpetsnazGrenadier</defName>
+    <label>Rukaya special operations grenadier</label>
+    <!-- 中文：卢卡娅特战掷弹手 -->
+    <maxPerGroup>1</maxPerGroup>
+    <weaponMoney>1500~3000</weaponMoney>
+    <weaponTags>
+      <li>Rukaya_T3_GrenadeLauncher</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>9~15</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>4~8</range>
       </li>
     </skills>
   </PawnKindDef>

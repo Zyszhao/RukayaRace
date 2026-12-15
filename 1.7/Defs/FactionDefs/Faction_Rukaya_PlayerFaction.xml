@@ -19,7 +19,9 @@
     <basicMemberKind>Rukaya_Colonist</basicMemberKind>
     <xenotypeSet Inherit="False">
       <xenotypeChances>
-        <Rukaya_Xenotype>1</Rukaya_Xenotype>
+        <Rukaya_Xenotype>0.34</Rukaya_Xenotype>
+        <Rukaya_Xenotype_Insectivorous>0.33</Rukaya_Xenotype_Insectivorous>
+        <Rukaya_Xenotype_Vampire>0.33</Rukaya_Xenotype_Vampire>
       </xenotypeChances>
     </xenotypeSet>
     <pawnSingular>Rukaya</pawnSingular>

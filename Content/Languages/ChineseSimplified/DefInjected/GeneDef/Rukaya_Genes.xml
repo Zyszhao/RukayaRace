@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_HangingSleep.label>倒挂睡眠</Rukaya_HangingSleep.label>
+  <Rukaya_HangingSleep.labelShortAdj>倒挂睡眠</Rukaya_HangingSleep.labelShortAdj>
+  <Rukaya_HangingSleep.description>携带此基因者天性习惯倒挂入眠。在普通床位休息时效率偏低，使用专用倒挂睡眠架或睡眠点时则能显著加快休息恢复并改善心情。</Rukaya_HangingSleep.description>
+  <Rukaya_HangingSleep.customEffectDescriptions.0>允许使用卢卡娅倒挂睡眠架与睡眠点，倒挂入睡后可获得心情加成。</Rukaya_HangingSleep.customEffectDescriptions.0>
+
+  <Rukaya_DietVegan.label>素食</Rukaya_DietVegan.label>
+  <Rukaya_DietVegan.labelShortAdj>素食</Rukaya_DietVegan.labelShortAdj>
+  <Rukaya_DietVegan.description>携带此基因者依赖植物性食物、奶、蛋与菌类。食用素食可满足饮食需求并提升心情，食用莓果与无花果还能获得更明显的心情加成；肉食与含肉混合餐仅提供60%营养，且无法满足该需求。</Rukaya_DietVegan.description>
+  <Rukaya_DietVegan.customEffectDescriptions.0>植物食物、奶、蛋与菌类可满足需求（+4心情；莓果额外+3，无花果+8）。</Rukaya_DietVegan.customEffectDescriptions.0>
+  <Rukaya_DietVegan.customEffectDescriptions.1>肉食与含肉餐仅提供60%营养；超过3天未吃素食心情-3（超过6天：-10）。</Rukaya_DietVegan.customEffectDescriptions.1>
+  <Rukaya_DietVegan.customEffectDescriptions.2>免疫肉食主义文化中进食素食产生的负面心情。</Rukaya_DietVegan.customEffectDescriptions.2>
+
+  <Rukaya_DietInsect.label>虫食</Rukaya_DietInsect.label>
+  <Rukaya_DietInsect.labelShortAdj>虫食</Rukaya_DietInsect.labelShortAdj>
+  <Rukaya_DietInsect.description>携带此基因者的消化系统适应富含甲壳质的虫肉与虫胶。食用虫肉或虫胶可满足饮食需求并提升心情，且完全免疫吃虫肉的负面心情；其他食物仅提供60%营养。</Rukaya_DietInsect.description>
+  <Rukaya_DietInsect.customEffectDescriptions.0>虫肉、含虫肉料理与虫胶可满足需求（+4心情；虫胶额外+6），且免疫原版吃虫肉惩罚。</Rukaya_DietInsect.customEffectDescriptions.0>
+  <Rukaya_DietInsect.customEffectDescriptions.1>其他食物仅提供60%营养；超过3天未吃虫食心情-3（超过6天：-10）。</Rukaya_DietInsect.customEffectDescriptions.1>
+  <Rukaya_DietInsect.customEffectDescriptions.2>免疫素食主义文化中吃肉产生的负面心情。</Rukaya_DietInsect.customEffectDescriptions.2>
+
+  <Rukaya_DietBlood.label>血食</Rukaya_DietBlood.label>
+  <Rukaya_DietBlood.labelShortAdj>血食</Rukaya_DietBlood.labelShortAdj>
+  <Rukaya_DietBlood.description>携带此基因者需要鲜血或血原包来维持代谢。饮用血原包或直接汲血可提供额外饱食度并满足饮食需求，常规食物仅提供60%营养。</Rukaya_DietBlood.description>
+  <Rukaya_DietBlood.customEffectDescriptions.0>血原包（+4心情，35%饱食）与汲血（+6心情，+45%饱食）可满足需求。</Rukaya_DietBlood.customEffectDescriptions.0>
+  <Rukaya_DietBlood.customEffectDescriptions.1>常规食物仅提供60%营养；超过3天未进食血食心情-3（超过6天：-10）。</Rukaya_DietBlood.customEffectDescriptions.1>
+  <Rukaya_DietBlood.customEffectDescriptions.2>免疫厌恶汲血者文化对自身造成的负面心情。</Rukaya_DietBlood.customEffectDescriptions.2>
+
+  <Rukaya_EchoLocation.label>回声定位</Rukaya_EchoLocation.label>
+  <Rukaya_EchoLocation.labelShortAdj>回声定位</Rukaya_EchoLocation.labelShortAdj>
+  <Rukaya_EchoLocation.description>携带此基因者能以敏锐的蝙蝠耳发出并接收高频回声，在视觉受损时用听觉能力代偿视觉，且在视觉更好时不产生干扰；同时还可主动释放声波脉冲揭露周围隐身目标。</Rukaya_EchoLocation.description>
+  <Rukaya_EchoLocation.customEffectDescriptions.0>有效视觉取视觉与听觉的较大值，失明或视力受损时可依靠听觉正常行动与索敌。</Rukaya_EchoLocation.customEffectDescriptions.0>
+  <Rukaya_EchoLocation.customEffectDescriptions.1>赋予“回声扫描”能力：立即扫出28格内所有隐身敌人并持续显形12秒（冷却30秒）。</Rukaya_EchoLocation.customEffectDescriptions.1>
+</LanguageData>

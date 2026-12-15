@@ -47,7 +47,7 @@ namespace RukayaRace.Scenario
             foreach (var (data, local) in prefab.GetTerrain())
             {
                 structure.Add(local);
-                if (data.def == TerrainDefOf.MetalTile) roofCells.Add(local);
+                if (data.def == TerrainDefOf.MetalTile || data.def == RukayaScenarioDefOf.Rukaya_Terrazzo) roofCells.Add(local);
             }
             foreach (var (data, local) in prefab.GetThings())
             {

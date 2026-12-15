@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RukayaHangingSleepNeedsRukaya>This bed is reserved for Rukaya.</RukayaHangingSleepNeedsRukaya>
+  <RukayaHangingSleepNeedsRukaya>Requires the hanging sleep gene.</RukayaHangingSleepNeedsRukaya>
   <RukayaHangingSleepNeedsRoof>This sleeping spot must be fully under a roof.</RukayaHangingSleepNeedsRoof>
+  <RukayaHangingSleepStatHanging>while hanging upside down</RukayaHangingSleepStatHanging>
+  <RukayaHangingSleepStatNormal>in ordinary bed</RukayaHangingSleepStatNormal>
 </LanguageData>

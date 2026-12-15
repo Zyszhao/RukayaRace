@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Rukaya_Xenotype.label>卢卡娅种</Rukaya_Xenotype.label>
-  <Rukaya_Xenotype.description>卢卡娅种是适应夜行与炎热环境、免疫力极强的近人种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿、社交与近战。她们的双眼能够看清黑暗，阳光却会让她们行动迟缓。她们的心智对灵能影响较为迟钝，在户外遭遇恶劣天气时也容易感到不适。</Rukaya_Xenotype.description>
-  <Rukaya_Xenotype.descriptionShort>免疫力极强、擅长医疗与学术的夜行近人种，对阳光和恶劣天气较为敏感。</Rukaya_Xenotype.descriptionShort>
+  <Rukaya_Xenotype.label>果蝠种</Rukaya_Xenotype.label>
+  <Rukaya_Xenotype.description>果蝠种是适应夜行与炎热环境、免疫力极强且偏好素食的卢卡娅亚种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿、社交与近战。她们的双眼能够看清黑暗，阳光会让她们行动迟缓，使用倒挂睡眠架能大幅提高休息效率。</Rukaya_Xenotype.description>
+  <Rukaya_Xenotype.descriptionShort>免疫力极强、偏好素食、擅长医疗与学术的夜行果蝠卢卡娅，对阳光和恶劣天气较为敏感。</Rukaya_Xenotype.descriptionShort>
+
+  <Rukaya_Xenotype_Insectivorous.label>虫蝠种</Rukaya_Xenotype_Insectivorous.label>
+  <Rukaya_Xenotype_Insectivorous.description>虫蝠种是好斗而敏捷的近战型卢卡娅亚种，擅长洞穴作战与地下搜寻。她们依靠敏锐的回声定位代偿偏弱的远视能力，嗜食虫肉与虫胶，动作迅捷且近战凶猛，但在研究、艺术与社交方面较为欠缺。</Rukaya_Xenotype_Insectivorous.description>
+  <Rukaya_Xenotype_Insectivorous.descriptionShort>擅长近战与采矿、拥有回声定位与疾行能力的虫食卢卡娅，略显近视且不善科研与社交。</Rukaya_Xenotype_Insectivorous.descriptionShort>
+
+  <Rukaya_Xenotype_Vampire.label>血蝠种</Rukaya_Xenotype_Vampire.label>
+  <Rukaya_Xenotype_Vampire.description>血蝠种是卢卡娅中罕见的血原化突击捕食者。她们没有死眠与恐火特性，保留了血肉生物的极限，凭借超速凝血、快速愈合、皮实强韧的体魄、疾行与回声定位在近战突袭中极为危险，但也受困于强烈的日光过敏与对鲜血、血原包的持续渴求。</Rukaya_Xenotype_Vampire.description>
+  <Rukaya_Xenotype_Vampire.descriptionShort>罕见的血原化卢卡娅突击亚种，兼具回声定位、强韧体魄与急速自愈能力，必须依赖血食维生且严重惧怕日光。</Rukaya_Xenotype_Vampire.descriptionShort>
 </LanguageData>

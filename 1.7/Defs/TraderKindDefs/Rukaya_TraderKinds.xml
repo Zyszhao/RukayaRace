@@ -36,6 +36,18 @@
         <thingDef>MealSurvivalPack</thingDef>
         <countRange>40~100</countRange>
       </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_Fig</thingDef>
+        <countRange>40~120</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_FigDried</thingDef>
+        <countRange>15~40</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_FigWine</thingDef>
+        <countRange>10~30</countRange>
+      </li>
       <li Class="RukayaRace.Trade.StockGenerator_RukayaEquipment">
         <tradeTag>Rukaya_TradeApparelI</tradeTag>
         <thingDefCountRange>2~3</thingDefCountRange>
@@ -63,6 +75,9 @@
       </li>
       <li Class="StockGenerator_BuySingleDef">
         <thingDef>Chemfuel</thingDef>
+      </li>
+      <li Class="StockGenerator_BuySingleDef">
+        <thingDef>Rukaya_FigWine</thingDef>
       </li>
     </stockGenerators>
   </TraderKindDef>
@@ -279,6 +294,18 @@
         <thingDef>MealSurvivalPack</thingDef>
         <countRange>4~12</countRange>
       </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_Fig</thingDef>
+        <countRange>15~40</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_FigDried</thingDef>
+        <countRange>4~10</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_FigWine</thingDef>
+        <countRange>2~6</countRange>
+      </li>
       <li Class="RukayaRace.Trade.StockGenerator_RukayaEquipment">
         <tradeTag>Rukaya_TradeApparelI</tradeTag>
         <thingDefCountRange>0~1</thingDefCountRange>
@@ -339,6 +366,18 @@
       <li Class="StockGenerator_SingleDef">
         <thingDef>MealSurvivalPack</thingDef>
         <countRange>60~150</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_Fig</thingDef>
+        <countRange>80~200</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_FigDried</thingDef>
+        <countRange>30~80</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Rukaya_FigWine</thingDef>
+        <countRange>20~50</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
         <thingDef>MedicineIndustrial</thingDef>
@@ -455,6 +494,9 @@
       </li>
       <li Class="StockGenerator_BuyTradeTag">
         <tag>Rukaya_TradeMedical</tag>
+      </li>
+      <li Class="StockGenerator_BuySingleDef">
+        <thingDef>Rukaya_FigWine</thingDef>
       </li>
     </stockGenerators>
   </TraderKindDef>

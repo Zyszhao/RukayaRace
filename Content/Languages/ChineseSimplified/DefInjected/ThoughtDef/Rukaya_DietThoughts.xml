@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <!-- 素食 -->
   <Rukaya_VegetarianLack.stages.0.label>想吃素食</Rukaya_VegetarianLack.stages.0.label>
   <Rukaya_VegetarianLack.stages.0.description>我已经超过三天没吃素食了。我想吃一顿让身体舒服的饭。</Rukaya_VegetarianLack.stages.0.description>
   <Rukaya_VegetarianLack.stages.1.label>迫切需要素食</Rukaya_VegetarianLack.stages.1.label>
@@ -10,4 +11,24 @@
   <Rukaya_AteBerries.stages.0.description>甘甜多汁的莓果滋味令人愉悦。</Rukaya_AteBerries.stages.0.description>
   <Rukaya_AteFig.stages.0.label>吃了无花果</Rukaya_AteFig.stages.0.label>
   <Rukaya_AteFig.stages.0.description>浓郁清甜的无花果正合我的口味，让我心情舒畅。</Rukaya_AteFig.stages.0.description>
+
+  <!-- 虫食 -->
+  <Rukaya_InsectLack.stages.0.label>想吃虫食</Rukaya_InsectLack.stages.0.label>
+  <Rukaya_InsectLack.stages.0.description>我已经超过三天没吃虫肉或虫胶了。普通食物让我的胃口很不适。</Rukaya_InsectLack.stages.0.description>
+  <Rukaya_InsectLack.stages.1.label>迫切需要虫食</Rukaya_InsectLack.stages.1.label>
+  <Rukaya_InsectLack.stages.1.description>我已经六天没吃虫食了。我的身体极度渴望甲壳与虫胶的滋味。</Rukaya_InsectLack.stages.1.description>
+  <Rukaya_AteInsect.stages.0.label>吃了虫食</Rukaya_AteInsect.stages.0.label>
+  <Rukaya_AteInsect.stages.0.description>香脆高蛋白的虫食正合我的消化系统，令人满足。</Rukaya_AteInsect.stages.0.description>
+  <Rukaya_AteInsectJelly.stages.0.label>吃了虫胶</Rukaya_AteInsectJelly.stages.0.label>
+  <Rukaya_AteInsectJelly.stages.0.description>浓稠甘甜的虫胶对我来说简直是无上美味。</Rukaya_AteInsectJelly.stages.0.description>
+
+  <!-- 血食 -->
+  <Rukaya_BloodLack.stages.0.label>渴望血食</Rukaya_BloodLack.stages.0.label>
+  <Rukaya_BloodLack.stages.0.description>我已经超过三天没摄入血食了。干粮难以压下这份干渴。</Rukaya_BloodLack.stages.0.description>
+  <Rukaya_BloodLack.stages.1.label>极度渴血</Rukaya_BloodLack.stages.1.label>
+  <Rukaya_BloodLack.stages.1.description>我已经六天没有摄入血食了。我的尖牙在渴望鲜血的滋养。</Rukaya_BloodLack.stages.1.description>
+  <Rukaya_DrankHemogenPack.stages.0.label>饮用了血原包</Rukaya_DrankHemogenPack.stages.0.label>
+  <Rukaya_DrankHemogenPack.stages.0.description>微凉的血原包抚平了干渴，让身体重新安定下来。</Rukaya_DrankHemogenPack.stages.0.description>
+  <Rukaya_FreshBloodfeed.stages.0.label>汲取了鲜血</Rukaya_FreshBloodfeed.stages.0.label>
+  <Rukaya_FreshBloodfeed.stages.0.description>没有什么比直接汲取温热鲜血更令人满足了。</Rukaya_FreshBloodfeed.stages.0.description>
 </LanguageData>

@@ -6,4 +6,10 @@
       <li>Rukaya_Airborne</li>
     </value>
   </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RaidStrategyDef[defName="ImmediateAttack" or defName="ImmediateAttackSmart"]/arriveModes</xpath>
+    <value>
+      <li>Rukaya_AirborneCenter</li>
+    </value>
+  </Operation>
 </Patch>

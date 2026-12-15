@@ -12,7 +12,7 @@ public partial class Aircraft
     public float airPressure;
     public int lastPressureTick;
     private bool applyingAirDefenseDamage;
-    public float PressureLimit => IsTransport ? 360 : Heavy ? 260 : 160;
+    public float PressureLimit => raidPressureLimitOverride > 0f ? raidPressureLimitOverride : (IsTransport ? 360 : Heavy ? 260 : 160);
     public bool CanBeSuppressed => raid && !airborneRaid && Spawned && Airborne && !raidExiting && State != FlightState.Crashing
         && Faction != null && Faction.HostileTo(Faction.OfPlayer);
 
@@ -49,6 +49,8 @@ public class PendingAirRaid : IExposable
     public bool skipStrategicIntercept;
     public int entryZOffset;
     public int preferredSide = -1;
+    public float raidPoints;
+    public AirSupportLoadoutKind loadoutKind = AirSupportLoadoutKind.Auto;
     public void ExposeData()
     {
         Scribe_Values.Look(ref heavy, "heavy"); Scribe_Values.Look(ref intercepted, "intercepted");
@@ -57,6 +59,8 @@ public class PendingAirRaid : IExposable
         Scribe_Values.Look(ref skipStrategicIntercept, "skipStrategicIntercept", false);
         Scribe_Values.Look(ref entryZOffset, "entryZOffset", 0);
         Scribe_Values.Look(ref preferredSide, "preferredSide", -1);
+        Scribe_Values.Look(ref raidPoints, "raidPoints", 0f);
+        Scribe_Values.Look(ref loadoutKind, "loadoutKind", AirSupportLoadoutKind.Auto);
     }
     public bool TryIntercept(Map map)
     {
@@ -75,7 +79,7 @@ public partial class AirportMap
     private readonly List<Aircraft> suppressibleTargets = new();
     private static ThingDef cachedAirInterceptorProjectileDef;
 
-    public void QueueRaid(bool heavy, int arrivalTick, Faction faction, bool skipStrategicIntercept = false, int entryZOffset = 0, int preferredSide = -1)
+    public void QueueRaid(bool heavy, int arrivalTick, Faction faction, bool skipStrategicIntercept = false, int entryZOffset = 0, int preferredSide = -1, float raidPoints = 0f, AirSupportLoadoutKind loadoutKind = AirSupportLoadoutKind.Auto)
     {
         var raid = new PendingAirRaid
         {
@@ -84,7 +88,9 @@ public partial class AirportMap
             faction = faction,
             skipStrategicIntercept = skipStrategicIntercept,
             entryZOffset = entryZOffset,
-            preferredSide = preferredSide
+            preferredSide = preferredSide,
+            raidPoints = raidPoints,
+            loadoutKind = loadoutKind
         };
         pendingRaids.Add(raid);
         if (!skipStrategicIntercept) raid.TryIntercept(map);
@@ -112,7 +118,7 @@ public partial class AirportMap
                 {
                     pendingRaids.RemoveAt(i);
                     if (raid.faction != null && raid.faction.HostileTo(Faction.OfPlayer))
-                        AirRaids.SpawnRaidUnchecked(map, raid.heavy, raid.faction, raid.entryZOffset, raid.preferredSide);
+                        AirRaids.SpawnRaidUnchecked(map, raid.heavy, raid.faction, raid.entryZOffset, raid.preferredSide, raid.raidPoints, raid.loadoutKind);
                 }
             }
         }

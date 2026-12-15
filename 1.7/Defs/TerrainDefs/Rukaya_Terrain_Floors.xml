@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TerrainDef ParentName="FloorBase">
+    <defName>Rukaya_Terrazzo</defName>
+    <label>terrazzo</label>
+    <!-- 中文：水磨石 -->
+    <description>Polished terrazzo tiles speckled with pale green aggregate. Durable, attractive, and easy to keep spotless, making them well suited for living quarters, workshops, and medical facilities.</description>
+    <!-- 中文翻译：带有浅绿骨料点缀的抛光水磨石地砖。坚固美观且易于保持洁净，十分适合生活区、工坊与医疗设施。 -->
+    <renderPrecedence>241</renderPrecedence>
+    <texturePath>Rukaya/Terrain/Rukaya_Terrazzo</texturePath>
+    <color>(255,255,255)</color>
+    <pollutionTintColor>(0.95, 0.95, 0.93, 1)</pollutionTintColor>
+    <isPaintable>true</isPaintable>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <uiOrder>2006</uiOrder>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0.3</Cleanliness>
+      <CleaningTimeFactor>0.6</CleaningTimeFactor>
+    </statBases>
+    <costList>
+      <Steel>6</Steel>
+      <Silver>2</Silver>
+    </costList>
+    <constructEffect>ConstructDirt</constructEffect>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>Stonecutting</li>
+    </researchPrerequisites>
+  </TerrainDef>
+</Defs>

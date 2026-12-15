@@ -4,8 +4,11 @@
   <!-- 紧急飞行 AbilityDef（1.7/Defs/AbilityDefs/Rukaya_Abilities.xml） -->
   <Rukaya_EmergencyFly.label>紧急飞行</Rukaya_EmergencyFly.label>
   <Rukaya_EmergencyFly.description>一次不顾一切的振翅爆发，转瞬间将卢卡娅抛过战场。施放代价低廉，但每一次使用都会让她的双翼因疲惫而灼痛。</Rukaya_EmergencyFly.description>
-
-
   <Rukaya_EmergencyFly.verbProperties.label>紧急飞行</Rukaya_EmergencyFly.verbProperties.label>
+
+  <!-- 回声扫描 AbilityDef（1.7/Defs/AbilityDefs/Rukaya_Abilities.xml） -->
+  <Rukaya_EchoPulse.label>回声扫描</Rukaya_EchoPulse.label>
+  <Rukaya_EchoPulse.description>发出集束高频声波脉冲并解析28格内的回声，无视遮挡揭露范围内的隐身目标并使其持续显形12秒。</Rukaya_EchoPulse.description>
+  <Rukaya_EchoPulse.verbProperties.label>回声扫描</Rukaya_EchoPulse.verbProperties.label>
 
 </LanguageData>

@@ -7,7 +7,7 @@
     <description>Sweet, soft figs harvested from fig trees. They can be eaten raw without penalty and are especially prized by Rukaya.</description>
     <!-- 中文翻译：从无花果树上采收的甘甜软果，可直接生食，深受卢卡娅喜爱。 -->
     <graphicData>
-      <texPath>Rukaya/Items/Fig/Rukaya_Fig</texPath>
+      <texPath>Rukaya/Items/Fig/Rukaya_Fig_a</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
@@ -26,5 +26,153 @@
         <rotDestroys>true</rotDestroys>
       </li>
     </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>Rukaya_FigDried</defName>
+    <label>dried figs</label>
+    <!-- 中文：无花果干 -->
+    <description>Sun-dried and lightly baked figs packed into convenient pouches. Sweet, chewy, and slow to spoil without refrigeration, making them a dependable travel ration prized by Rukaya.</description>
+    <!-- 中文翻译：经日晒与轻烘制成的无花果干，装袋后便于携带。口感甘甜有嚼劲，无需冷藏也能长期保存，是深受卢卡娅喜爱的可靠行军口粮。 -->
+    <thingClass>ThingWithComps</thingClass>
+    <thingCategories>
+      <li>Foods</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Rukaya/Items/FigDried</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.25</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>450</WorkToMake>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Nutrition>0.85</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Meal</foodType>
+      <preferability>MealSimple</preferability>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <optimalityOffsetHumanlikes>6</optimalityOffsetHumanlikes>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>60</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li Class="CompProperties_Ingredients">
+        <noIngredientsFoodKind>NonMeat</noIngredientsFoodKind>
+      </li>
+      <li Class="CompProperties_FoodPoisonable" />
+    </comps>
+    <allowedArchonexusCount>40</allowedArchonexusCount>
+  </ThingDef>
+
+  <ThingDef ParentName="DrugBase">
+    <defName>Rukaya_FigWine</defName>
+    <label>fig wine</label>
+    <!-- 中文：无花果酒 -->
+    <description>A clear, aromatic fruit liquor brewed from ripe figs. Higher in alcohol than standard beer, it warms the spirits quickly and brings a strong buzz. Excessive consumption can lead to heavy intoxication and alcohol addiction.</description>
+    <!-- 中文翻译：以熟透的无花果酿制而成的清澈果酒，果香浓郁且酒精度高于普通啤酒，入口后很快便能带来强烈微醺感。过量饮用会导致严重醉酒与酒精成瘾。 -->
+    <descriptionHyperlinks>
+      <HediffDef>AlcoholHigh</HediffDef>
+      <HediffDef>AlcoholTolerance</HediffDef>
+      <HediffDef>Hangover</HediffDef>
+      <HediffDef>AlcoholAddiction</HediffDef>
+      <HediffDef>Cirrhosis</HediffDef>
+      <HediffDef>ChemicalDamageModerate</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Rukaya/Items/FigWine</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <equippedAngleOffset>-150</equippedAngleOffset>
+    <rotatable>false</rotatable>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <MarketValue>20</MarketValue>
+      <Mass>0.35</Mass>
+      <Flammability>0.5</Flammability>
+      <Nutrition>0.09</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Fluid, Processed, Liquor</foodType>
+      <joyKind>Chemical</joyKind>
+      <joy>0.22</joy>
+      <nurseable>true</nurseable>
+      <drugCategory>Social</drugCategory>
+      <ingestSound>Ingest_Beer</ingestSound>
+      <ingestHoldOffsetStanding>
+        <northDefault>
+          <offset>(0.18,0,0)</offset>
+        </northDefault>
+      </ingestHoldOffsetStanding>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <!-- 中文翻译：饮用{0} -->
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <!-- 中文翻译：正在饮用{0}。 -->
+      <chairSearchRadius>25</chairSearchRadius>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <tableDesired>false</tableDesired>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>AlcoholHigh</hediffDef>
+          <severity>0.26</severity>
+          <toleranceChemical>Alcohol</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>AlcoholTolerance</hediffDef>
+          <toleranceChemical>Alcohol</toleranceChemical>
+          <severity>0.025</severity>
+          <divideByBodySize>true</divideByBodySize>
+          <multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <equipmentType>Primary</equipmentType>
+    <techLevel>Neolithic</techLevel>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleeBlunt</li>
+    </weaponClasses>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>Alcohol</chemical>
+        <addictiveness>0.015</addictiveness>
+        <minToleranceToAddict>0.25</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.2</existingAddictionSeverityOffset>
+        <needLevelOffset>0.9</needLevelOffset>
+        <listOrder>11</listOrder>
+      </li>
+      <li>
+        <compClass>CompEquippable</compClass>
+      </li>
+    </comps>
+    <tools>
+      <li>
+        <label>bottle</label>
+        <!-- 中文：酒瓶 -->
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>neck</label>
+        <!-- 中文：瓶颈 -->
+        <capacities>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <allowedArchonexusCount>50</allowedArchonexusCount>
   </ThingDef>
 </Defs>

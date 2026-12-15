@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using RukayaRace.Buildings;
+using RukayaRace.Diet;
 using Verse;
 
 namespace RukayaRace.Genetics
@@ -9,9 +11,16 @@ namespace RukayaRace.Genetics
     public static class RukayaGenetics
     {
         internal const string XenotypeName = "Rukaya_Xenotype";
+        internal const string InsectivorousXenotypeName = "Rukaya_Xenotype_Insectivorous";
+        internal const string VampireXenotypeName = "Rukaya_Xenotype_Vampire";
         internal const string LegacyPhysiology = "Rukaya_LegacyPhysiology";
 
         internal static bool IsRukaya(Pawn pawn) => pawn?.def?.defName == "Alien_Rukaya";
+
+        internal static bool IsRukayaXenotype(XenotypeDef xenotype) =>
+            xenotype != null && (xenotype.defName == XenotypeName
+                || xenotype.defName == InsectivorousXenotypeName
+                || xenotype.defName == VampireXenotypeName);
 
         internal static void RemoveLegacyPhysiology(Pawn pawn)
         {
@@ -33,8 +42,9 @@ namespace RukayaRace.Genetics
         }
     }
 
-    // This method selects the xenotype before a NEW pawn's biography and genes are
-    // generated. It does not rewrite reused world pawns or run on each spawn.
+    // Selects the xenotype before a NEW pawn's biography and genes are generated.
+    // When the target faction already defines a Rukaya xenotypeSet, defer to vanilla
+    // weighted selection so faction ratios (75/25, 80/15/5, 34/33/33) apply naturally.
     [HarmonyPatch(typeof(PawnGenerator), nameof(PawnGenerator.GetXenotypeForGeneratedPawn))]
     public static class Patch_RukayaDefaultXenotype
     {
@@ -46,11 +56,29 @@ namespace RukayaRace.Genetics
                 || !request.AllowedXenotypes.NullOrEmpty() || request.ForceBaselinerChance > 0f)
                 return true;
 
-            // Explicit gene-only requests start from Baseliner instead of silently
-            // acquiring our default package underneath the requested custom genes.
-            __result = !request.ForcedEndogenes.NullOrEmpty() || !request.ForcedXenogenes.NullOrEmpty()
-                ? XenotypeDefOf.Baseliner
-                : DefDatabase<XenotypeDef>.GetNamed(RukayaGenetics.XenotypeName);
+            if (!request.ForcedEndogenes.NullOrEmpty() || !request.ForcedXenogenes.NullOrEmpty())
+            {
+                __result = XenotypeDefOf.Baseliner;
+                return false;
+            }
+
+            if (request.Faction?.def?.xenotypeSet != null && request.KindDef?.useFactionXenotypes != false)
+                return true;
+
+            XenotypeSet fallbackSet = request.KindDef?.defaultFactionDef?.xenotypeSet;
+            if (fallbackSet != null && fallbackSet.Count > 0)
+            {
+                if (Enumerable.Range(0, fallbackSet.Count)
+                    .Select(i => fallbackSet[i])
+                    .Where(x => x.xenotype != null && (!request.MustBeCapableOfViolence || x.xenotype.canGenerateAsCombatant))
+                    .TryRandomElementByWeight(x => x.chance, out XenotypeChance picked))
+                {
+                    __result = picked.xenotype;
+                    return false;
+                }
+            }
+
+            __result = DefDatabase<XenotypeDef>.GetNamed(RukayaGenetics.XenotypeName);
             return false;
         }
     }
@@ -62,22 +90,26 @@ namespace RukayaRace.Genetics
 
     public sealed class CompRukayaGenetics : ThingComp
     {
+        private const int CurrentMigrationVersion = 4;
+
         // New pawns begin at the current version. Missing fields in old saves load as
         // zero. Per-pawn serialization also covers corpses and nested thing holders.
-        private int migrationVersion = 3;
+        private int migrationVersion = CurrentMigrationVersion;
         private bool defaultMigrationPending;
 
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref migrationVersion, "rukayaGeneticsVersion", 0);
             Scribe_Values.Look(ref defaultMigrationPending, "rukayaDefaultGeneticsMigrationPending", false);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && migrationVersion < 3)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && migrationVersion < CurrentMigrationVersion)
                 LongEventHandler.ExecuteWhenFinished(MigrateLegacyPawn);
         }
 
         private void MigrateLegacyPawn()
         {
-            if (migrationVersion >= 3 || parent is not Pawn pawn || !RukayaGenetics.IsRukaya(pawn)) return;
+            if (migrationVersion >= CurrentMigrationVersion || parent is not Pawn pawn || !RukayaGenetics.IsRukaya(pawn))
+                return;
+
             try
             {
                 XenotypeDef xenotype = DefDatabase<XenotypeDef>.GetNamed(RukayaGenetics.XenotypeName);
@@ -85,12 +117,12 @@ namespace RukayaRace.Genetics
                 {
                     if (ModsConfig.BiotechActive && (defaultMigrationPending || RukayaGenetics.IsUnmodifiedBaseliner(pawn)))
                     {
-                        // Retain the selected route if a third-party gene hook interrupts
-                        // migration; a retry must not mistake our partial additions for edits.
                         defaultMigrationPending = true;
                         foreach (GeneDef gene in xenotype.genes)
-                            pawn.genes.AddGene(gene, xenogene: false);
-                        // Changes only identity, never clears xenogenes or existing genes.
+                        {
+                            if (!pawn.genes.Endogenes.Any(g => g.def == gene))
+                                pawn.genes.AddGene(gene, xenogene: false);
+                        }
                         pawn.genes.SetXenotypeDirect(xenotype);
                         RukayaGenetics.RemoveLegacyPhysiology(pawn);
                     }
@@ -103,23 +135,44 @@ namespace RukayaRace.Genetics
                     defaultMigrationPending = false;
                 }
 
-                // Update only the default xenotype's inherited package. Player
-                // xenogenes and other/custom xenotypes retain their selected genes.
                 if (ModsConfig.BiotechActive && pawn.genes?.Xenotype == xenotype)
                 {
-                    Gene strongImmunity = pawn.genes.Endogenes.FirstOrDefault(g => g.def.defName == "Immunity_Strong");
-                    if (strongImmunity != null)
+                    if (migrationVersion < 3)
                     {
-                        if (!pawn.genes.Endogenes.Any(g => g.def.defName == "Immunity_SuperStrong"))
-                            pawn.genes.AddGene(DefDatabase<GeneDef>.GetNamed("Immunity_SuperStrong"), xenogene: false);
-                        pawn.genes.RemoveGene(strongImmunity);
+                        Gene strongImmunity = pawn.genes.Endogenes.FirstOrDefault(g => g.def.defName == "Immunity_Strong");
+                        if (strongImmunity != null)
+                        {
+                            if (!pawn.genes.Endogenes.Any(g => g.def.defName == "Immunity_SuperStrong"))
+                                pawn.genes.AddGene(DefDatabase<GeneDef>.GetNamed("Immunity_SuperStrong"), xenogene: false);
+                            pawn.genes.RemoveGene(strongImmunity);
+                        }
+                        foreach (Gene gene in pawn.genes.Endogenes.Where(g => g.def.defName == "AptitudePoor_Construction").ToList())
+                            pawn.genes.RemoveGene(gene);
+                        if (!pawn.genes.Endogenes.Any(g => g.def.defName == "Rukaya_WeatherSensitive"))
+                            pawn.genes.AddGene(DefDatabase<GeneDef>.GetNamed("Rukaya_WeatherSensitive"), xenogene: false);
                     }
-                    foreach (Gene gene in pawn.genes.Endogenes.Where(g => g.def.defName == "AptitudePoor_Construction").ToList())
-                        pawn.genes.RemoveGene(gene);
-                    if (!pawn.genes.Endogenes.Any(g => g.def.defName == "Rukaya_WeatherSensitive"))
-                        pawn.genes.AddGene(DefDatabase<GeneDef>.GetNamed("Rukaya_WeatherSensitive"), xenogene: false);
+
+                    if (migrationVersion < 4)
+                    {
+                        GeneDef hangingSleep = DefDatabase<GeneDef>.GetNamedSilentFail(RukayaHangingSleep.HangingSleepGeneDefName);
+                        if (hangingSleep != null && !pawn.genes.Endogenes.Any(g => g.def == hangingSleep))
+                            pawn.genes.AddGene(hangingSleep, xenogene: false);
+
+                        if (RukayaDietUtility.GetDietGene(pawn) == null)
+                        {
+                            GeneDef dietVegan = DefDatabase<GeneDef>.GetNamedSilentFail(RukayaDietUtility.VeganGeneDefName);
+                            if (dietVegan != null)
+                            {
+                                pawn.genes.AddGene(dietVegan, xenogene: false);
+                                CompRukayaDiet legacyDietComp = pawn.TryGetComp<CompRukayaDiet>();
+                                Gene_RukayaDiet newDietGene = RukayaDietUtility.GetDietGene(pawn);
+                                if (legacyDietComp != null && newDietGene != null)
+                                    newDietGene.SetElapsedTicks(legacyDietComp.LegacyTicksSinceVegetarianMeal);
+                            }
+                        }
+                    }
                 }
-                migrationVersion = 3;
+                migrationVersion = CurrentMigrationVersion;
             }
             catch (Exception exception)
             {
@@ -128,7 +181,7 @@ namespace RukayaRace.Genetics
         }
     }
 
-    // An intentional later conversion to the complete new package must not keep
+    // An intentional later conversion to a complete Rukaya xenotype must not keep
     // old-base compensation. Direct identity-only changes must not remove it.
     [HarmonyPatch(typeof(Pawn_GeneTracker), nameof(Pawn_GeneTracker.SetXenotype))]
     public static class Patch_RukayaXenotypeConversion
@@ -136,7 +189,7 @@ namespace RukayaRace.Genetics
         [HarmonyPostfix]
         public static void Postfix(Pawn ___pawn, XenotypeDef xenotype)
         {
-            if (RukayaGenetics.IsRukaya(___pawn) && xenotype?.defName == RukayaGenetics.XenotypeName
+            if (RukayaGenetics.IsRukaya(___pawn) && RukayaGenetics.IsRukayaXenotype(xenotype)
                 && xenotype.genes.All(g => ___pawn.genes.Endogenes.Any(e => e.def == g)))
                 RukayaGenetics.RemoveLegacyPhysiology(___pawn);
         }

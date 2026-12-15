@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Rukaya_InfestationSpawner</defName>
+    <label>infestation lure</label>
+    <!-- 中文：诱虫器 -->
+    <description>An active-matter seismic beacon that charges from the power grid. Once charged, it emits deep subterranean resonance to trigger a controlled insect infestation at a chosen site within range—or directly extracts subterranean insect meat when no insectoid faction is active.</description>
+    <!-- 中文翻译：一座由电网充能的活性物质震荡信标。充满电后可向射程内自选地点发送深层震波，诱发一次规模可控的虫灾；若当前世界未启用虫族派系，则会直接从地下震出等量预期的虫肉。 -->
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_InfestationSpawner/Rukaya_InfestationSpawner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <researchPrerequisites>
+      <li>Rukaya_ActiveMatterRefining</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>2</Rukaya_ActiveMatterContainer>
+    </costList>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>800</basePowerConsumption>
+        <transmitsPower>false</transmitsPower>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="RukayaRace.Buildings.CompProperties_RukayaInfestationSpawner">
+        <chargeTicks>150000</chargeTicks>
+        <idlePowerConsumption>50</idlePowerConsumption>
+        <range>30</range>
+        <smallHives>1</smallHives>
+        <mediumHives>2</mediumHives>
+        <largeHives>3</largeHives>
+        <meatPerHiveNoInsectFaction>120</meatPerHiveNoInsectFaction>
+      </li>
+    </comps>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2600</WorkToBuild>
+      <Mass>15</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <uiIconScale>0.8</uiIconScale>
+    <uiOrder>2540</uiOrder>
+  </ThingDef>
+</Defs>

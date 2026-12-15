@@ -2,6 +2,14 @@
 <LanguageData>
   <Rukaya_Fig.label>无花果</Rukaya_Fig.label>
   <Rukaya_Fig.description>从无花果树上采收的甘甜软果，可直接生食，深受卢卡娅喜爱。</Rukaya_Fig.description>
+  <Rukaya_FigDried.label>无花果干</Rukaya_FigDried.label>
+  <Rukaya_FigDried.description>经日晒与轻烘制成的无花果干，装袋后便于携带。口感甘甜有嚼劲，无需冷藏也能长期保存，是深受卢卡娅喜爱的可靠行军口粮。</Rukaya_FigDried.description>
+  <Rukaya_FigWine.label>无花果酒</Rukaya_FigWine.label>
+  <Rukaya_FigWine.description>以熟透的无花果酿制而成的清澈果酒，果香浓郁且酒精度高于普通啤酒，入口后很快便能带来强烈微醺感。过量饮用会导致严重醉酒与酒精成瘾。</Rukaya_FigWine.description>
+  <Rukaya_FigWine.ingestible.ingestCommandString>饮用{0}</Rukaya_FigWine.ingestible.ingestCommandString>
+  <Rukaya_FigWine.ingestible.ingestReportString>正在饮用{0}。</Rukaya_FigWine.ingestible.ingestReportString>
+  <Rukaya_FigWine.tools.bottle.label>酒瓶</Rukaya_FigWine.tools.bottle.label>
+  <Rukaya_FigWine.tools.neck.label>瓶颈</Rukaya_FigWine.tools.neck.label>
   <Rukaya_FigTree.label>无花果树</Rukaya_FigTree.label>
   <Rukaya_FigTree.description>一种栽培落叶无花果树，可在生长季中反复结出甘甜的果实。成型后无需重种即可稳定采收，但生长较慢且无法在室内种植。</Rukaya_FigTree.description>
 </LanguageData>

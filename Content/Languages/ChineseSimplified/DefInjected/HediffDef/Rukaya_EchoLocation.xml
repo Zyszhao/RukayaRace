@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_EchoExposed.label>回声锁定</Rukaya_EchoExposed.label>
+  <Rukaya_EchoExposed.description>高频回声已锁定该目标的位置，在状态消退前会持续干扰其主动隐身效果。</Rukaya_EchoExposed.description>
+</LanguageData>

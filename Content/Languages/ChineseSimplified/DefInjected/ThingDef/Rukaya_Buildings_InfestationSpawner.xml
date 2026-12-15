@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_InfestationSpawner.label>诱虫器</Rukaya_InfestationSpawner.label>
+  <Rukaya_InfestationSpawner.description>一座由电网充能的活性物质震荡信标。充满电后可向射程内自选地点发送深层震波，诱发一次规模可控的虫灾；若当前世界未启用虫族派系，则会直接从地下震出等量预期的虫肉。</Rukaya_InfestationSpawner.description>
+</LanguageData>

@@ -18,9 +18,10 @@
         <faction>Rukaya_DrifterAlliance</faction>
         <selectionWeightPerPointsCurve>
           <points>
-            <li>(1700, 0)</li>
-            <li>(1800, 0.45)</li>
-            <li>(3200, 0.9)</li>
+            <li>(1800, 0)</li>
+            <li>(2100, 0.30)</li>
+            <li>(3500, 0.85)</li>
+            <li>(9000, 1.05)</li>
           </points>
         </selectionWeightPerPointsCurve>
       </li>
@@ -28,9 +29,10 @@
         <faction>Rukaya_BrokenStarCorps</faction>
         <selectionWeightPerPointsCurve>
           <points>
-            <li>(1700, 0)</li>
-            <li>(1800, 0.5)</li>
-            <li>(3200, 1.0)</li>
+            <li>(1800, 0)</li>
+            <li>(2100, 0.35)</li>
+            <li>(3500, 0.95)</li>
+            <li>(9000, 1.15)</li>
           </points>
         </selectionWeightPerPointsCurve>
       </li>
@@ -48,6 +50,7 @@
       <li>CenterDrop</li>
       <li>RandomDrop</li>
       <li>Rukaya_Airborne</li>
+      <li>Rukaya_AirborneCenter</li>
     </arriveModes>
     <letterLabelEnemy>Raid</letterLabelEnemy>
     <!-- 中文：袭击 -->

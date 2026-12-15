@@ -9,12 +9,14 @@ namespace RukayaRace.Buildings
     {
         public const string FrameDefName = "Rukaya_HangingBed";
         public const string SpotDefName = "Rukaya_HangingSleepingSpot";
+        public const string HangingSleepGeneDefName = "Rukaya_HangingSleep";
 
         private static bool defsResolved;
         private static ThingDef frameDef;
         private static ThingDef spotDef;
         private static ThingDef rukayaDef;
         private static ThoughtDef sleptHangingDef;
+        private static GeneDef hangingSleepGeneDef;
 
         private static void EnsureDefs()
         {
@@ -24,6 +26,7 @@ namespace RukayaRace.Buildings
             spotDef = DefDatabase<ThingDef>.GetNamedSilentFail(SpotDefName);
             rukayaDef = DefDatabase<ThingDef>.GetNamedSilentFail("Alien_Rukaya");
             sleptHangingDef = DefDatabase<ThoughtDef>.GetNamedSilentFail("Rukaya_SleptHanging");
+            hangingSleepGeneDef = DefDatabase<GeneDef>.GetNamedSilentFail(HangingSleepGeneDefName);
         }
 
         internal static ThoughtDef SleptHangingThought
@@ -57,6 +60,13 @@ namespace RukayaRace.Buildings
             return rukayaDef != null && pawn.def == rukayaDef;
         }
 
+        public static bool HasHangingSleepGene(Pawn pawn)
+        {
+            if (pawn?.genes == null) return false;
+            EnsureDefs();
+            return hangingSleepGeneDef != null && pawn.genes.HasActiveGene(hangingSleepGeneDef);
+        }
+
         public static bool HasRoof(Building_Bed bed)
         {
             if (bed?.Map == null) return false;
@@ -66,13 +76,32 @@ namespace RukayaRace.Buildings
         }
     }
 
+    public class ConditionalStatAffecter_RukayaHangingBed : ConditionalStatAffecter
+    {
+        public override string Label => "RukayaHangingSleepStatHanging".Translate();
+
+        public override bool Applies(StatRequest req) =>
+            req.Thing is Pawn pawn
+            && pawn.InBed()
+            && RukayaHangingSleep.IsHangingBed(pawn.CurrentBed()?.def);
+    }
+
+    public class ConditionalStatAffecter_RukayaNormalBed : ConditionalStatAffecter
+    {
+        public override string Label => "RukayaHangingSleepStatNormal".Translate();
+
+        public override bool Applies(StatRequest req) =>
+            req.Thing is Pawn pawn
+            && (!pawn.InBed() || !RukayaHangingSleep.IsHangingBed(pawn.CurrentBed()?.def));
+    }
+
     [HarmonyPatch(typeof(RestUtility), nameof(RestUtility.CanUseBedEver))]
     internal static class Patch_HangingBed_CanUseBedEver
     {
         private static void Postfix(Pawn p, ThingDef bedDef, ref bool __result)
         {
             if (__result && RukayaHangingSleep.IsHangingBed(bedDef))
-                __result = RukayaHangingSleep.IsRukaya(p);
+                __result = RukayaHangingSleep.HasHangingSleepGene(p);
         }
     }
 
@@ -92,7 +121,7 @@ namespace RukayaRace.Buildings
         private static void Postfix(CompAssignableToPawn_Bed __instance, Pawn pawn, ref AcceptanceReport __result)
         {
             if (__result.Accepted && RukayaHangingSleep.IsHangingBed(__instance.parent.def)
-                && !RukayaHangingSleep.IsRukaya(pawn))
+                && !RukayaHangingSleep.HasHangingSleepGene(pawn))
                 __result = "RukayaHangingSleepNeedsRukaya".Translate();
         }
     }
@@ -141,7 +170,9 @@ namespace RukayaRace.Buildings
         {
             // A standing cached sprite includes wings. In-bed map draws must evaluate
             // the wing worker with the actual bed/posture rather than reuse that sprite.
-            if (RukayaHangingSleep.IsRukaya(___pawn) && ___pawn.GetPosture().InBed()) disableCache = true;
+            if ((RukayaHangingSleep.IsRukaya(___pawn) || RukayaHangingSleep.HasHangingSleepGene(___pawn))
+                && ___pawn.GetPosture().InBed())
+                disableCache = true;
         }
     }
 
@@ -162,7 +193,7 @@ namespace RukayaRace.Buildings
             Pawn sleeper = null;
             foreach (Pawn pawn in bed.CurOccupants)
                 if (pawn != null && pawn.GetPosture().InBed() && !pawn.Awake()
-                    && RukayaHangingSleep.IsRukaya(pawn)) { sleeper = pawn; break; }
+                    && RukayaHangingSleep.HasHangingSleepGene(pawn)) { sleeper = pawn; break; }
 
             if (sleeper != trackedPawn)
             {

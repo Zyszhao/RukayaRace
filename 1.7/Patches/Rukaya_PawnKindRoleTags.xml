@@ -41,7 +41,7 @@
                    T2_GrenadeLauncher / T2_Incendiary / T2_Recon / T2_Recoilless /
                    T2_MeleeBreach / T2_BreachingHammer / T2_MeleeControl / T3_Laser / T3_Shotgun /
                    T3_Sniper / T3_SmartPistol / T3_ATGM / T3_AutoCannon / T3_HMG /
-                   T3_MeleeBlade
+                   T3_GrenadeLauncher / T3_MeleeBlade
          服装身份（写在各自叶子 Def 的本地 <tags> 里，不在本文件）：
                    Rukaya_Dress_Civilian / Rukaya_Dress_Service / Rukaya_Dress_Officer
                    （Rukaya_Dress_Officer 是"军官礼服套装"专用词条，
@@ -162,6 +162,7 @@
     <xpath>Defs/ThingDef[defName="Rukaya_GrenadeLauncher"]/weaponTags</xpath>
     <value>
       <li>Rukaya_T2_GrenadeLauncher</li>
+      <li>Rukaya_T3_GrenadeLauncher</li>
     </value>
   </Operation>
 

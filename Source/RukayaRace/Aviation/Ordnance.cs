@@ -67,19 +67,19 @@ public partial class Aircraft
         && target.Spawned && !target.Destroyed && target.Map == Map && !target.Position.Fogged(Map)
         && (target is Pawn p ? !p.Dead && !p.Downed : target is Building && target.def.useHitPoints);
 
-    public bool OrderTargetAttack(AttackKind kind, Thing target, IntVec3 point, bool hover = false)
+    public bool OrderTargetAttack(AttackKind kind, Thing target, IntVec3 point, bool hover = false, bool silent = false)
     {
         bool needsThing = kind != AttackKind.ActiveMatterMissile;
         if (State != FlightState.Flying || hover && Heavy || !HasWeapon(kind) || Ammo(kind) <= 0)
-        { AV.Say("需要起飞并携带对应弹药；固定翼无法悬停。"); return false; }
+        { if (!silent) AV.Say("需要起飞并携带对应弹药；固定翼无法悬停。"); return false; }
         if (kind is not (AttackKind.GroundMissile or AttackKind.ActiveMatterMissile) && (!hover || kind is not (AttackKind.Rocket or AttackKind.Cannon))) return false;
         if (needsThing && !ValidGroundTarget(target) || !needsThing && (target != null || !point.InBounds(Map)))
-        { AV.Say("请选择有效地面单位或建筑；活性物质导弹只能指定地面点。"); return false; }
+        { if (!silent) AV.Say("请选择有效地面单位或建筑；活性物质导弹只能指定地面点。"); return false; }
         point = needsThing ? target.Position : point;
         if (kind == AttackKind.ActiveMatterMissile && (!IsInterceptor || CenterHardpoint < 0 || mounts[CenterHardpoint].kind != StoreKind.ActiveMatterMissile || mounts[CenterHardpoint].rounds <= 0)) return false;
         float distance = AV.Distance(realPos, AV.Flat(point));
         if (!Heavy && (distance < 6 || distance > (hover ? 40 : 100)))
-        { AV.Say(hover ? "悬停攻击距离为6至40格。" : "导弹攻击距离为6至100格。"); return false; }
+        { if (!silent) AV.Say(hover ? "悬停攻击距离为6至40格。" : "导弹攻击距离为6至100格。"); return false; }
         CancelAttack(); ReleaseReservations(); landingRequested = false; loitering = false;
         BoostEngines();
         route.Clear(); routeIndex = 0; attack = kind; lockedTarget = target; requiresTarget = needsThing;

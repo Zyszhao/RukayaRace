@@ -1,31 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Rukaya_DietLastVegetarianMeal>Last vegetarian meal: {0} ago</Rukaya_DietLastVegetarianMeal>
-  <!-- 中文：距上次素食：{0} -->
-  <Rukaya_DietMeatNutrition>Nutrition from meat and mixed meals: 60%</Rukaya_DietMeatNutrition>
-  <!-- 中文：肉食与含肉混合餐的营养吸收率：60% -->
+  <!-- 共享阶段提示 -->
   <Rukaya_DietInfoLabel>Diet</Rukaya_DietInfoLabel>
   <!-- 中文：饮食需求 -->
-  <Rukaya_DietInfoValue>Vegetarian preference</Rukaya_DietInfoValue>
-  <!-- 中文：偏好素食 -->
-  <Rukaya_DietInfoDescription>Rukaya thrive on vegetarian food, including milk, eggs, and fungi. Eating vegetarian meals grants a modest mood boost, with berries giving a small extra boost and figs providing an even greater lift. Going more than three days without vegetarian food causes mood penalties. Meat and mixed meals provide only 60% nutrition and do not satisfy this need.</Rukaya_DietInfoDescription>
-  <!-- 中文翻译：卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可获得少量心情提升，食用莓果可额外小幅提升心情，食用无花果则能获得更明显的心情加成；超过三天未进食素食会出现心情惩罚，肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。 -->
-  <Rukaya_DietAlertLabel>Rukaya lack vegetarian food</Rukaya_DietAlertLabel>
-  <!-- 中文：卢卡娅缺乏素食 -->
-  <Rukaya_DietAlertPawn>{0}: {1} without vegetarian food (mood {2})</Rukaya_DietAlertPawn>
-  <!-- 中文：{0}：{1}未吃素食（心情{2}） -->
-  <Rukaya_DietAlertDescription>The following Rukaya have gone more than three days without vegetarian food:\n\n{0}\n\nProvide vegetarian food to improve their mood.</Rukaya_DietAlertDescription>
-  <!-- 中文翻译：以下卢卡娅已超过三天没有吃素食：\n\n{0}\n\n请为她们提供素食，以改善心情。 -->
   <Rukaya_DietNeedGrace>Current deprivation penalty: none</Rukaya_DietNeedGrace>
-  <!-- 中文：当前缺素惩罚：无 -->
+  <!-- 中文：当前缺食惩罚：无 -->
   <Rukaya_DietNeedLack>Current deprivation penalty: mood -3</Rukaya_DietNeedLack>
-  <!-- 中文：当前缺素惩罚：心情-3 -->
+  <!-- 中文：当前缺食惩罚：心情-3 -->
   <Rukaya_DietNeedSevere>Current deprivation penalty: mood -10</Rukaya_DietNeedSevere>
-  <!-- 中文：当前缺素惩罚：心情-10 -->
+  <!-- 中文：当前缺食惩罚：心情-10 -->
   <Rukaya_DietNeedNextMild>Time until mood -3: {0}</Rukaya_DietNeedNextMild>
   <!-- 中文：距心情-3还有：{0} -->
   <Rukaya_DietNeedNextSevere>Time until mood -10: {0}</Rukaya_DietNeedNextSevere>
   <!-- 中文：距心情-10还有：{0} -->
+
+  <!-- 素食 -->
+  <Rukaya_DietLastVegetarianMeal>Last vegetarian meal: {0} ago</Rukaya_DietLastVegetarianMeal>
+  <!-- 中文：距上次素食：{0} -->
+  <Rukaya_DietMeatNutrition>Nutrition from meat and mixed meals: 60%</Rukaya_DietMeatNutrition>
+  <!-- 中文：肉食与含肉混合餐的营养吸收率：60% -->
+  <Rukaya_DietInfoValue>Vegetarian preference</Rukaya_DietInfoValue>
+  <!-- 中文：偏好素食 -->
+  <Rukaya_DietInfoDescription>Carriers of the vegetarian diet gene thrive on plant-based food, including milk, eggs, and fungi. Eating vegetarian meals grants a modest mood boost, with berries giving a small extra boost and figs providing an even greater lift. Going more than three days without vegetarian food causes mood penalties. Meat and mixed meals provide only 60% nutrition and do not satisfy this need.</Rukaya_DietInfoDescription>
+  <!-- 中文翻译：携带素食基因者偏好素食（含奶、蛋与菌类）。食用素食可获得少量心情提升，食用莓果可额外小幅提升心情，食用无花果则能获得更明显的心情加成；超过三天未进食素食会出现心情惩罚，肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。 -->
+  <Rukaya_DietAlertLabel>Colonists lack vegetarian food</Rukaya_DietAlertLabel>
+  <!-- 中文：缺乏素食 -->
+  <Rukaya_DietAlertPawn>{0}: {1} without vegetarian food (mood {2})</Rukaya_DietAlertPawn>
+  <!-- 中文：{0}：{1}未吃素食（心情{2}） -->
+  <Rukaya_DietAlertDescription>The following colonists or prisoners have gone more than three days without vegetarian food:\n\n{0}\n\nProvide vegetarian food to improve their mood.</Rukaya_DietAlertDescription>
+  <!-- 中文翻译：以下人员已超过三天没有吃素食：\n\n{0}\n\n请为她们提供素食，以改善心情。 -->
   <Rukaya_DietNeedAtMinimum>Eat vegetarian food to satisfy this need.</Rukaya_DietNeedAtMinimum>
   <!-- 中文：吃素食即可满足这一需求。 -->
+
+  <!-- 虫食 -->
+  <Rukaya_DietLastInsectMeal>Last insect meal: {0} ago</Rukaya_DietLastInsectMeal>
+  <!-- 中文：距上次虫食：{0} -->
+  <Rukaya_DietInsectInfoValue>Insectivorous diet</Rukaya_DietInsectInfoValue>
+  <!-- 中文：偏好虫食 -->
+  <Rukaya_DietInsectInfoDescription>Carriers of the insectivorous diet gene require insect meat or insect jelly. Eating insect meat, insect-meat meals, or insect jelly restores this need and grants a mood boost, with insect jelly giving an additional lift. Other foods provide only 60% nutrition and do not satisfy this need.</Rukaya_DietInsectInfoDescription>
+  <!-- 中文翻译：携带虫食基因者需要食用虫肉或虫胶。食用虫肉、含虫肉料理或虫胶可满足这项需求并提升心情，食用虫胶还会带来额外心情加成；超过三天未进食虫食会出现心情惩罚，其他食物仅提供60%营养，且无法满足虫食需求。 -->
+  <Rukaya_DietInsectAlertLabel>Colonists lack insect food</Rukaya_DietInsectAlertLabel>
+  <!-- 中文：缺乏虫食 -->
+  <Rukaya_DietInsectAlertPawn>{0}: {1} without insect food (mood {2})</Rukaya_DietInsectAlertPawn>
+  <!-- 中文：{0}：{1}未吃虫食（心情{2}） -->
+  <Rukaya_DietInsectAlertDescription>The following colonists or prisoners have gone more than three days without insect meat or insect jelly:\n\n{0}\n\nProvide insect meat or insect jelly to improve their mood.</Rukaya_DietInsectAlertDescription>
+  <!-- 中文翻译：以下人员已超过三天没有进食虫肉或虫胶：\n\n{0}\n\n请为她们提供虫肉或虫胶，以改善心情。 -->
+  <Rukaya_DietInsectNeedAtMinimum>Eat insect meat or insect jelly to satisfy this need.</Rukaya_DietInsectNeedAtMinimum>
+  <!-- 中文：食用虫肉或虫胶即可满足这一需求。 -->
+
+  <!-- 血食 -->
+  <Rukaya_DietLastBloodMeal>Last blood intake: {0} ago</Rukaya_DietLastBloodMeal>
+  <!-- 中文：距上次血食：{0} -->
+  <Rukaya_DietBloodInfoValue>Sanguivorous diet</Rukaya_DietBloodInfoValue>
+  <!-- 中文：偏好血食 -->
+  <Rukaya_DietBloodInfoDescription>Carriers of the sanguivorous diet gene require fresh blood or hemogen packs. Drinking a hemogen pack or bloodfeeding from a human restores extra nutrition, satisfies this need, and grants a mood boost. Regular food provides only 60% nutrition and does not satisfy this need.</Rukaya_DietBloodInfoDescription>
+  <!-- 中文翻译：携带血食基因者需要鲜血或血原包。饮用血原包或直接汲血可提供额外饱食度并满足这项需求，同时带来心情加成；超过三天未摄入血食会出现心情惩罚，常规食物仅提供60%营养，且无法满足血食需求。 -->
+  <Rukaya_DietBloodAlertLabel>Colonists lack blood</Rukaya_DietBloodAlertLabel>
+  <!-- 中文：缺乏血食 -->
+  <Rukaya_DietBloodAlertPawn>{0}: {1} without blood (mood {2})</Rukaya_DietBloodAlertPawn>
+  <!-- 中文：{0}：{1}未摄入血食（心情{2}） -->
+  <Rukaya_DietBloodAlertDescription>The following colonists or prisoners have gone more than three days without blood or hemogen packs:\n\n{0}\n\nProvide hemogen packs or a bloodfeeding target to improve their mood.</Rukaya_DietBloodAlertDescription>
+  <!-- 中文翻译：以下人员已超过三天没有摄入鲜血或血原包：\n\n{0}\n\n请为她们提供血原包或汲血对象，以改善心情。 -->
+  <Rukaya_DietBloodNeedAtMinimum>Drink a hemogen pack or bloodfeed to satisfy this need.</Rukaya_DietBloodNeedAtMinimum>
+  <!-- 中文：饮用血原包或直接汲血即可满足这一需求。 -->
 </LanguageData>

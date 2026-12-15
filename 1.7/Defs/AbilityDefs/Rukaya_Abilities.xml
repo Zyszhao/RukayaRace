@@ -79,4 +79,51 @@
     </comps>
   </AbilityDef>
 
+  <AbilityDef>
+    <defName>Rukaya_EchoPulse</defName>
+    <label>echolocation pulse</label>
+    <!-- 中文：回声扫描 -->
+    <description>Emit a focused burst of ultrasonic clicks and read the returning echoes across 28 cells, exposing invisible targets through obstacles for 12 seconds.</description>
+    <!-- 中文翻译：发出集束高频声波脉冲并解析28格内的回声，无视遮挡揭露范围内的隐身目标并使其持续显形12秒。 -->
+    <iconPath>Rukaya/Genetics/Rukaya_EchoLocation</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <showPsycastEffects>false</showPsycastEffects>
+    <targetRequired>false</targetRequired>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <statBases>
+      <Ability_EffectRadius>28</Ability_EffectRadius>
+      <Ability_Duration>12</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <label>echolocation pulse</label>
+      <!-- 中文：回声扫描 -->
+      <violent>false</violent>
+      <warmupTime>0.5</warmupTime>
+      <range>28</range>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <comps>
+      <li Class="RukayaRace.Genetics.CompProperties_AbilityRukayaEchoSweep">
+        <radius>28</radius>
+        <exposedHediff>Rukaya_EchoExposed</exposedHediff>
+        <durationTicks>720</durationTicks>
+        <requireHearing>true</requireHearing>
+      </li>
+    </comps>
+  </AbilityDef>
+
 </Defs>

@@ -12,8 +12,22 @@ namespace RukayaRace.Scenario
     {
         internal const string LegacyMeme = "Rukaya_VegetarianTradition";
 
+        private static readonly HashSet<string> ConflictingPreceptNames = new(StringComparer.Ordinal)
+        {
+            "MeatEating_Disapproved",
+            "MeatEating_Horrible",
+            "MeatEating_Abhorrent",
+            "MeatEating_NonMeat_Disapproved",
+            "MeatEating_NonMeat_Horrible",
+            "MeatEating_NonMeat_Abhorrent",
+            "Bloodfeeders_Reviled"
+        };
+
         public static bool IsRukayaFaction(FactionDef def) => def?.defName == "Rukaya_PlayerFaction"
             || def?.defName == "Rukaya_DrifterAlliance"
+            || def?.defName == "Rukaya_BrokenStarCorps";
+
+        public static bool IsRukayaNpcFaction(FactionDef def) => def?.defName == "Rukaya_DrifterAlliance"
             || def?.defName == "Rukaya_BrokenStarCorps";
 
         public static bool IsRukayaIdeo(Ideo ideo)
@@ -25,8 +39,18 @@ namespace RukayaRace.Scenario
                 IsRukayaFaction(f.def) && f.ideos?.PrimaryIdeo == ideo);
         }
 
+        public static bool IsRukayaNpcIdeo(Ideo ideo)
+        {
+            if (ideo == null || Find.World == null) return false;
+            return Find.FactionManager.AllFactionsListForReading.Any(f =>
+                IsRukayaNpcFaction(f.def) && f.ideos?.PrimaryIdeo == ideo);
+        }
+
         public static bool IsApparelPrecept(PreceptDef def) => def?.preceptClass != null
             && typeof(Precept_Apparel).IsAssignableFrom(def.preceptClass);
+
+        public static bool IsConflictingDietOrBloodPrecept(PreceptDef def) =>
+            def != null && ConflictingPreceptNames.Contains(def.defName);
 
         public static void RemoveApparelPreferences(Ideo ideo)
         {
@@ -40,15 +64,23 @@ namespace RukayaRace.Scenario
             ideo.RecachePrecepts();
         }
 
-        public static void SetVegetarianPrecept(Ideo ideo, FactionDef generatingFor = null)
+        public static void RemoveConflictingPrecepts(Ideo ideo)
         {
-            if (ideo.classicMode || ideo.createdFromNoExpansionGame) return;
-            PreceptDef vegetarian = DefDatabase<PreceptDef>.GetNamed("MeatEating_Disapproved");
-            foreach (Precept precept in ideo.PreceptsListForReading
-                .Where(p => p.def.issue == vegetarian.issue && p.def != vegetarian).ToList())
-                ideo.RemovePrecept(precept, replacing: true);
-            if (!ideo.HasPrecept(vegetarian))
-                ideo.AddPrecept(PreceptMaker.MakePrecept(vegetarian), init: true, generatingFor: generatingFor);
+            if (ideo == null || ideo.classicMode || ideo.createdFromNoExpansionGame) return;
+            bool changed = false;
+            foreach (Precept precept in ideo.PreceptsListForReading.ToList())
+            {
+                if (IsConflictingDietOrBloodPrecept(precept.def))
+                {
+                    ideo.RemovePrecept(precept, replacing: true);
+                    changed = true;
+                }
+            }
+            if (changed)
+            {
+                ideo.RecachePrecepts();
+                ideo.RegenerateDescription();
+            }
         }
     }
 
@@ -58,7 +90,7 @@ namespace RukayaRace.Scenario
         private static void Postfix(IdeoFoundation __instance, IdeoGenerationParms parms)
         {
             if (!ModsConfig.IdeologyActive || !RukayaIdeology.IsRukayaFaction(parms.forFaction)) return;
-            RukayaIdeology.SetVegetarianPrecept(__instance.ideo, parms.forFaction);
+            RukayaIdeology.RemoveConflictingPrecepts(__instance.ideo);
             RukayaIdeology.RemoveApparelPreferences(__instance.ideo);
         }
     }
@@ -69,7 +101,8 @@ namespace RukayaRace.Scenario
         private static void Postfix(IdeoFoundation __instance, PreceptDef precept, FactionDef forFaction,
             ref bool __result)
         {
-            if (__result && RukayaIdeology.IsApparelPrecept(precept)
+            if (__result
+                && (RukayaIdeology.IsApparelPrecept(precept) || RukayaIdeology.IsConflictingDietOrBloodPrecept(precept))
                 && (RukayaIdeology.IsRukayaFaction(forFaction) || RukayaIdeology.IsRukayaIdeo(__instance.ideo)))
                 __result = false;
         }
@@ -95,9 +128,10 @@ namespace RukayaRace.Scenario
         {
             if (!__result || !ModsConfig.IdeologyActive || !RukayaIdeology.IsRukayaFaction(factionDef)) return;
             // Reject an incompatible shared ideology instead of rewriting another faction's beliefs.
-            __result = ideo.HasPrecept(DefDatabase<PreceptDef>.GetNamed("MeatEating_Disapproved"))
-                && !ideo.PreceptsListForReading.Any(p => p is Precept_Apparel
-                    || p is Precept_Role role && !role.ApparelRequirements.NullOrEmpty());
+            __result = !ideo.PreceptsListForReading.Any(p =>
+                RukayaIdeology.IsConflictingDietOrBloodPrecept(p.def)
+                || p is Precept_Apparel
+                || p is Precept_Role role && !role.ApparelRequirements.NullOrEmpty());
         }
     }
 
@@ -108,7 +142,10 @@ namespace RukayaRace.Scenario
         private static void Postfix(Faction ___faction, Ideo ideo)
         {
             if (ModsConfig.IdeologyActive && ideo != null && RukayaIdeology.IsRukayaFaction(___faction.def))
+            {
+                RukayaIdeology.RemoveConflictingPrecepts(ideo);
                 RukayaIdeology.RemoveApparelPreferences(ideo);
+            }
         }
     }
 
@@ -159,10 +196,14 @@ namespace RukayaRace.Scenario
                     migrated = true;
                 if (migrated)
                 {
-                    RukayaIdeology.SetVegetarianPrecept(ideo);
+                    RukayaIdeology.RemoveConflictingPrecepts(ideo);
                     ideo.RecachePrecepts();
                     ideo.RegenerateDescription();
-                    Log.Message("[Rukaya] 已将旧版素食传统模因迁移为原版肉食戒律，保留文化及信徒引用。");
+                    Log.Message("[Rukaya] 已移除旧版素食传统模因并同步派系戒律，保留文化及信徒引用。");
+                }
+                else if (RukayaIdeology.IsRukayaNpcIdeo(ideo))
+                {
+                    RukayaIdeology.RemoveConflictingPrecepts(ideo);
                 }
                 if (rukaya) RukayaIdeology.RemoveApparelPreferences(ideo);
             }

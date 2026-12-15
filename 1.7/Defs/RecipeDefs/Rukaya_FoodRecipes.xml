@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>Rukaya_Make_FigDried</defName>
+    <label>make dried figs</label>
+    <!-- 中文：制作无花果干 -->
+    <description>Dry and lightly bake fresh figs into long-keeping dried figs.</description>
+    <!-- 中文翻译：将新鲜无花果烘干制成可长期保存的无花果干。 -->
+    <jobString>Making dried figs.</jobString>
+    <!-- 中文翻译：正在制作无花果干。 -->
+    <workAmount>450</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSkill>Cooking</workSkill>
+    <displayPriority>1460</displayPriority>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_Fig</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Rukaya_Fig</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Rukaya_FigDried>1</Rukaya_FigDried>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Rukaya_Make_FigDriedBulk</defName>
+    <label>make dried figs x4</label>
+    <!-- 中文：制作无花果干 x4 -->
+    <description>Dry and lightly bake a large batch of fresh figs into long-keeping dried figs.</description>
+    <!-- 中文翻译：批量烘干新鲜无花果，制成大量可长期保存的无花果干。 -->
+    <jobString>Making bulk dried figs.</jobString>
+    <!-- 中文翻译：正在批量制作无花果干。 -->
+    <workAmount>1800</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSkill>Cooking</workSkill>
+    <displayPriority>1465</displayPriority>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_Fig</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Rukaya_Fig</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Rukaya_FigDried>4</Rukaya_FigDried>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Rukaya_Make_FigWine</defName>
+    <label>make fig wine</label>
+    <!-- 中文：酿造无花果酒 -->
+    <description>Brew ripe figs into strong fig wine.</description>
+    <!-- 中文翻译：将熟透的无花果酿制成烈性无花果酒。 -->
+    <jobString>Making fig wine.</jobString>
+    <!-- 中文翻译：正在酿造无花果酒。 -->
+    <workSpeedStat>DrugCookingSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <workAmount>1000</workAmount>
+    <targetCountAdjustment>1</targetCountAdjustment>
+    <researchPrerequisite>Brewing</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_Fig</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Rukaya_Fig</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Rukaya_FigWine>1</Rukaya_FigWine>
+    </products>
+    <recipeUsers>
+      <li>Brewery</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Rukaya_Make_FigWineBulk</defName>
+    <label>make fig wine x4</label>
+    <!-- 中文：酿造无花果酒 x4 -->
+    <description>Brew ripe figs into a batch of four bottles of strong fig wine.</description>
+    <!-- 中文翻译：将熟透的无花果批量酿制成四瓶烈性无花果酒。 -->
+    <jobString>Making fig wine x4.</jobString>
+    <!-- 中文翻译：正在批量酿造无花果酒。 -->
+    <workSpeedStat>DrugCookingSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <workAmount>3000</workAmount>
+    <targetCountAdjustment>1</targetCountAdjustment>
+    <researchPrerequisite>Brewing</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_Fig</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Rukaya_Fig</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Rukaya_FigWine>4</Rukaya_FigWine>
+    </products>
+    <recipeUsers>
+      <li>Brewery</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>

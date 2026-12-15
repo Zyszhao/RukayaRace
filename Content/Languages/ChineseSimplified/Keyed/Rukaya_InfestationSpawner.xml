@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_InfestationSpawnerTierSmall>小型</Rukaya_InfestationSpawnerTierSmall>
+  <Rukaya_InfestationSpawnerTierMedium>中型</Rukaya_InfestationSpawnerTierMedium>
+  <Rukaya_InfestationSpawnerTierLarge>大型</Rukaya_InfestationSpawnerTierLarge>
+  <Rukaya_InfestationSpawnerReady>充能进度：100%（已就绪）</Rukaya_InfestationSpawnerReady>
+  <Rukaya_InfestationSpawnerCharging>充能进度：{0}（剩余 {1}）</Rukaya_InfestationSpawnerCharging>
+  <Rukaya_InfestationSpawnerScaleInspect>预设规模：{0}（{1} 个虫巢）</Rukaya_InfestationSpawnerScaleInspect>
+  <Rukaya_InfestationSpawnerNoInsectFaction>未启用虫族派系：触发时将直接生成 {0} 份虫肉。</Rukaya_InfestationSpawnerNoInsectFaction>
+  <Rukaya_InfestationSpawnerScaleLabel>规模：{0}（{1} 巢）</Rukaya_InfestationSpawnerScaleLabel>
+  <Rukaya_InfestationSpawnerScaleDesc>切换诱发虫灾的规模档位：小型（{0} 个虫巢）、中型（{1} 个虫巢）、大型（{2} 个虫巢）。</Rukaya_InfestationSpawnerScaleDesc>
+  <Rukaya_InfestationSpawnerTriggerLabel>诱发虫灾</Rukaya_InfestationSpawnerTriggerLabel>
+  <Rukaya_InfestationSpawnerTriggerDesc>在 {1} 格射程内自选一处可站立地面（无需山岩顶），生成一次 {0} 个虫巢规模的可控虫灾。</Rukaya_InfestationSpawnerTriggerDesc>
+  <Rukaya_InfestationSpawnerTriggerMeatDesc>在 {1} 格射程内自选一处可站立地面，直接震出 {0} 份生虫肉（当前世界未启用虫族派系）。</Rukaya_InfestationSpawnerTriggerMeatDesc>
+  <Rukaya_InfestationSpawnerNotCharged>尚未充满电（当前 {0}）。</Rukaya_InfestationSpawnerNotCharged>
+  <Rukaya_InfestationSpawnerNeedsPower>需要保持通电状态。</Rukaya_InfestationSpawnerNeedsPower>
+  <Rukaya_InfestationSpawnerInvalidCell>必须选择射程内已揭雾、可站立且非水域的空地。</Rukaya_InfestationSpawnerInvalidCell>
+  <Rukaya_InfestationSpawnerLetterLabel>诱发虫灾</Rukaya_InfestationSpawnerLetterLabel>
+  <Rukaya_InfestationSpawnerLetterText>诱虫器已在指定地点诱发了一次 {0} 个虫巢规模的虫群钻出。</Rukaya_InfestationSpawnerLetterText>
+  <Rukaya_InfestationSpawnerMeatSpawned>诱虫器已在指定地点震出了 {0} 份虫肉。</Rukaya_InfestationSpawnerMeatSpawned>
+</LanguageData>

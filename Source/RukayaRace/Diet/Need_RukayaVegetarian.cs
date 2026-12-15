@@ -5,27 +5,35 @@ using Verse;
 
 namespace RukayaRace.Diet
 {
-    public class Need_RukayaVegetarian : Need
+    public abstract class Need_RukayaDietBase : Need
     {
-        private CompRukayaDiet Diet => pawn.TryGetComp<CompRukayaDiet>();
+        protected abstract RukayaDietKind RequiredKind { get; }
+        protected abstract string LastMealKey { get; }
+        protected abstract string AtMinimumKey { get; }
 
-        public Need_RukayaVegetarian(Pawn pawn) : base(pawn)
+        private Gene_RukayaDiet Diet
+        {
+            get
+            {
+                Gene_RukayaDiet gene = RukayaDietUtility.GetDietGene(pawn);
+                return gene != null && gene.DietKind == RequiredKind ? gene : null;
+            }
+        }
+
+        protected Need_RukayaDietBase(Pawn pawn) : base(pawn)
         {
             threshPercents = new List<float> { 0.5f };
         }
 
-        // This is a view of CompRukayaDiet's clock, not a second resource to decay/save.
         public override float CurLevel
         {
-            get => Math.Clamp(1f - (float)(Diet?.TicksSinceVegetarianMeal ?? 0) / RukayaDietUtility.SevereTicks, 0f, 1f);
+            get => Math.Clamp(1f - (float)(Diet?.TicksSinceSatisfied ?? 0) / RukayaDietUtility.SevereTicks, 0f, 1f);
             set => Diet?.SetElapsedTicks((int)Math.Round((1f - Math.Clamp(value, 0f, 1f)) * RukayaDietUtility.SevereTicks));
         }
 
         public override bool ShowOnNeedList => base.ShowOnNeedList
-            && RukayaDietUtility.IsRukaya(pawn) && !pawn.DevelopmentalStage.Baby() && Diet != null;
+            && !pawn.DevelopmentalStage.Baby() && Diet != null;
 
-        // Called both during base construction and again by Pawn_NeedsTracker.
-        // Adding/recreating the display must never reset the clock or grant mood.
         public override void SetInitialLevel() { }
 
         public override void NeedInterval() { }
@@ -37,7 +45,7 @@ namespace RukayaRace.Diet
 
         public override string GetTipString()
         {
-            int elapsedTicks = Diet?.TicksSinceVegetarianMeal ?? 0;
+            int elapsedTicks = Diet?.TicksSinceSatisfied ?? 0;
             int stage = RukayaDietUtility.LackStage(elapsedTicks);
             string state = (stage < 0 ? "Rukaya_DietNeedGrace" : stage == 0 ? "Rukaya_DietNeedLack" : "Rukaya_DietNeedSevere").Translate();
             string next;
@@ -46,11 +54,35 @@ namespace RukayaRace.Diet
             else if (stage == 0)
                 next = "Rukaya_DietNeedNextSevere".Translate(GenDate.ToStringTicksToPeriod(RukayaDietUtility.SevereTicks - elapsedTicks));
             else
-                next = "Rukaya_DietNeedAtMinimum".Translate();
+                next = AtMinimumKey.Translate();
 
             return LabelCap + ": " + CurLevelPercentage.ToStringPercent() + "\n" + def.description
-                + "\n\n" + "Rukaya_DietLastVegetarianMeal".Translate(GenDate.ToStringTicksToPeriod(elapsedTicks))
+                + "\n\n" + LastMealKey.Translate(GenDate.ToStringTicksToPeriod(elapsedTicks))
                 + "\n" + state + "\n" + next;
         }
+    }
+
+    public class Need_RukayaVegetarian : Need_RukayaDietBase
+    {
+        public Need_RukayaVegetarian(Pawn pawn) : base(pawn) { }
+        protected override RukayaDietKind RequiredKind => RukayaDietKind.Vegan;
+        protected override string LastMealKey => "Rukaya_DietLastVegetarianMeal";
+        protected override string AtMinimumKey => "Rukaya_DietNeedAtMinimum";
+    }
+
+    public class Need_RukayaInsect : Need_RukayaDietBase
+    {
+        public Need_RukayaInsect(Pawn pawn) : base(pawn) { }
+        protected override RukayaDietKind RequiredKind => RukayaDietKind.Insect;
+        protected override string LastMealKey => "Rukaya_DietLastInsectMeal";
+        protected override string AtMinimumKey => "Rukaya_DietInsectNeedAtMinimum";
+    }
+
+    public class Need_RukayaBlood : Need_RukayaDietBase
+    {
+        public Need_RukayaBlood(Pawn pawn) : base(pawn) { }
+        protected override RukayaDietKind RequiredKind => RukayaDietKind.Blood;
+        protected override string LastMealKey => "Rukaya_DietLastBloodMeal";
+        protected override string AtMinimumKey => "Rukaya_DietBloodNeedAtMinimum";
     }
 }

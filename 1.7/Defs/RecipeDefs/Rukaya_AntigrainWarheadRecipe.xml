@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>Rukaya_Make_AntigrainWarhead</defName>
+    <label>fabricate antigrain warhead</label>
+    <!-- 中文：制造反粒子弹头 -->
+    <description>Synthesize an antigrain warhead by stabilizing concentrated active matter within advanced components.</description>
+    <!-- 中文翻译：将高浓度活性物质稳定封装于高级零部件中，制造一枚反粒子弹头。 -->
+    <jobString>Fabricating antigrain warhead.</jobString>
+    <!-- 中文翻译：正在制造反粒子弹头。 -->
+    <workAmount>12000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>150</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Rukaya_ActiveMatterContainer</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Shell_AntigrainWarhead>1</Shell_AntigrainWarhead>
+    </products>
+    <recipeUsers>
+      <li>Rukaya_Fabricator</li>
+    </recipeUsers>
+    <researchPrerequisites>
+      <li>Rukaya_Weapon_III</li>
+      <li>AdvancedFabrication</li>
+    </researchPrerequisites>
+    <skillRequirements>
+      <Crafting>10</Crafting>
+    </skillRequirements>
+    <displayPriority>580</displayPriority>
+  </RecipeDef>
+</Defs>

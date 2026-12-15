@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_InfestationSpawnerTierSmall>Small</Rukaya_InfestationSpawnerTierSmall>
+  <Rukaya_InfestationSpawnerTierMedium>Medium</Rukaya_InfestationSpawnerTierMedium>
+  <Rukaya_InfestationSpawnerTierLarge>Large</Rukaya_InfestationSpawnerTierLarge>
+  <Rukaya_InfestationSpawnerReady>Charge: 100% (Ready)</Rukaya_InfestationSpawnerReady>
+  <Rukaya_InfestationSpawnerCharging>Charging: {0} ({1} remaining)</Rukaya_InfestationSpawnerCharging>
+  <Rukaya_InfestationSpawnerScaleInspect>Target scale: {0} ({1} hive(s))</Rukaya_InfestationSpawnerScaleInspect>
+  <Rukaya_InfestationSpawnerNoInsectFaction>Insectoid faction disabled: will extract {0} insect meat directly.</Rukaya_InfestationSpawnerNoInsectFaction>
+  <Rukaya_InfestationSpawnerScaleLabel>Scale: {0} ({1} hive(s))</Rukaya_InfestationSpawnerScaleLabel>
+  <Rukaya_InfestationSpawnerScaleDesc>Switch the infestation intensity tier between Small ({0} hive), Medium ({1} hives), and Large ({2} hives).</Rukaya_InfestationSpawnerScaleDesc>
+  <Rukaya_InfestationSpawnerTriggerLabel>Trigger infestation</Rukaya_InfestationSpawnerTriggerLabel>
+  <Rukaya_InfestationSpawnerTriggerDesc>Choose a standable location within {1} cells (no thick roof required) to spawn a controlled {0}-hive insect infestation.</Rukaya_InfestationSpawnerTriggerDesc>
+  <Rukaya_InfestationSpawnerTriggerMeatDesc>Choose a standable location within {1} cells to extract {0} raw insect meat directly from underground (since no insectoid faction is active).</Rukaya_InfestationSpawnerTriggerMeatDesc>
+  <Rukaya_InfestationSpawnerNotCharged>Still charging ({0}).</Rukaya_InfestationSpawnerNotCharged>
+  <Rukaya_InfestationSpawnerNeedsPower>Requires active grid power.</Rukaya_InfestationSpawnerNeedsPower>
+  <Rukaya_InfestationSpawnerInvalidCell>Must target an unfogged, standable, non-water cell within range.</Rukaya_InfestationSpawnerInvalidCell>
+  <Rukaya_InfestationSpawnerLetterLabel>Lured infestation</Rukaya_InfestationSpawnerLetterLabel>
+  <Rukaya_InfestationSpawnerLetterText>The infestation lure has triggered a controlled {0}-hive insectoid emergence at the designated site.</Rukaya_InfestationSpawnerLetterText>
+  <Rukaya_InfestationSpawnerMeatSpawned>The infestation lure extracted {0} insect meat at the designated site.</Rukaya_InfestationSpawnerMeatSpawned>
+</LanguageData>

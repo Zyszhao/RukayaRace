@@ -51,6 +51,9 @@ public partial class Aircraft
     public Vector3 FixedCannonPosition => realPos + AV.Dir(yaw) * 1.4f;
     private static FleckDef cachedEngineJetDef;
     private static readonly Dictionary<string, FleckDef> CachedTrailFleckDefs = new();
+    private static Texture2D wingTrailTex;
+    private static Material wingTrailMat;
+    private static readonly MaterialPropertyBlock WingTrailProps = new();
     private static readonly float[] HeavyExhaustSides = { -1f, 1f };
     private static readonly float[] LightExhaustSides = { 0f };
     private static readonly float[] WingTrailSides = { -1f, 1f };
@@ -148,21 +151,62 @@ public partial class Aircraft
         }
         lastTrailPosition = position; lastTrailYaw = yaw; lastTrailLift = visualLift; trailPositionKnown = true;
     }
-    private void DrawWingTrails()
+    private static Material GetWingTrailMaterial()
+    {
+        if (wingTrailMat != null) return wingTrailMat;
+        wingTrailTex = new Texture2D(32, 4, TextureFormat.RGBA32, mipChain: false)
+        {
+            name = "RAV_WingTrailTex",
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear
+        };
+        for (int x = 0; x < 32; x++)
+        {
+            float t = x / 31f;
+            float alpha = Mathf.Pow(Mathf.Sin(Mathf.PI * t), 1.6f);
+            Color c = new(1f, 1f, 1f, alpha);
+            for (int y = 0; y < 4; y++)
+                wingTrailTex.SetPixel(x, y, c);
+        }
+        wingTrailTex.Apply(updateMipmaps: false, makeNoLongerReadable: true);
+        wingTrailMat = MaterialPool.MatFrom(wingTrailTex, ShaderDatabase.Transparent, Color.white, 3260);
+        return wingTrailMat;
+    }
+
+    private void DrawWingTrails(Vector3 drawLoc, Color skyTint)
     {
         if (wingTrailSegments.Count == 0) return;
+        Material mat = GetWingTrailMaterial();
+        if (mat == null) return;
+
         int now = Find.TickManager.TicksGame;
-        float y = Altitudes.AltitudeFor(AltitudeLayer.MetaOverlays) + 0.03f;
+        float y = drawLoc.y - 0.01f;
+        float cellPx = Find.CameraDriver != null ? Mathf.Max(1f, Find.CameraDriver.CellSizePixels) : 24f;
+        float minWorldWidth = 3.2f / cellPx;
+        Color baseRgb = new Color(0.88f, 0.94f, 1f, 1f) * Color.Lerp(Color.white, skyTint, 0.45f);
+
         for (int i = 0; i < wingTrailSegments.Count; i++)
         {
             var segment = wingTrailSegments[i];
-            float fade = Mathf.Clamp01(1 - (now - segment.tick) / 60f);
-            if (fade <= 0) continue;
-            // Quantize alpha to reuse cached transparent line materials.
-            Color color = new(0.88f, 0.94f, 1, Mathf.Ceil(fade * 10) / 10 * 0.65f);
-            Vector3 a = segment.a, b = segment.b;
-            a.y = b.y = y;
-            GenDraw.DrawLineBetween(a, b, SolidColorMaterials.SimpleSolidColorMaterial(color, true), Mathf.Lerp(0.1f, 0.045f, fade));
+            float fade = Mathf.Clamp01(1f - (now - segment.tick) / 60f);
+            if (fade <= 0f) continue;
+
+            Vector3 diff = segment.b - segment.a;
+            diff.y = 0f;
+            float len = diff.magnitude;
+            if (len < 0.005f) continue;
+
+            float baseWidth = Mathf.Lerp(0.24f, 0.12f, fade);
+            float drawWidth = Mathf.Max(baseWidth, minWorldWidth);
+            float zoomAtten = Mathf.Clamp(Mathf.Sqrt(baseWidth / drawWidth), 0.45f, 1f);
+            float alpha = fade * 0.62f * zoomAtten;
+
+            Vector3 mid = (segment.a + segment.b) * 0.5f;
+            mid.y = y;
+            Quaternion q = Quaternion.LookRotation(diff / len, Vector3.up);
+            Matrix4x4 matrix = Matrix4x4.TRS(mid, q, new Vector3(drawWidth, 1f, len));
+            WingTrailProps.SetColor(ShaderPropertyIDs.Color, new Color(baseRgb.r, baseRgb.g, baseRgb.b, alpha));
+            Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, WingTrailProps);
         }
     }
     public static void EmitTrail(Map map, string defName, Vector3 start, Vector3 end, float width, Color color)

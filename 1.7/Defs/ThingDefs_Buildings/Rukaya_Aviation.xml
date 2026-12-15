@@ -10,6 +10,7 @@
     <fillPercent>0</fillPercent>
     <canOverlapZones>true</canOverlapZones>
     <seeThroughFog>true</seeThroughFog>
+    <drawOffscreen>true</drawOffscreen>
     <rotatable>false</rotatable>
     <size>(5,7)</size>
     <uiIconScale>0.741</uiIconScale>

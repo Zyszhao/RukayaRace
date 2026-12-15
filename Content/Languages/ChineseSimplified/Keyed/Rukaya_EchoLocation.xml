@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_EchoLocationImpactor>回声定位（听觉代偿）：{0}%</Rukaya_EchoLocationImpactor>
+  <Rukaya_EchoPulseNeedsHearing>{PAWN_labelShort} 需要具备听觉能力才能使用回声扫描。</Rukaya_EchoPulseNeedsHearing>
+  <Rukaya_EchoPulseRevealed>{0} 的回声扫描揭露了 {1} 个隐身目标。</Rukaya_EchoPulseRevealed>
+  <Rukaya_EchoPulseNone>{0} 的回声扫描未在附近发现隐身目标。</Rukaya_EchoPulseNone>
+</LanguageData>

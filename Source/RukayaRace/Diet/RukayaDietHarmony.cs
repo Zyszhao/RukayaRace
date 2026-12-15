@@ -10,19 +10,15 @@ namespace RukayaRace.Diet
     {
         public static void Postfix(Pawn pawn)
         {
-            // Follow vanilla world-pawn care, but only assume vegetarian meals for
-            // colonists entrusted to another faction by an ongoing lending quest.
-            if (!ModsConfig.BiotechActive || !RukayaDietUtility.IsRukaya(pawn)
+            Gene_RukayaDiet diet = RukayaDietUtility.GetDietGene(pawn);
+            if (diet == null
                 || pawn.Dead || pawn.Destroyed || pawn.Suspended
                 || pawn.DevelopmentalStage.Baby() || pawn.Spawned
                 || !pawn.IsWorldPawn() || pawn.IsCaravanMember()
                 || PawnUtility.IsTravelingInTransportPodWorldObject(pawn))
                 return;
 
-            CompRukayaDiet diet = pawn.TryGetComp<CompRukayaDiet>();
-            if (diet != null && pawn.IsBorrowedByAnyFaction())
-                // Reset the shared clock and invalidate deprivation thoughts without
-                // awarding the positive memory reserved for actual ingestion.
+            if (pawn.IsBorrowedByAnyFaction())
                 diet.SetElapsedTicks(0);
         }
     }
@@ -32,10 +28,12 @@ namespace RukayaRace.Diet
     {
         public static void Postfix(NeedDef nd, Pawn ___pawn, ref bool __result)
         {
-            // Preserve all vanilla life-stage/health/ideology checks. Do not rely on
-            // requiredComps, whose vanilla validation only runs with Anomaly enabled.
             if (nd.needClass == typeof(Need_RukayaVegetarian))
-                __result &= RukayaDietUtility.IsRukaya(___pawn) && !___pawn.DevelopmentalStage.Baby();
+                __result &= RukayaDietUtility.GetDietKind(___pawn) == RukayaDietKind.Vegan && !___pawn.DevelopmentalStage.Baby();
+            else if (nd.needClass == typeof(Need_RukayaInsect))
+                __result &= RukayaDietUtility.GetDietKind(___pawn) == RukayaDietKind.Insect && !___pawn.DevelopmentalStage.Baby();
+            else if (nd.needClass == typeof(Need_RukayaBlood))
+                __result &= RukayaDietUtility.GetDietKind(___pawn) == RukayaDietKind.Blood && !___pawn.DevelopmentalStage.Baby();
         }
     }
 
@@ -44,26 +42,37 @@ namespace RukayaRace.Diet
     {
         public static void Postfix(Pawn eater, Thing food, ref float __result)
         {
-            // The base amount calculation also uses this method: AI and actual absorption agree.
-            if (RukayaDietUtility.IsRukaya(eater) && RukayaDietUtility.IsMeat(food))
-                __result *= RukayaDietUtility.MeatNutritionFactor;
+            RukayaDietKind kind = RukayaDietUtility.GetDietKind(eater);
+            if (kind != RukayaDietKind.None)
+                __result *= RukayaDietUtility.GetNutritionFactor(kind, food);
         }
     }
 
     [HarmonyPatch(typeof(Corpse), "IngestedCalculateAmounts")]
     public static class RukayaDietCorpseNutritionPatch
     {
-        // Corpse overrides the base calculation and does not call NutritionForEater.
-        public static void Prefix(Pawn ingester, ref float nutritionWanted)
+        private static bool ShouldReduceCorpseNutrition(Corpse corpse, Pawn ingester)
         {
-            if (RukayaDietUtility.IsRukaya(ingester))
-                nutritionWanted /= RukayaDietUtility.MeatNutritionFactor;
+            RukayaDietKind kind = RukayaDietUtility.GetDietKind(ingester);
+            return kind switch
+            {
+                RukayaDietKind.Vegan => true,
+                RukayaDietKind.Blood => true,
+                RukayaDietKind.Insect => corpse?.InnerPawn?.RaceProps?.FleshType != FleshTypeDefOf.Insectoid,
+                _ => false
+            };
         }
 
-        public static void Postfix(Pawn ingester, ref float nutritionIngested)
+        public static void Prefix(Corpse __instance, Pawn ingester, ref float nutritionWanted)
         {
-            if (RukayaDietUtility.IsRukaya(ingester))
-                nutritionIngested *= RukayaDietUtility.MeatNutritionFactor;
+            if (ShouldReduceCorpseNutrition(__instance, ingester))
+                nutritionWanted /= RukayaDietUtility.ReducedNutritionFactor;
+        }
+
+        public static void Postfix(Corpse __instance, Pawn ingester, ref float nutritionIngested)
+        {
+            if (ShouldReduceCorpseNutrition(__instance, ingester))
+                nutritionIngested *= RukayaDietUtility.ReducedNutritionFactor;
         }
     }
 
@@ -72,21 +81,25 @@ namespace RukayaRace.Diet
     {
         public struct IngestState
         {
-            public bool SatisfiesVegetarian;
+            public RukayaDietKind Kind;
+            public bool Satisfies;
             public bool AteFig;
             public bool AteBerries;
+            public bool AteJelly;
         }
 
         public static void Prefix(Thing __instance, Pawn ingester, out IngestState __state)
         {
-            // Capture ingredients before Ingested destroys the last item in a stack.
-            if (!__instance.Destroyed && __instance.IngestibleNow && RukayaDietUtility.IsRukaya(ingester))
+            RukayaDietKind kind = RukayaDietUtility.GetDietKind(ingester);
+            if (!__instance.Destroyed && __instance.IngestibleNow && kind != RukayaDietKind.None)
             {
                 __state = new IngestState
                 {
-                    SatisfiesVegetarian = RukayaDietUtility.SatisfiesVegetarianNeed(__instance),
-                    AteFig = RukayaDietUtility.ContainsFig(__instance),
-                    AteBerries = RukayaDietUtility.ContainsBerries(__instance)
+                    Kind = kind,
+                    Satisfies = RukayaDietUtility.SatisfiesDietNeed(kind, __instance),
+                    AteFig = kind == RukayaDietKind.Vegan && RukayaDietUtility.ContainsFig(__instance),
+                    AteBerries = kind == RukayaDietKind.Vegan && RukayaDietUtility.ContainsBerries(__instance),
+                    AteJelly = kind == RukayaDietKind.Insect && RukayaDietUtility.IsInsectJelly(__instance)
                 };
             }
             else
@@ -97,20 +110,35 @@ namespace RukayaRace.Diet
 
         public static void Postfix(Pawn ingester, float __result, IngestState __state)
         {
-            // Runs for map ingestion, patient feeding and caravan ingestion through Thing.Ingested.
-            // An interrupted or failed meal with no nutrition must not grant the memory.
-            if (__result <= 0f || ingester.Dead)
+            if (__result <= 0f || ingester.Dead || __state.Kind == RukayaDietKind.None)
                 return;
 
-            CompRukayaDiet diet = ingester.TryGetComp<CompRukayaDiet>();
-            if (diet == null)
+            Gene_RukayaDiet diet = RukayaDietUtility.GetDietGene(ingester);
+            if (diet == null || diet.DietKind != __state.Kind)
                 return;
 
-            if (__state.SatisfiesVegetarian)
-                diet.Notify_VegetarianMeal();
+            if (__state.Satisfies)
+                diet.Notify_DietSatisfied(__state.AteFig, __state.AteBerries, __state.AteJelly, freshBloodfeed: false);
+        }
+    }
 
-            if (__state.AteFig || __state.AteBerries)
-                diet.Notify_FruitBonus(__state.AteFig, __state.AteBerries);
+    [HarmonyPatch(typeof(SanguophageUtility), nameof(SanguophageUtility.DoBite))]
+    public static class RukayaBloodfeedNutritionPatch
+    {
+        public static void Postfix(Pawn biter, Pawn victim, float targetBloodLoss)
+        {
+            if (biter == null || biter.Dead || victim == null)
+                return;
+
+            Gene_RukayaDiet diet = RukayaDietUtility.GetDietGene(biter);
+            if (diet == null || diet.DietKind != RukayaDietKind.Blood)
+                return;
+
+            float factor = SanguophageUtility.HemogenGainBloodlossFactor(victim, targetBloodLoss);
+            if (biter.needs?.food != null && factor > 0f)
+                biter.needs.food.CurLevel += RukayaDietUtility.BloodfeedExtraNutrition * factor;
+
+            diet.Notify_DietSatisfied(ateFig: false, ateBerries: false, ateJelly: false, freshBloodfeed: true);
         }
     }
 }

@@ -316,6 +316,13 @@ public static class RukayaAirborneUtility
     public static bool IsRukayaFaction(Faction faction) => faction?.def?.defName == FactionDefName
         || faction?.def?.defName == BrokenStarFactionDefName;
 
+    public static bool IsAirborneArrivalMode(PawnsArrivalModeDef mode)
+    {
+        return mode != null && (mode.defName == "Rukaya_Airborne"
+            || mode.defName == "Rukaya_AirborneCenter"
+            || mode.Worker is PawnsArrivalModeWorker_RukayaAirborne);
+    }
+
     public static bool IsGoodLandingCell(IntVec3 cell, Map map)
     {
         return cell.InBounds(map)
@@ -340,7 +347,7 @@ public static class RukayaAirborneUtility
         return cell.InBounds(map);
     }
 
-    public static void LaunchAirborneTransports(Map map, Faction faction, IntVec3 dropCenter, List<Pawn> pawns)
+    public static void LaunchAirborneTransports(Map map, Faction faction, IntVec3 dropCenter, List<Pawn> pawns, bool isEdgeDrop = false)
     {
         if (map == null || pawns == null || pawns.Count == 0) return;
 
@@ -348,8 +355,20 @@ public static class RukayaAirborneUtility
         const int maxPerPlane = 14;
         int planeCount = Math.Max(1, Mathf.CeilToInt(pawns.Count / (float)maxPerPlane));
 
-        // Pick a cardinal edge so every plane shares an identical axis-aligned heading across the entire map.
-        int edge = Rand.RangeInclusive(0, 3); // 0=West->East, 1=East->West, 2=South->North, 3=North->South
+        // For edge drops, fly parallel to the nearest map edge so transports don't cross the colony center.
+        int edge;
+        if (isEdgeDrop)
+        {
+            int distX = Math.Min(dropCenter.x, map.Size.x - 1 - dropCenter.x);
+            int distZ = Math.Min(dropCenter.z, map.Size.z - 1 - dropCenter.z);
+            edge = distX <= distZ
+                ? (Rand.Bool ? 2 : 3)
+                : (Rand.Bool ? 0 : 1);
+        }
+        else
+        {
+            edge = Rand.RangeInclusive(0, 3); // 0=West->East, 1=East->West, 2=South->North, 3=North->South
+        }
         Vector3 forward = edge switch
         {
             0 => new Vector3(1f, 0f, 0f),
@@ -491,8 +510,8 @@ public static class RukayaAirborneUtility
                 Vector3 predictedPlanePos = planeEntry + forward * ((ticksToDropStart + Mathf.Max(0, delayTicks - 1)) * speedPerTick);
                 Vector3 predictedRampGround = predictedPlanePos - forward * rampAft;
                 Vector3 targetSpot = predictedRampGround
-                    + forward * Rand.Range(4f, 12f)
-                    + lateral * Rand.Range(-3.5f, 3.5f);
+                    + forward * (isEdgeDrop ? Rand.Range(4f, 12f) : Rand.Range(3f, 9f))
+                    + lateral * (isEdgeDrop ? Rand.Range(-3.5f, 3.5f) : Rand.Range(-2.5f, 2.5f));
                 IntVec3 preferredCenter = targetSpot.ToIntVec3().ClampInsideMap(map);
                 if (!TryFindLandingCell(map, preferredCenter, out IntVec3 cell, radius: 5))
                     TryFindLandingCell(map, planeDrop.ToIntVec3().ClampInsideMap(map), out cell, radius: 12);
@@ -688,12 +707,64 @@ public class PawnsArrivalModeWorker_RukayaAirborne : PawnsArrivalModeWorker
         Map map = (Map)parms.target;
         if (parms.spawnCenter.IsValid) return true;
 
-        // Modelled on vanilla drop raids: prefer an open drop zone near the colony, falling back to distant drop center.
-        if (Rand.Chance(0.65f) && DropCellFinder.TryFindRaidDropCenterClose(out IntVec3 closeSpot, map,
+        // Edge airborne variant: find an unroofed perimeter drop zone outside the colony core.
+        parms.spawnCenter = DropCellFinder.FindRaidDropCenterDistant(map, allowRoofed: false);
+        return parms.spawnCenter.IsValid;
+    }
+
+    public override void Arrive(List<Pawn> pawns, IncidentParms parms)
+    {
+        Map map = (Map)parms.target;
+        if (map == null || pawns == null || pawns.Count == 0) return;
+
+        IntVec3 center = parms.spawnCenter;
+        if (!center.IsValid)
+        {
+            if (!TryResolveRaidSpawnCenter(parms))
+                center = DropCellFinder.RandomDropSpot(map, false);
+            else
+                center = parms.spawnCenter;
+        }
+
+        RukayaAirborneUtility.LaunchAirborneTransports(map, parms.faction, center, pawns, isEdgeDrop: true);
+    }
+}
+
+public class PawnsArrivalModeWorker_RukayaAirborneCenter : PawnsArrivalModeWorker_RukayaAirborne
+{
+    public override bool TryResolveRaidSpawnCenter(IncidentParms parms)
+    {
+        Map map = (Map)parms.target;
+        if (parms.spawnCenter.IsValid) return true;
+
+        // Modelled on vanilla CenterDrop without roof-punching: prefer powered orbital trade beacon (35%) or close unroofed drop center.
+        if (Rand.Chance(0.35f) && map.listerBuildings.ColonistsHaveBuildingWithPowerOn(ThingDefOf.OrbitalTradeBeacon))
+        {
+            IntVec3 tradeSpot = DropCellFinder.TradeDropSpot(map);
+            if (tradeSpot.IsValid && RukayaAirborneUtility.IsGoodLandingCell(tradeSpot, map))
+            {
+                parms.spawnCenter = tradeSpot;
+                return true;
+            }
+            if (tradeSpot.IsValid && RukayaAirborneUtility.TryFindLandingCell(map, tradeSpot, out IntVec3 nearTradeSpot, radius: 6))
+            {
+                parms.spawnCenter = nearTradeSpot;
+                return true;
+            }
+        }
+
+        if (DropCellFinder.TryFindRaidDropCenterClose(out IntVec3 closeSpot, map,
             canRoofPunch: false, allowIndoors: false, closeWalk: true, maxRadius: 45))
         {
             parms.spawnCenter = closeSpot;
             return true;
+        }
+
+        PawnsArrivalModeDef edgeMode = DefDatabase<PawnsArrivalModeDef>.GetNamedSilentFail("Rukaya_Airborne");
+        if (edgeMode != null)
+        {
+            parms.raidArrivalMode = edgeMode;
+            return edgeMode.Worker.TryResolveRaidSpawnCenter(parms);
         }
 
         parms.spawnCenter = DropCellFinder.FindRaidDropCenterDistant(map, allowRoofed: false);
@@ -714,7 +785,7 @@ public class PawnsArrivalModeWorker_RukayaAirborne : PawnsArrivalModeWorker
                 center = parms.spawnCenter;
         }
 
-        RukayaAirborneUtility.LaunchAirborneTransports(map, parms.faction, center, pawns);
+        RukayaAirborneUtility.LaunchAirborneTransports(map, parms.faction, center, pawns, isEdgeDrop: false);
     }
 }
 
@@ -731,7 +802,7 @@ public static class Patch_IncidentWorker_Raid_TryGenerateRaidInfo_RukayaAirborne
     [HarmonyPrefix]
     public static void Prefix(IncidentParms parms, out bool __state)
     {
-        __state = parms?.raidArrivalMode?.defName == "Rukaya_Airborne"
+        __state = RukayaAirborneUtility.IsAirborneArrivalMode(parms?.raidArrivalMode)
             && RukayaAirborneUtility.IsRukayaFaction(parms.faction);
         if (__state) activeAirborneDepth++;
     }

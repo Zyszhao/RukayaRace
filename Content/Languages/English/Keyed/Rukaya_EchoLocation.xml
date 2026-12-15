@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_EchoLocationImpactor>Echolocation (Hearing): {0}%</Rukaya_EchoLocationImpactor>
+  <Rukaya_EchoPulseNeedsHearing>{PAWN_labelShort} needs functional hearing to use echolocation pulse.</Rukaya_EchoPulseNeedsHearing>
+  <Rukaya_EchoPulseRevealed>{0}'s echolocation pulse exposed {1} hidden threat(s).</Rukaya_EchoPulseRevealed>
+  <Rukaya_EchoPulseNone>{0}'s echolocation pulse detected no invisible threats nearby.</Rukaya_EchoPulseNone>
+</LanguageData>

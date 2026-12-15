@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>Rukaya_EchoExposed</defName>
+    <label>echolocation tracked</label>
+    <!-- 中文：回声锁定 -->
+    <description>Acoustic echoes have pinned down this target's location, repeatedly disrupting active invisibility until the tracking fades.</description>
+    <!-- 中文翻译：高频回声已锁定该目标的位置，在状态消退前会持续干扰其主动隐身效果。 -->
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <initialSeverity>1</initialSeverity>
+    <defaultLabelColor>(0.72, 0.88, 0.45)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>720</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+        <leaveFreshWounds>true</leaveFreshWounds>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+      <li Class="RukayaRace.Weapons.HediffCompProperties_RukayaRadarExpose">
+        <disruptIntervalTicks>30</disruptIntervalTicks>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

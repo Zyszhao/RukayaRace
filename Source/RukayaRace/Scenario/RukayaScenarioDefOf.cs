@@ -13,6 +13,9 @@ namespace RukayaRace.Scenario
         /// <summary>"玩家 ↔ NPC 卢卡娅"之间的同族亲情局势，提供自然好感度。</summary>
         public static GoodwillSituationDef Rukaya_KinRelations;
 
+        /// <summary>卢卡娅水磨石地板，用于开局航空站室内地面与屋顶判定。</summary>
+        public static TerrainDef Rukaya_Terrazzo;
+
         static RukayaScenarioDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(RukayaScenarioDefOf));

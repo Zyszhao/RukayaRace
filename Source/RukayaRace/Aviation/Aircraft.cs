@@ -90,6 +90,12 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
     public int raidNoTargetStartTick;
     public int raidNextScanTick;
     public bool raidHadGroundForce;
+    public float raidPoints;
+    public float raidRetreatHpPct;
+    public float raidPressureLimitOverride;
+    public IntVec3 raidLastAttackCell = IntVec3.Invalid;
+    public int raidRepositionAttempts;
+    public bool raidGroundLostPendingExit;
     public bool landingRequested;
     public bool pendingLanding;
     public bool landingReversedOverride;
@@ -298,7 +304,9 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
     }
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
-        DrawWingTrails();
+        Color tint = DebugViewSettings.drawLightingOverlay ? (Map?.skyManager.CurSky.colors.sky ?? Color.white) : Color.white;
+        tint.a = 1;
+        DrawWingTrails(drawLoc, tint);
         float lift = Mathf.Max(0, visualLift);
         if (lift > 0.001f)
         {
@@ -308,8 +316,6 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
             float size = Mathf.Lerp(0.7f, 1, lift);
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadow, Quaternion.AngleAxis(yaw, Vector3.up), new Vector3(def.graphicData.drawSize.x * size, 1, def.graphicData.drawSize.y * size)), shadowMaterial, 0);
         }
-        Color tint = DebugViewSettings.drawLightingOverlay ? (Map?.skyManager.CurSky.colors.sky ?? Color.white) : Color.white;
-        tint.a = 1;
         // Draw pylons below the aircraft, and use exactly the same positions for weapon origins.
         for (int i = 0; i < mounts.Count; i++)
         {
@@ -694,7 +700,8 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         if (guestMission && guestDeparting) { TickGuestAirExit(); return; }
         if (flybyExiting || worldExiting) { TickFlybyExit(); return; }
         if (playerAirdropActive) { TickPlayerAirdrop(); return; }
-        if (raid && !raidExiting && (ageTicks >= raidDuration || HitPoints < MaxHitPoints * 0.35f || !HasAnyMountedRounds() && (Heavy || FixedCannon.rounds <= 0))) BeginRaidExit();
+        float hpRetreatThreshold = raidRetreatHpPct > 0f ? raidRetreatHpPct : 0.35f;
+        if (raid && !raidExiting && (ageTicks >= raidDuration || HitPoints < MaxHitPoints * hpRetreatThreshold || !HasAnyMountedRounds() && (Heavy || FixedCannon.rounds <= 0))) BeginRaidExit();
         if (raid && !raidExiting && !raidEntering && this.IsHashIntervalTick(60))
             AirRaids.CheckGroundForceSync(this);
         if (raid && (raidEntering || raidExiting)) { TickRaidTransit(); return; }
@@ -1286,6 +1293,12 @@ public partial class Aircraft : Building, IAttackTarget, IRenameable
         Scribe_Values.Look(ref raidNoTargetStartTick, "ravRaidNoTargetStartTick", 0);
         Scribe_Values.Look(ref raidNextScanTick, "ravRaidNextScanTick", 0);
         Scribe_Values.Look(ref raidHadGroundForce, "ravRaidHadGroundForce", false);
+        Scribe_Values.Look(ref raidPoints, "ravRaidPoints", 0f);
+        Scribe_Values.Look(ref raidRetreatHpPct, "ravRaidRetreatHpPct", 0f);
+        Scribe_Values.Look(ref raidPressureLimitOverride, "ravRaidPressureLimitOverride", 0f);
+        Scribe_Values.Look(ref raidLastAttackCell, "ravRaidLastAttackCell", IntVec3.Invalid);
+        Scribe_Values.Look(ref raidRepositionAttempts, "ravRaidRepositionAttempts", 0);
+        Scribe_Values.Look(ref raidGroundLostPendingExit, "ravRaidGroundLostPendingExit", false);
         Scribe_Values.Look(ref raid, "raid"); Scribe_Values.Look(ref ageTicks, "ageTicks"); Scribe_Values.Look(ref passes, "passes");
         Scribe_Values.Look(ref phaseTicks, "phaseTicks"); Scribe_Values.Look(ref nextShot, "nextShot");
         Scribe_Values.Look(ref worldDestination, "worldDestination"); Scribe_Values.Look(ref worldDeparture, "worldDeparture");

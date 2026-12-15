@@ -5,33 +5,32 @@ using Verse;
 
 namespace RukayaRace.Diet
 {
-    // AlertsReadout discovers Alert subclasses; no Def or extra Harmony hook is needed.
-    public class Alert_RukayaVegetarianLack : Alert
+    public abstract class Alert_RukayaDietBase : Alert
     {
         private readonly List<GlobalTargetInfo> targets = new List<GlobalTargetInfo>();
         private readonly List<string> targetDescriptions = new List<string>();
         private bool anySevere;
 
-        public Alert_RukayaVegetarianLack()
+        protected abstract RukayaDietKind RequiredKind { get; }
+        protected abstract string AlertLabelKey { get; }
+        protected abstract string AlertPawnKey { get; }
+        protected abstract string AlertDescriptionKey { get; }
+
+        protected Alert_RukayaDietBase()
         {
             defaultPriority = AlertPriority.Medium;
         }
 
-        public override string GetLabel() => "Rukaya_DietAlertLabel".Translate();
+        public override string GetLabel() => AlertLabelKey.Translate();
 
         public override AlertPriority Priority => anySevere ? AlertPriority.High : AlertPriority.Medium;
 
-        public static bool IsEligiblePawn(Pawn pawn)
+        private bool IsEligiblePawn(Pawn pawn)
         {
-            return RukayaDietUtility.IsRukaya(pawn)
+            return RukayaDietUtility.GetDietKind(pawn) == RequiredKind
                 && !pawn.Dead && !pawn.Suspended && !pawn.DevelopmentalStage.Baby()
                 && pawn.needs?.mood != null
                 && (pawn.Faction?.IsPlayer == true || pawn.IsPrisonerOfColony);
-        }
-
-        public static bool ShouldAlert(Pawn pawn, int elapsedTicks)
-        {
-            return IsEligiblePawn(pawn) && RukayaDietUtility.LackStage(elapsedTicks) >= 0;
         }
 
         private void CalculateTargets(bool buildDescriptions)
@@ -41,17 +40,16 @@ namespace RukayaRace.Diet
                 targetDescriptions.Clear();
             anySevere = false;
 
-            // Includes colony prisoners, caravans and travelling transporters; excludes world NPCs.
             List<Pawn> allPawns = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive;
             for (int i = 0; i < allPawns.Count; i++)
             {
                 Pawn pawn = allPawns[i];
                 if (!IsEligiblePawn(pawn))
                     continue;
-                CompRukayaDiet comp = pawn.TryGetComp<CompRukayaDiet>();
-                if (comp == null)
+                Gene_RukayaDiet gene = RukayaDietUtility.GetDietGene(pawn);
+                if (gene == null)
                     continue;
-                int elapsedTicks = comp.TicksSinceVegetarianMeal;
+                int elapsedTicks = gene.TicksSinceSatisfied;
                 int stage = RukayaDietUtility.LackStage(elapsedTicks);
                 if (stage < 0)
                     continue;
@@ -60,7 +58,7 @@ namespace RukayaRace.Diet
                 targets.Add(pawn);
                 if (buildDescriptions)
                 {
-                    targetDescriptions.Add("Rukaya_DietAlertPawn".Translate(
+                    targetDescriptions.Add(AlertPawnKey.Translate(
                         pawn.NameShortColored.Resolve(),
                         GenDate.ToStringTicksToPeriod(elapsedTicks),
                         stage == 1 ? "-10" : "-3").Resolve());
@@ -77,7 +75,31 @@ namespace RukayaRace.Diet
         public override TaggedString GetExplanation()
         {
             CalculateTargets(true);
-            return "Rukaya_DietAlertDescription".Translate(targetDescriptions.ToLineList("  - "));
+            return AlertDescriptionKey.Translate(targetDescriptions.ToLineList("  - "));
         }
+    }
+
+    public class Alert_RukayaVegetarianLack : Alert_RukayaDietBase
+    {
+        protected override RukayaDietKind RequiredKind => RukayaDietKind.Vegan;
+        protected override string AlertLabelKey => "Rukaya_DietAlertLabel";
+        protected override string AlertPawnKey => "Rukaya_DietAlertPawn";
+        protected override string AlertDescriptionKey => "Rukaya_DietAlertDescription";
+    }
+
+    public class Alert_RukayaInsectLack : Alert_RukayaDietBase
+    {
+        protected override RukayaDietKind RequiredKind => RukayaDietKind.Insect;
+        protected override string AlertLabelKey => "Rukaya_DietInsectAlertLabel";
+        protected override string AlertPawnKey => "Rukaya_DietInsectAlertPawn";
+        protected override string AlertDescriptionKey => "Rukaya_DietInsectAlertDescription";
+    }
+
+    public class Alert_RukayaBloodLack : Alert_RukayaDietBase
+    {
+        protected override RukayaDietKind RequiredKind => RukayaDietKind.Blood;
+        protected override string AlertLabelKey => "Rukaya_DietBloodAlertLabel";
+        protected override string AlertPawnKey => "Rukaya_DietBloodAlertPawn";
+        protected override string AlertDescriptionKey => "Rukaya_DietBloodAlertDescription";
     }
 }

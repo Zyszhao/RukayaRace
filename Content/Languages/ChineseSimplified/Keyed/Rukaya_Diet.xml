@@ -1,17 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Rukaya_DietLastVegetarianMeal>距上次素食：{0}</Rukaya_DietLastVegetarianMeal>
-  <Rukaya_DietMeatNutrition>肉食与含肉混合餐的营养吸收率：60%</Rukaya_DietMeatNutrition>
+  <!-- 共享阶段提示 -->
   <Rukaya_DietInfoLabel>饮食需求</Rukaya_DietInfoLabel>
-  <Rukaya_DietInfoValue>偏好素食</Rukaya_DietInfoValue>
-  <Rukaya_DietInfoDescription>卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可获得少量心情提升，食用莓果可额外小幅提升心情，食用无花果则能获得更明显的心情加成；超过三天未进食素食会出现心情惩罚，肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。</Rukaya_DietInfoDescription>
-  <Rukaya_DietAlertLabel>卢卡娅缺乏素食</Rukaya_DietAlertLabel>
-  <Rukaya_DietAlertPawn>{0}：{1}未吃素食（心情{2}）</Rukaya_DietAlertPawn>
-  <Rukaya_DietAlertDescription>以下卢卡娅已超过三天没有吃素食：\n\n{0}\n\n请为她们提供素食，以改善心情。</Rukaya_DietAlertDescription>
-  <Rukaya_DietNeedGrace>当前缺素惩罚：无</Rukaya_DietNeedGrace>
-  <Rukaya_DietNeedLack>当前缺素惩罚：心情-3</Rukaya_DietNeedLack>
-  <Rukaya_DietNeedSevere>当前缺素惩罚：心情-10</Rukaya_DietNeedSevere>
+  <Rukaya_DietNeedGrace>当前缺食惩罚：无</Rukaya_DietNeedGrace>
+  <Rukaya_DietNeedLack>当前缺食惩罚：心情-3</Rukaya_DietNeedLack>
+  <Rukaya_DietNeedSevere>当前缺食惩罚：心情-10</Rukaya_DietNeedSevere>
   <Rukaya_DietNeedNextMild>距心情-3还有：{0}</Rukaya_DietNeedNextMild>
   <Rukaya_DietNeedNextSevere>距心情-10还有：{0}</Rukaya_DietNeedNextSevere>
+
+  <!-- 素食 -->
+  <Rukaya_DietLastVegetarianMeal>距上次素食：{0}</Rukaya_DietLastVegetarianMeal>
+  <Rukaya_DietMeatNutrition>肉食与含肉混合餐的营养吸收率：60%</Rukaya_DietMeatNutrition>
+  <Rukaya_DietInfoValue>偏好素食</Rukaya_DietInfoValue>
+  <Rukaya_DietInfoDescription>携带素食基因者偏好素食（含奶、蛋与菌类）。食用素食可获得少量心情提升，食用莓果可额外小幅提升心情，食用无花果则能获得更明显的心情加成；超过三天未进食素食会出现心情惩罚，肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。</Rukaya_DietInfoDescription>
+  <Rukaya_DietAlertLabel>缺乏素食</Rukaya_DietAlertLabel>
+  <Rukaya_DietAlertPawn>{0}：{1}未吃素食（心情{2}）</Rukaya_DietAlertPawn>
+  <Rukaya_DietAlertDescription>以下人员已超过三天没有吃素食：\n\n{0}\n\n请为她们提供素食，以改善心情。</Rukaya_DietAlertDescription>
   <Rukaya_DietNeedAtMinimum>吃素食即可满足这一需求。</Rukaya_DietNeedAtMinimum>
+
+  <!-- 虫食 -->
+  <Rukaya_DietLastInsectMeal>距上次虫食：{0}</Rukaya_DietLastInsectMeal>
+  <Rukaya_DietInsectInfoValue>偏好虫食</Rukaya_DietInsectInfoValue>
+  <Rukaya_DietInsectInfoDescription>携带虫食基因者需要食用虫肉或虫胶。食用虫肉、含虫肉料理或虫胶可满足这项需求并提升心情，食用虫胶还会带来额外心情加成；超过三天未进食虫食会出现心情惩罚，其他食物仅提供60%营养，且无法满足虫食需求。</Rukaya_DietInsectInfoDescription>
+  <Rukaya_DietInsectAlertLabel>缺乏虫食</Rukaya_DietInsectAlertLabel>
+  <Rukaya_DietInsectAlertPawn>{0}：{1}未吃虫食（心情{2}）</Rukaya_DietInsectAlertPawn>
+  <Rukaya_DietInsectAlertDescription>以下人员已超过三天没有进食虫肉或虫胶：\n\n{0}\n\n请为她们提供虫肉或虫胶，以改善心情。</Rukaya_DietInsectAlertDescription>
+  <Rukaya_DietInsectNeedAtMinimum>食用虫肉或虫胶即可满足这一需求。</Rukaya_DietInsectNeedAtMinimum>
+
+  <!-- 血食 -->
+  <Rukaya_DietLastBloodMeal>距上次血食：{0}</Rukaya_DietLastBloodMeal>
+  <Rukaya_DietBloodInfoValue>偏好血食</Rukaya_DietBloodInfoValue>
+  <Rukaya_DietBloodInfoDescription>携带血食基因者需要鲜血或血原包。饮用血原包或直接汲血可提供额外饱食度并满足这项需求，同时带来心情加成；超过三天未摄入血食会出现心情惩罚，常规食物仅提供60%营养，且无法满足血食需求。</Rukaya_DietBloodInfoDescription>
+  <Rukaya_DietBloodAlertLabel>缺乏血食</Rukaya_DietBloodAlertLabel>
+  <Rukaya_DietBloodAlertPawn>{0}：{1}未摄入血食（心情{2}）</Rukaya_DietBloodAlertPawn>
+  <Rukaya_DietBloodAlertDescription>以下人员已超过三天没有摄入鲜血或血原包：\n\n{0}\n\n请为她们提供血原包或汲血对象，以改善心情。</Rukaya_DietBloodAlertDescription>
+  <Rukaya_DietBloodNeedAtMinimum>饮用血原包或直接汲血即可满足这一需求。</Rukaya_DietBloodNeedAtMinimum>
 </LanguageData>

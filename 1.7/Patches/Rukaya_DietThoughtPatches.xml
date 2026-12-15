@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 虫食基因免疫原版吃虫肉惩罚（生吃与入菜） -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThoughtDef[defName="AteInsectMeatDirect"]/nullifyingGenes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThoughtDef[defName="AteInsectMeatDirect"]/nullifyingGenes</xpath>
+      <value>
+        <li>Rukaya_DietInsect</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThoughtDef[defName="AteInsectMeatDirect"]</xpath>
+      <value>
+        <nullifyingGenes>
+          <li>Rukaya_DietInsect</li>
+        </nullifyingGenes>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThoughtDef[defName="AteInsectMeatAsIngredient"]/nullifyingGenes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThoughtDef[defName="AteInsectMeatAsIngredient"]/nullifyingGenes</xpath>
+      <value>
+        <li>Rukaya_DietInsect</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThoughtDef[defName="AteInsectMeatAsIngredient"]</xpath>
+      <value>
+        <nullifyingGenes>
+          <li>Rukaya_DietInsect</li>
+        </nullifyingGenes>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- 血食基因同样豁免饮用血原包的厌恶想法 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThoughtDef[defName="IngestedHemogenPack"]/nullifyingGenes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThoughtDef[defName="IngestedHemogenPack"]/nullifyingGenes</xpath>
+      <value>
+        <li>Rukaya_DietBlood</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThoughtDef[defName="IngestedHemogenPack"]</xpath>
+      <value>
+        <nullifyingGenes>
+          <li>Rukaya_DietBlood</li>
+        </nullifyingGenes>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- 文化DLC下的戒律豁免：素食免肉食派罚、虫食免素食派罚、血食免厌恶汲血派自身惩罚 -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ideology</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- 虫食免素食主义吃肉惩罚 -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="AteMeat_Disapproved"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteMeat_Disapproved"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietInsect</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteMeat_Disapproved"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietInsect</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="AteMeat_Horrible"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteMeat_Horrible"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietInsect</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteMeat_Horrible"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietInsect</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="AteMeat_Abhorrent"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteMeat_Abhorrent"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietInsect</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteMeat_Abhorrent"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietInsect</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+
+        <!-- 素食免肉食主义吃素惩罚 -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Disapproved"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Disapproved"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietVegan</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Disapproved"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietVegan</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Horrible"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Horrible"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietVegan</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Horrible"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietVegan</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Abhorrent"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Abhorrent"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietVegan</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="AteNonMeat_Abhorrent"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietVegan</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+
+        <!-- 血食免“厌恶汲血者”文化下的自厌与同僚不满 -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="Bloodfeeder_ReviledBloodfeeder"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="Bloodfeeder_ReviledBloodfeeder"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietBlood</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="Bloodfeeder_ReviledBloodfeeder"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietBlood</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThoughtDef[defName="BloodfeederColonist_Reviled"]/nullifyingGenes</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="BloodfeederColonist_Reviled"]/nullifyingGenes</xpath>
+            <value><li>Rukaya_DietBlood</li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThoughtDef[defName="BloodfeederColonist_Reviled"]</xpath>
+            <value><nullifyingGenes><li>Rukaya_DietBlood</li></nullifyingGenes></value>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

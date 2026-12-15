@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RukayaHangingSleepNeedsRukaya>此床位仅供卢卡娅使用。</RukayaHangingSleepNeedsRukaya>
+  <RukayaHangingSleepNeedsRukaya>此床位仅供拥有倒挂睡眠基因的角色使用。</RukayaHangingSleepNeedsRukaya>
   <RukayaHangingSleepNeedsRoof>此睡眠点必须完全位于屋顶下。</RukayaHangingSleepNeedsRoof>
+  <RukayaHangingSleepStatHanging>倒挂睡眠时</RukayaHangingSleepStatHanging>
+  <RukayaHangingSleepStatNormal>在普通床位时</RukayaHangingSleepStatNormal>
 </LanguageData>

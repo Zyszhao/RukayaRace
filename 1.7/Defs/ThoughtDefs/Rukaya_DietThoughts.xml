@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <!-- 素食 -->
   <ThoughtDef>
     <defName>Rukaya_VegetarianLack</defName>
     <workerClass>RukayaRace.Diet.ThoughtWorker_RukayaVegetarianLack</workerClass>
@@ -60,6 +61,108 @@
         <description>Rich, honey-sweet figs delight my palate and leave me in high spirits.</description>
         <!-- 中文翻译：浓郁清甜的无花果正合我的口味，让我心情舒畅。 -->
         <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 虫食 -->
+  <ThoughtDef>
+    <defName>Rukaya_InsectLack</defName>
+    <workerClass>RukayaRace.Diet.ThoughtWorker_RukayaInsectLack</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>missing insect food</label>
+        <!-- 中文：想吃虫食 -->
+        <description>It has been more than three days since I last ate insect meat or jelly. Ordinary rations leave my stomach unsatisfied.</description>
+        <!-- 中文翻译：我已经超过三天没吃虫肉或虫胶了。普通食物让我的胃口很不适。 -->
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>desperate for insect food</label>
+        <!-- 中文：迫切需要虫食 -->
+        <description>I have gone six days without insect food. My body craves rich chitin and sweet insect jelly.</description>
+        <!-- 中文翻译：我已经六天没吃虫食了。我的身体极度渴望甲壳与虫胶的滋味。 -->
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>Rukaya_AteInsect</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate insect food</label>
+        <!-- 中文：吃了虫食 -->
+        <description>Crunchy, protein-rich insect fare agrees perfectly with my metabolism.</description>
+        <!-- 中文翻译：香脆高蛋白的虫食正合我的消化系统，令人满足。 -->
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>Rukaya_AteInsectJelly</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate insect jelly</label>
+        <!-- 中文：吃了虫胶 -->
+        <description>Rich, sweet insect jelly is an absolute delicacy for my kind.</description>
+        <!-- 中文翻译：浓稠甘甜的虫胶对我来说简直是无上美味。 -->
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 血食 -->
+  <ThoughtDef>
+    <defName>Rukaya_BloodLack</defName>
+    <workerClass>RukayaRace.Diet.ThoughtWorker_RukayaBloodLack</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>craving blood</label>
+        <!-- 中文：渴望血食 -->
+        <description>It has been more than three days since I last drank blood or hemogen. Dry rations can barely stave off this thirst.</description>
+        <!-- 中文翻译：我已经超过三天没摄入血食了。干粮难以压下这份干渴。 -->
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>desperate for blood</label>
+        <!-- 中文：极度渴血 -->
+        <description>I have gone six days without blood or hemogen. My fangs ache for fresh sustenance.</description>
+        <!-- 中文翻译：我已经六天没有摄入血食了。我的尖牙在渴望鲜血的滋养。 -->
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>Rukaya_DrankHemogenPack</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>drank hemogen pack</label>
+        <!-- 中文：饮用了血原包 -->
+        <description>Cool, preserved hemogen calmed my thirst and steadied my strength.</description>
+        <!-- 中文翻译：微凉的血原包抚平了干渴，让身体重新安定下来。 -->
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>Rukaya_FreshBloodfeed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fed on fresh blood</label>
+        <!-- 中文：汲取了鲜血 -->
+        <description>Nothing compares to the warmth of fresh blood straight from the vein.</description>
+        <!-- 中文翻译：没有什么比直接汲取温热鲜血更令人满足了。 -->
+        <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

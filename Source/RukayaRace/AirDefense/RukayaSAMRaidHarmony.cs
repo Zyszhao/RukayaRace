@@ -38,7 +38,8 @@ namespace RukayaRace.AirDefense
                 || mode == PawnsArrivalModeDefOf.RandomDrop
                 || mode == PawnsArrivalModeDefOf.SpecificDropDebug
                 || mode?.defName == "EdgeDropGroups"
-                || mode?.defName == "Rukaya_Airborne";
+                || mode?.defName == "Rukaya_Airborne"
+                || mode?.defName == "Rukaya_AirborneCenter";
         }
 
         public static bool IsSurfaceArrival(PawnsArrivalModeDef mode)

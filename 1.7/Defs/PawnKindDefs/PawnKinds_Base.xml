@@ -27,7 +27,6 @@
     </styleItemTags>
     <xenotypeSet>
       <xenotypeChances>
-        <Rukaya_Xenotype MayRequire="Ludeon.RimWorld.Biotech">1</Rukaya_Xenotype>
         <Dirtmole MayRequire="Ludeon.RimWorld.Biotech">0</Dirtmole>
         <Genie MayRequire="Ludeon.RimWorld.Biotech">0</Genie>
         <Hussar MayRequire="Ludeon.RimWorld.Biotech">0</Hussar>
@@ -40,7 +39,7 @@
         <Highmate MayRequire="Ludeon.RimWorld.Biotech">0</Highmate>
       </xenotypeChances>
     </xenotypeSet>
-    <useFactionXenotypes>false</useFactionXenotypes>
+    <useFactionXenotypes>true</useFactionXenotypes>
     <!-- 种族能力：紧急飞行。
          挂在抽象基类 Rukaya_PawnBase 上，所有子兵种（殖民者 / 难民 / 士兵 / 居民…）自动继承，
          这样"每个卢卡娅都有一对翅膀、也都能用翅膀突进"这件事只有一个声明点。

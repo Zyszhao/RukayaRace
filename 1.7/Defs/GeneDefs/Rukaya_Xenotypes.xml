@@ -2,19 +2,19 @@
 <Defs>
   <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
     <defName>Rukaya_Xenotype</defName>
-    <label>Rukaya</label>
-    <!-- 中文：卢卡娅种 -->
-    <description>Rukaya are nocturnal, heat-adapted near-humans with very strong immunity. They have a natural aptitude for medicine, plants, research and shooting, but struggle with mining, social interaction and close combat. Their eyes see well in darkness, while sunlight slows them down. Their minds are less receptive to psychic influence, and harsh weather unsettles them when they are outdoors.</description>
-    <!-- 中文翻译：卢卡娅种是适应夜行与炎热环境、免疫力极强的近人种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿、社交与近战。她们的双眼能够看清黑暗，阳光却会让她们行动迟缓。她们的心智对灵能影响较为迟钝，在户外遭遇恶劣天气时也容易感到不适。 -->
-    <descriptionShort>Nocturnal near-humans with very strong immunity, keen medical and intellectual aptitudes, and sensitivities to sunlight and harsh weather.</descriptionShort>
-    <!-- 中文翻译：免疫力极强、擅长医疗与学术的夜行近人种，对阳光和恶劣天气较为敏感。 -->
+    <label>Fruit-bat Rukaya</label>
+    <!-- 中文：果蝠种 -->
+    <description>Fruit-bat Rukaya are nocturnal, heat-adapted near-humans with very strong immunity and a preference for plant-based food. They have a natural aptitude for medicine, plants, research and shooting, but struggle with mining, social interaction and close combat. Their eyes see well in darkness, while sunlight slows them down and hanging sleep frames help them rest faster.</description>
+    <!-- 中文翻译：果蝠种是适应夜行与炎热环境、免疫力极强且偏好素食的卢卡娅亚种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿、社交与近战。她们的双眼能够看清黑暗，阳光会让她们行动迟缓，使用倒挂睡眠架能大幅提高休息效率。 -->
+    <descriptionShort>Nocturnal, vegetarian-leaning Rukaya with strong immunity, medical and intellectual aptitudes, and sensitivities to sunlight and harsh weather.</descriptionShort>
+    <!-- 中文翻译：免疫力极强、偏好素食、擅长医疗与学术的夜行果蝠卢卡娅，对阳光和恶劣天气较为敏感。 -->
     <iconPath>Rukaya/Genetics/Rukaya_Xenotype</iconPath>
     <inheritable>true</inheritable>
     <displayPriority>-100</displayPriority>
     <combatPowerFactor>1</combatPowerFactor>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
-    <!-- 默认激活组合代谢：-4（生理）-4（资质优势）+3（资质弱项）+4（日照/心灵）+1（天气敏感）=0。 -->
+    <!-- 代谢合计：-4（生理）-4（资质优势）+3（资质弱项）+4（日照/心灵）+1（天气敏感）-1（倒挂睡眠）+1（素食）= 0。 -->
     <genes>
       <li>DarkVision</li>
       <li>Immunity_SuperStrong</li>
@@ -30,6 +30,92 @@
       <li>UVSensitivity_Mild</li>
       <li>PsychicAbility_Dull</li>
       <li>Rukaya_WeatherSensitive</li>
+      <li>Rukaya_HangingSleep</li>
+      <li>Rukaya_DietVegan</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Rukaya_Xenotype_Insectivorous</defName>
+    <label>Insect-bat Rukaya</label>
+    <!-- 中文：虫蝠种 -->
+    <description>Insect-bat Rukaya are aggressive, agile melee specialists built for cave combat and subterranean foraging. Guided by acute echolocation rather than sharp distant sight, they thrive on insectoid meat and insect jelly, move swiftly, and strike hard in close quarters, though they neglect delicate scholarly and social pursuits.</description>
+    <!-- 中文翻译：虫蝠种是好斗而敏捷的近战型卢卡娅亚种，擅长洞穴作战与地下搜寻。她们依靠敏锐的回声定位代偿偏弱的远视能力，嗜食虫肉与虫胶，动作迅捷且近战凶猛，但在研究、艺术与社交方面较为欠缺。 -->
+    <descriptionShort>Agile, insectivorous melee Rukaya equipped with echolocation, strong melee and mining aptitudes, and nearsighted vision.</descriptionShort>
+    <!-- 中文翻译：擅长近战与采矿、拥有回声定位与疾行能力的虫食卢卡娅，略显近视且不善科研与社交。 -->
+    <iconPath>Rukaya/Genetics/Rukaya_Xenotype_Insectivorous</iconPath>
+    <inheritable>true</inheritable>
+    <displayPriority>-101</displayPriority>
+    <combatPowerFactor>1.15</combatPowerFactor>
+    <canGenerateAsCombatant>true</canGenerateAsCombatant>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <!-- 代谢合计：0（底盘含倒挂睡眠）+1（虫食）-2（回声定位）+2（近视）-2（擅长近战）-3（疾行者）+2（好斗）-2（格斗/采矿+4）+4（种植/社交/艺术/智识-4）= 0。 -->
+    <genes>
+      <li>DarkVision</li>
+      <li>Immunity_SuperStrong</li>
+      <li>MinTemp_SmallIncrease</li>
+      <li>MaxTemp_LargeIncrease</li>
+      <li>UVSensitivity_Mild</li>
+      <li>PsychicAbility_Dull</li>
+      <li>Rukaya_WeatherSensitive</li>
+      <li>Rukaya_HangingSleep</li>
+      <li>Rukaya_DietInsect</li>
+      <li>Rukaya_EchoLocation</li>
+      <li>Nearsighted</li>
+      <li>MeleeDamage_Strong</li>
+      <li>MoveSpeed_Quick</li>
+      <li>Aggression_Aggressive</li>
+      <li>AptitudeStrong_Melee</li>
+      <li>AptitudeStrong_Mining</li>
+      <li>AptitudePoor_Plants</li>
+      <li>AptitudePoor_Social</li>
+      <li>AptitudePoor_Artistic</li>
+      <li>AptitudePoor_Intellectual</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Rukaya_Xenotype_Vampire</defName>
+    <label>Blood-bat Rukaya</label>
+    <!-- 中文：血蝠种 -->
+    <description>Blood-bat Rukaya are rare, hemogenic shock predators among the Rukaya. Retaining biological mortality without deathrest or terror of fire, they combine rapid clotting, fast wound healing, tough musculature, and echolocation with an intense sensitivity to sunlight and a constant need for warm blood or hemogen packs.</description>
+    <!-- 中文翻译：血蝠种是卢卡娅中罕见的血原化突击捕食者。她们没有死眠与恐火特性，保留了血肉生物的极限，凭借超速凝血、快速愈合、皮实强韧的体魄、疾行与回声定位在近战突袭中极为危险，但也受困于强烈的日光过敏与对鲜血、血原包的持续渴求。 -->
+    <descriptionShort>Rare hemogenic Rukaya predators with echolocation, rapid clotting, fast healing, and strong combat traits, bound to warm blood and hurt by sunlight.</descriptionShort>
+    <!-- 中文翻译：罕见的血原化卢卡娅突击亚种，兼具回声定位、强韧体魄与急速自愈能力，必须依赖血食维生且严重惧怕日光。 -->
+    <iconPath>Rukaya/Genetics/Rukaya_Xenotype_Vampire</iconPath>
+    <inheritable>true</inheritable>
+    <displayPriority>-102</displayPriority>
+    <combatPowerFactor>1.5</combatPowerFactor>
+    <canGenerateAsCombatant>true</canGenerateAsCombatant>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <!-- 代谢合计：+1（底盘含日光过敏+4与倒挂睡眠-1）+6（血原化+1/血原耗散+6/汲血-1/伤口凝结-1/血食+1/回声定位-2/近视+2）-8（皮实-2/超速凝血-1/快速愈合-2/擅长近战-2/疾行者-3/好斗+2）+1（格斗医疗+4与种植烹饪采矿-4）= 0。 -->
+    <genes>
+      <li>DarkVision</li>
+      <li>Immunity_SuperStrong</li>
+      <li>MinTemp_SmallIncrease</li>
+      <li>MaxTemp_LargeIncrease</li>
+      <li>UVSensitivity_Intense</li>
+      <li>PsychicAbility_Dull</li>
+      <li>Rukaya_WeatherSensitive</li>
+      <li>Rukaya_HangingSleep</li>
+      <li>Hemogenic</li>
+      <li>HemogenDrain</li>
+      <li>Bloodfeeder</li>
+      <li>Coagulate</li>
+      <li>Rukaya_DietBlood</li>
+      <li>Rukaya_EchoLocation</li>
+      <li>Nearsighted</li>
+      <li>Robust</li>
+      <li>Superclotting</li>
+      <li>WoundHealing_Fast</li>
+      <li>MeleeDamage_Strong</li>
+      <li>MoveSpeed_Quick</li>
+      <li>Aggression_Aggressive</li>
+      <li>AptitudeStrong_Melee</li>
+      <li>AptitudeStrong_Medicine</li>
+      <li>AptitudePoor_Plants</li>
+      <li>AptitudePoor_Cooking</li>
+      <li>AptitudePoor_Mining</li>
     </genes>
   </XenotypeDef>
 </Defs>

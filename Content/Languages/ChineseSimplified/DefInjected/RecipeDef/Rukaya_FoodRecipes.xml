@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_Make_FigDried.label>制作无花果干</Rukaya_Make_FigDried.label>
+  <Rukaya_Make_FigDried.description>将新鲜无花果烘干制成可长期保存的无花果干。</Rukaya_Make_FigDried.description>
+  <Rukaya_Make_FigDried.jobString>正在制作无花果干。</Rukaya_Make_FigDried.jobString>
+  <Rukaya_Make_FigDriedBulk.label>制作无花果干 x4</Rukaya_Make_FigDriedBulk.label>
+  <Rukaya_Make_FigDriedBulk.description>批量烘干新鲜无花果，制成大量可长期保存的无花果干。</Rukaya_Make_FigDriedBulk.description>
+  <Rukaya_Make_FigDriedBulk.jobString>正在批量制作无花果干。</Rukaya_Make_FigDriedBulk.jobString>
+  <Rukaya_Make_FigWine.label>酿造无花果酒</Rukaya_Make_FigWine.label>
+  <Rukaya_Make_FigWine.description>将熟透的无花果酿制成烈性无花果酒。</Rukaya_Make_FigWine.description>
+  <Rukaya_Make_FigWine.jobString>正在酿造无花果酒。</Rukaya_Make_FigWine.jobString>
+  <Rukaya_Make_FigWineBulk.label>酿造无花果酒 x4</Rukaya_Make_FigWineBulk.label>
+  <Rukaya_Make_FigWineBulk.description>将熟透的无花果批量酿制成四瓶烈性无花果酒。</Rukaya_Make_FigWineBulk.description>
+  <Rukaya_Make_FigWineBulk.jobString>正在批量酿造无花果酒。</Rukaya_Make_FigWineBulk.jobString>
+</LanguageData>

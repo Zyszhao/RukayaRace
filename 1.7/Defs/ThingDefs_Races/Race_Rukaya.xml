@@ -4,8 +4,8 @@
     <defName>Alien_Rukaya</defName>
     <label>Rukaya</label>
     <!-- 中文翻译：卢卡娅 -->
-    <description>A long-lived, predominantly female near-human race with keen bat-like ears and functional wings. Adapted to nocturnal life, they prefer dim, quiet quarters and rely on plant-based meals.\n\nExiles from a lost homeworld, surviving Rukaya communities still base their industry and armaments on a high-energy material known as Active Matter.</description>
-    <!-- 中文翻译：一种寿命悠长、以女性为主的亚人种族，生有敏锐的蝙蝠耳与可供飞行的双翼。她们适应夜行生活，偏好昏暗安静的环境，饮食以素食为主。\n\n母星失落后，流落星海的卢卡娅聚落仍以名为“活性物质”的高能材料维系着自身的工业与军备。 -->
+    <description>A long-lived, predominantly female near-human race with keen bat-like ears and functional wings. Adapted to nocturnal life, they prefer dim, quiet quarters and divide into fruit-eating, insect-eating, and blood-drinking lineages.\n\nExiles from a lost homeworld, surviving Rukaya communities still base their industry and armaments on a high-energy material known as Active Matter.</description>
+    <!-- 中文翻译：一种寿命悠长、以女性为主的亚人种族，生有敏锐的蝙蝠耳与可供飞行的双翼。她们适应夜行生活，偏好昏暗安静的环境，并分化出果蝠、虫蝠与血蝠三种血脉。\n\n母星失落后，流落星海的卢卡娅聚落仍以名为“活性物质”的高能材料维系着自身的工业与军备。 -->
 
     <statBases><!-- 数值-->
       <Mass>50</Mass><!-- 质量/体重（千克）-->
@@ -22,7 +22,7 @@
       <ImmunityGainSpeed>1.8181818</ImmunityGainSpeed><!-- 免疫力增长速度：配合超免疫×1.5，默认组合约273%。 -->
       <ToxicResistance>0.2</ToxicResistance><!-- 毒素抗性-->
       <ToxicEnvironmentResistance MayRequire="Ludeon.RimWorld.Biotech">0.2</ToxicEnvironmentResistance>
-      <RestRateMultiplier>0.8</RestRateMultiplier><!-- 普通床位休息倍率；使用卢卡娅倒挂睡眠架或睡眠点时条件提升至1.0。 -->
+      <RestRateMultiplier>1.0</RestRateMultiplier><!-- 基础休息倍率；倒挂睡眠惩罚与1.4倍加成现由倒挂睡眠基因承担。 -->
 
       <GlobalLearningFactor>1.0</GlobalLearningFactor>
       <PsychicSensitivity>1.0</PsychicSensitivity>
@@ -646,6 +646,8 @@
 
         <whiteXenotypeList>
           <li MayRequire="Ludeon.RimWorld.Biotech">Rukaya_Xenotype</li>
+          <li MayRequire="Ludeon.RimWorld.Biotech">Rukaya_Xenotype_Insectivorous</li>
+          <li MayRequire="Ludeon.RimWorld.Biotech">Rukaya_Xenotype_Vampire</li>
           <li MayRequire="Ludeon.RimWorld.Biotech">Baseliner</li>
         </whiteXenotypeList>
 
