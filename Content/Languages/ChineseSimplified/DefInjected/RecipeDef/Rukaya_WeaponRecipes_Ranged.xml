@@ -54,6 +54,9 @@
   <Make_Rukaya_LaserRifle.label>制作激光步枪</Make_Rukaya_LaserRifle.label>
   <Make_Rukaya_LaserRifle.jobString>正在制作激光步枪。</Make_Rukaya_LaserRifle.jobString>
 
+  <Make_Rukaya_LaserPistol.label>制作激光手枪</Make_Rukaya_LaserPistol.label>
+  <Make_Rukaya_LaserPistol.jobString>正在制作激光手枪。</Make_Rukaya_LaserPistol.jobString>
+
   <Make_Rukaya_SmartRevolver.label>制作自瞄卡宾手枪</Make_Rukaya_SmartRevolver.label>
   <Make_Rukaya_SmartRevolver.jobString>正在制作自瞄卡宾手枪。</Make_Rukaya_SmartRevolver.jobString>
 

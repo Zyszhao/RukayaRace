@@ -11,5 +11,7 @@
   <Rukaya_BreachingHESH.label>碎甲破障爆轰</Rukaya_BreachingHESH.label>
   <Rukaya_PlasmaBurn.label>高能烧蚀</Rukaya_PlasmaBurn.label>
   <Rukaya_PlasmaBurn.deathMessage>{0} 被高能光束烧蚀致死。</Rukaya_PlasmaBurn.deathMessage>
+  <Rukaya_PlasmaBurn_BypassShield.label>穿盾高能烧蚀</Rukaya_PlasmaBurn_BypassShield.label>
+  <Rukaya_PlasmaBurn_BypassShield.deathMessage>{0} 被穿盾高能光束烧蚀致死。</Rukaya_PlasmaBurn_BypassShield.deathMessage>
 
 </LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RukayaInsectNetMustBeOutdoors>Must be placed outdoors with no roof overhead.</RukayaInsectNetMustBeOutdoors>
+  <RukayaInsectNetTooClose>Too close to another insect net (minimum spacing: {0} cells).</RukayaInsectNetTooClose>
+  <RukayaInsectNetPausedIndoors>Paused: must be outdoors and unroofed.</RukayaInsectNetPausedIndoors>
+  <RukayaInsectNetPausedCrowded>Paused: too close to another insect net (minimum spacing: {0} cells).</RukayaInsectNetPausedCrowded>
+</LanguageData>

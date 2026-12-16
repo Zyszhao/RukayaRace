@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
-using Verse.Sound;
 
 namespace RukayaRace.Weapons
 {
@@ -29,56 +28,6 @@ namespace RukayaRace.Weapons
             if (holder == null || weaponComp == null || !holder.IsColonistPlayerControlled || !weaponComp.Props.allowPlayerGizmo)
             {
                 yield break;
-            }
-
-            yield return new Command_Action
-            {
-                defaultLabel = (weaponComp.ActiveMode
-                    ? "Rukaya_ActiveMatterModeCommandOn"
-                    : "Rukaya_ActiveMatterModeCommandOff").Translate(),
-                defaultDesc = "Rukaya_ActiveMatterModeCommandDesc".Translate(
-                    weaponComp.ActiveCostPerUse,
-                    weaponComp.CurrentUnits,
-                    weaponComp.MaxCapacity),
-                icon = weaponComp.ActiveMode ? RukayaActiveMatterUtility.ModeOnIcon : RukayaActiveMatterUtility.ModeOffIcon,
-                action = delegate
-                {
-                    weaponComp.ToggleActiveMode();
-                    if (weaponComp.ActiveMode)
-                    {
-                        SoundDefOf.Tick_High.PlayOneShotOnCamera();
-                    }
-                    else
-                    {
-                        SoundDefOf.Tick_Low.PlayOneShotOnCamera();
-                    }
-                }
-            };
-
-            if (weaponComp.Props.allowAutoReload)
-            {
-                yield return new Command_Action
-                {
-                    defaultLabel = (weaponComp.AutoReloadEnabled
-                        ? "Rukaya_ActiveMatterAutoReloadCommandOn"
-                        : "Rukaya_ActiveMatterAutoReloadCommandOff").Translate(),
-                    defaultDesc = "Rukaya_ActiveMatterAutoReloadCommandDesc".Translate(),
-                    icon = weaponComp.AutoReloadEnabled
-                        ? RukayaActiveMatterUtility.AutoReloadOnIcon
-                        : RukayaActiveMatterUtility.AutoReloadOffIcon,
-                    action = delegate
-                    {
-                        weaponComp.ToggleAutoReload();
-                        if (weaponComp.AutoReloadEnabled)
-                        {
-                            SoundDefOf.Tick_High.PlayOneShotOnCamera();
-                        }
-                        else
-                        {
-                            SoundDefOf.Tick_Low.PlayOneShotOnCamera();
-                        }
-                    }
-                };
             }
 
             yield return new Gizmo_RukayaActiveMatterLoad(weaponComp);

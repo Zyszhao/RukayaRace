@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Rukaya_InsectNet</defName>
+    <label>insect net</label>
+    <!-- 中文：捕虫网 -->
+    <description>A simple woven net stretched between two upright posts. Placed outdoors without a roof and spaced away from other nets, it passively catches passing insects and periodically yields insect meat.</description>
+    <!-- 中文翻译：一张架在两根立柱之间的简易编织网。放置在无屋顶的户外并与其他捕虫网保持间距时，可自动拦截过往昆虫并定期产出虫肉。 -->
+    <category>Building</category>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_InsectNet/Rukaya_InsectNet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawRotated>false</drawRotated>
+      <drawSize>(4.6,4.6)</drawSize>
+      <drawOffsetNorth>(0,0,0.20)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,0.20)</drawOffsetSouth>
+      <drawOffsetEast>(0,0,0.87)</drawOffsetEast>
+      <drawOffsetWest>(0,0,0.87)</drawOffsetWest>
+    </graphicData>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+      <li>Stony</li>
+    </stuffCategories>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <placeWorkers>
+      <li>RukayaRace.Buildings.PlaceWorker_RukayaInsectNet</li>
+    </placeWorkers>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <wakeDormantPawnsOnConstruction>false</wakeDormantPawnsOnConstruction>
+    </building>
+    <comps>
+      <li Class="RukayaRace.Buildings.CompProperties_RukayaInsectNet">
+        <thingToSpawn>Meat_Megaspider</thingToSpawn>
+        <spawnCount>6</spawnCount>
+        <spawnIntervalRange>30000~45000</spawnIntervalRange>
+        <spawnMaxAdjacent>75</spawnMaxAdjacent>
+        <spawnForbidden>false</spawnForbidden>
+        <requiresPower>false</requiresPower>
+        <writeTimeLeftToSpawn>true</writeTimeLeftToSpawn>
+        <showMessageIfOwned>false</showMessageIfOwned>
+        <minSpacing>4.9</minSpacing>
+      </li>
+    </comps>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>1.0</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <uiIconScale>1.30</uiIconScale>
+    <uiIconOffset>(0,0.12)</uiIconOffset>
+    <uiOrder>2545</uiOrder>
+  </ThingDef>
+</Defs>

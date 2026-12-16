@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RukayaInsectNetMustBeOutdoors>必须放置在无屋顶的户外区域。</RukayaInsectNetMustBeOutdoors>
+  <RukayaInsectNetTooClose>距离其他捕虫网过近（至少需间隔 {0} 格）。</RukayaInsectNetTooClose>
+  <RukayaInsectNetPausedIndoors>已暂停：必须位于无屋顶的户外区域。</RukayaInsectNetPausedIndoors>
+  <RukayaInsectNetPausedCrowded>已暂停：与其他捕虫网距离过近（至少需间隔 {0} 格）。</RukayaInsectNetPausedCrowded>
+</LanguageData>

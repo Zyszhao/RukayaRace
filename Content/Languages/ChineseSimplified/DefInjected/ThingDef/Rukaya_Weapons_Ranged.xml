@@ -21,6 +21,8 @@
   <Bullet_Rukaya_SmartRevolver.label>自瞄卡宾手枪弹</Bullet_Rukaya_SmartRevolver.label>
   <Bullet_Rukaya_LaserRifle.label>激光步枪脉冲束</Bullet_Rukaya_LaserRifle.label>
   <Bullet_Rukaya_LaserRifle_Active.label>活性物质激光步枪脉冲束</Bullet_Rukaya_LaserRifle_Active.label>
+  <Bullet_Rukaya_LaserPistol.label>激光手枪脉冲束</Bullet_Rukaya_LaserPistol.label>
+  <Bullet_Rukaya_LaserPistol_Active.label>活性物质激光手枪脉冲束</Bullet_Rukaya_LaserPistol_Active.label>
   <Bullet_Rukaya_PlasmaShotgun.label>等离子霰弹束</Bullet_Rukaya_PlasmaShotgun.label>
   <Bullet_Rukaya_PlasmaShotgun_Charged.label>充能等离子霰弹束</Bullet_Rukaya_PlasmaShotgun_Charged.label>
   <Bullet_Rukaya_PlasmaRailgun.label>等离子轨道弹丸</Bullet_Rukaya_PlasmaRailgun.label>
@@ -107,6 +109,9 @@
   <Rukaya_LaserRifle.label>卢卡娅激光步枪</Rukaya_LaserRifle.label>
   <Rukaya_LaserRifle.description>一把以高度准直热脉冲取代传统弹丸质量的制式长枪，在步兵常规交战距离内几乎不发散。开启活性物质模式后，每次命中都会为目标叠加“热聚焦”层数，持续放大其承受伤害，叠满后爆发一次高穿甲烧蚀伤害。</Rukaya_LaserRifle.description>
 
+  <Rukaya_LaserPistol.label>卢卡娅激光手枪</Rukaya_LaserPistol.label>
+  <Rukaya_LaserPistol.description>一把围绕微型热脉冲发射器打造的紧凑型战术副武器，适合中近距高速游走。开启活性物质模式后连发射速与射程同步提升，并切换为穿盾脉冲束，可迅速为目标叠加“热聚焦”易伤，放大全队集火输出并在叠满后触发穿盾高穿甲烧蚀爆发。</Rukaya_LaserPistol.description>
+
   <Rukaya_SmartRevolver.label>卢卡娅自瞄卡宾手枪</Rukaya_SmartRevolver.label>
   <Rukaya_SmartRevolver.description>一把装配瞬时预测火控的高端近距副武器，能够完全消除射击前摇。常规模式下具备一定锁头概率；开启活性物质模式后会大幅提升连发射速、穿甲能力与锁头概率。</Rukaya_SmartRevolver.description>
 
@@ -185,6 +190,8 @@
   <Rukaya_PlasmaRailgun.tools.1.label>枪管</Rukaya_PlasmaRailgun.tools.1.label>
   <Rukaya_LaserRifle.tools.0.label>枪托</Rukaya_LaserRifle.tools.0.label>
   <Rukaya_LaserRifle.tools.1.label>枪管</Rukaya_LaserRifle.tools.1.label>
+  <Rukaya_LaserPistol.tools.0.label>握把</Rukaya_LaserPistol.tools.0.label>
+  <Rukaya_LaserPistol.tools.1.label>枪身</Rukaya_LaserPistol.tools.1.label>
   <Rukaya_SmartRevolver.tools.0.label>握把</Rukaya_SmartRevolver.tools.0.label>
   <Rukaya_SmartRevolver.tools.1.label>枪身</Rukaya_SmartRevolver.tools.1.label>
   <Rukaya_ATGMLauncher.tools.0.label>枪托</Rukaya_ATGMLauncher.tools.0.label>

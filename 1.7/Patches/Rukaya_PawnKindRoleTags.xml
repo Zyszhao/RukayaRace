@@ -212,6 +212,14 @@
   </Operation>
 
   <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Rukaya_LaserPistol"]/weaponTags</xpath>
+    <value>
+      <li>Rukaya_T3_LaserPistol</li>
+      <li>Rukaya_T3_SmartPistol</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="Rukaya_PlasmaShotgun"]/weaponTags</xpath>
     <value>
       <li>Rukaya_T3_Shotgun</li>

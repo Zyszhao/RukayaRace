@@ -184,9 +184,9 @@
         <!-- 折算率：1 个容器 = 1 点燃料。 -->
         <initialFuelPercent>1</initialFuelPercent>
         <!-- 建成即带着一枚整装拦截弹（建造成本已包含 45 个活性物质容器）。 -->
-        <autoRefuelPercent>0.5</autoRefuelPercent>
-        <!-- 打完（0/45）立即自动申请装填；低于半管也会申请补满 45 点。
-             补满后又是一枚整装拦截弹，与「满管才渲染、满管才可发射」的口径一致。 -->
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <!-- 只要未满（0~44/45）即自动申请补满至 45 点，避免搬运单位单次携带不足 45 个容器时卡在半管无法发射也无法继续装填。
+             满管（45/45）时 IsFull 为 true 不会重复触发；与「满管才渲染、满管才可发射」的口径一致。 -->
         <showFuelGizmo>true</showFuelGizmo>
         <minimumFueledThreshold>45</minimumFueledThreshold>
         <!-- 低于一枚导弹的量就直接报缺料，避免"有燃料但打不出去"。 -->

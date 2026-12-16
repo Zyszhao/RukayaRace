@@ -519,6 +519,24 @@
     <makesAnimalsFlee>true</makesAnimalsFlee>
   </DamageDef>
 
+  <DamageDef>
+    <defName>Rukaya_PlasmaBurn_BypassShield</defName>
+    <label>shield-piercing energy ablation</label>
+    <!-- 中文：穿盾高能烧蚀 -->
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} has been burned to death.</deathMessage>
+    <!-- 中文翻译：{0} 被穿盾高能光束烧蚀致死。 -->
+    <hediff>Burn</hediff>
+    <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
+    <ignoreShields>true</ignoreShields>
+    <impactSoundType>Bullet</impactSoundType>
+    <armorCategory>Sharp</armorCategory>
+    <overkillPctToDestroyPart>0~0.7</overkillPctToDestroyPart>
+    <isRanged>true</isRanged>
+    <makesAnimalsFlee>true</makesAnimalsFlee>
+  </DamageDef>
+
   <ThingDef ParentName="BaseBullet">
     <defName>Bullet_Rukaya_SmartRevolver</defName>
     <label>smart revolver round</label>
@@ -616,6 +634,71 @@
       <damageAmountBase>20</damageAmountBase>
       <armorPenetrationBase>0.68</armorPenetrationBase>
       <stoppingPower>0.95</stoppingPower>
+      <speed>86</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_LaserPistol</defName>
+    <label>laser pistol pulse</label>
+    <!-- 中文：激光手枪脉冲束 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaLaserPulse</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,96,64)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaLaserBeamExtension">
+        <beamColor>(1,0.45,0.24,1)</beamColor>
+        <beamWidth>0.10</beamWidth>
+        <beamGlowWidth>0.38</beamGlowWidth>
+        <beamDurationTicks>8</beamDurationTicks>
+        <impactGlowSize>0.7</impactGlowSize>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.42</armorPenetrationBase>
+      <stoppingPower>0.6</stoppingPower>
+      <speed>86</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_LaserPistol_Active</defName>
+    <label>active-matter laser pistol pulse</label>
+    <!-- 中文：活性物质激光手枪脉冲束 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaLaserPulse</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,48,48)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaLaserBeamExtension">
+        <thermalHediff>Rukaya_LaserThermalStack</thermalHediff>
+        <thermalSeverityPerHit>0.28</thermalSeverityPerHit>
+        <thermalBurstThreshold>0.99</thermalBurstThreshold>
+        <thermalBurstDamage>16</thermalBurstDamage>
+        <thermalBurstArmorPenetration>0.90</thermalBurstArmorPenetration>
+        <thermalBurstDamageDef>Rukaya_PlasmaBurn_BypassShield</thermalBurstDamageDef>
+        <thermalBurstFireSize>0.55</thermalBurstFireSize>
+        <beamColor>(1,0.28,0.16,1)</beamColor>
+        <beamWidth>0.15</beamWidth>
+        <beamGlowWidth>0.58</beamGlowWidth>
+        <beamDurationTicks>12</beamDurationTicks>
+        <impactGlowSize>1.15</impactGlowSize>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Rukaya_PlasmaBurn_BypassShield</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <armorPenetrationBase>0.56</armorPenetrationBase>
+      <stoppingPower>0.75</stoppingPower>
       <speed>86</speed>
     </projectile>
   </ThingDef>
@@ -3027,6 +3110,75 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <explosionBaseRadius>1.0</explosionBaseRadius>
         <explosionRadiusPerUnit>0.02</explosionRadiusPerUnit>
         <explosionMaxRadius>2.3</explosionMaxRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Rukaya_BaseActiveMatterSidearm">
+    <defName>Rukaya_LaserPistol</defName>
+    <label>Rukaya laser pistol</label>
+    <!-- 中文：卢卡娅激光手枪 -->
+    <description>A compact tactical sidearm built around a miniaturized thermal-pulse emitter for rapid mid-close skirmishing. Active matter mode accelerates its bursts and shifts to shield-piercing pulses that rapidly stack thermal focus on targets, amplifying incoming squad fire and triggering high-penetration ablation bursts.</description>
+    <!-- 中文翻译：一把围绕微型热脉冲发射器打造的紧凑型战术副武器，适合中近距高速游走。开启活性物质模式后连发射速与射程同步提升，并切换为穿盾脉冲束，可迅速为目标叠加“热聚焦”易伤，放大全队集火输出并在叠满后触发穿盾高穿甲烧蚀爆发。 -->
+    <graphicData>
+      <texPath>Rukaya/Weapon/Rukaya_LaserPistol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToMake>42000</WorkToMake>
+      <Mass>1.8</Mass>
+      <AccuracyTouch>0.86</AccuracyTouch>
+      <AccuracyShort>0.9</AccuracyShort>
+      <AccuracyMedium>0.78</AccuracyMedium>
+      <AccuracyLong>0.56</AccuracyLong>
+      <RangedWeapon_Cooldown>1.15</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <Steel>20</Steel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>10</Rukaya_ActiveMatterContainer>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>RukayaRace.Weapons.Verb_RukayaOverchargeShoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_Rukaya_LaserPistol</defaultProjectile>
+        <warmupTime>0.45</warmupTime>
+        <range>25.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+      </li>
+    </verbs>
+    <weaponTags>
+      <li>Rukaya_T3_Ranged</li>
+    </weaponTags>
+    <comps>
+      <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
+        <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
+        <normalProjectile>Bullet_Rukaya_LaserPistol</normalProjectile>
+        <activeProjectile>Bullet_Rukaya_LaserPistol_Active</activeProjectile>
+        <activeAccuracyFactor>1.2</activeAccuracyFactor>
+        <activeWarmupMultiplier>0.8</activeWarmupMultiplier>
+        <activeCooldownMultiplier>0.8</activeCooldownMultiplier>
+        <activeRangeMultiplier>1.08</activeRangeMultiplier>
+        <activeTicksBetweenBurstShotsMultiplier>0.75</activeTicksBetweenBurstShotsMultiplier>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>60</maxCapacity>
+        <defaultLoad>30</defaultLoad>
+        <activeCostPerUse>1</activeCostPerUse>
+        <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
+        <aiInitialLoadContainers>1</aiInitialLoadContainers>
+        <aiCarryContainers>1</aiCarryContainers>
+        <explosionBaseDamage>9</explosionBaseDamage>
+        <explosionDamagePerUnit>0.55</explosionDamagePerUnit>
+        <explosionMaxDamage>30</explosionMaxDamage>
+        <explosionBaseRadius>0.75</explosionBaseRadius>
+        <explosionRadiusPerUnit>0.018</explosionRadiusPerUnit>
+        <explosionMaxRadius>1.5</explosionMaxRadius>
       </li>
     </comps>
   </ThingDef>
