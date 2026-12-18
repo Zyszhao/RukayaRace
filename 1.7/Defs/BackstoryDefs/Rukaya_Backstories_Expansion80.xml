@@ -20,7 +20,7 @@
       <Crafting>2</Crafting>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -43,7 +43,7 @@
       <Intellectual>2</Intellectual>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -66,7 +66,7 @@
       <Cooking>2</Cooking>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -82,14 +82,15 @@
     <!-- 中文翻译：路标员 -->
     <titleShortFemale>trail scout</titleShortFemale>
     <!-- 中文翻译：路标员 -->
-    <description>[PAWN_nameDef] scouted routes for alliance supply teams, clearing growth from old trail markers and often firing a rifle to drive dangerous animals off the path. [PAWN_pronoun] learned which plants concealed a usable trail and marked detours around thickets better left undisturbed.</description>
-    <!-- 中文翻译：[PAWN_nameDef]为同盟补给队探路，清理旧路标旁的杂草，也常要开枪驱走挡路的野兽。她逐渐认清哪些植物下面还有小径，哪些灌丛最好别碰，再给后面的队伍标好绕行的路。 -->
+    <description>[PAWN_nameDef] scouted routes for Rukaya supply teams, clearing growth from old trail markers and often firing a rifle to drive dangerous animals off the path. [PAWN_pronoun] learned which plants concealed a usable trail and marked detours around thickets better left undisturbed.</description>
+    <!-- 中文翻译：[PAWN_nameDef]为补给队探路，清理旧路标旁的杂草，也常要开枪驱走挡路的野兽。她逐渐认清哪些植物下面还有小径，哪些灌丛最好别碰，再给后面的队伍标好绕行的路。 -->
     <skillGains>
       <Shooting>3</Shooting>
       <Plants>1</Plants>
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -113,7 +114,7 @@
     </skillGains>
     <workDisables>Artistic</workDisables>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -140,7 +141,7 @@
       <Nerves>-1</Nerves>
     </forcedTraits>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -167,7 +168,7 @@
       <GreatMemory>0</GreatMemory>
     </forcedTraits>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -191,7 +192,7 @@
     </skillGains>
     <workDisables>Hunting</workDisables>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -207,8 +208,8 @@
     <!-- 中文翻译：陪练员 -->
     <titleShortFemale>sparrer</titleShortFemale>
     <!-- 中文翻译：陪练员 -->
-    <description>[PAWN_nameDef] sparred with recruits at an alliance training hall, repeating close combat drills until both partners could move safely. [PAWN_pronoun] learned to read a shifting shoulder and step clear before a practice weapon reached [PAWN_objective], often making an awkward exchange look effortless.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟训练馆陪新兵练习近身格斗，一遍遍重做动作，直到双方都能稳住分寸。她逐渐学会从肩膀的晃动里看出对方的意图，训练兵器还没碰到自己，人就已经侧身让开了。 -->
+    <description>[PAWN_nameDef] sparred with recruits at a Rukaya training hall, repeating close combat drills until both partners could move safely. [PAWN_pronoun] learned to read a shifting shoulder and step clear before a practice weapon reached [PAWN_objective], often making an awkward exchange look effortless.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在训练馆陪新兵练习近身格斗，一遍遍重做动作，直到双方都能稳住分寸。她逐渐学会从肩膀的晃动里看出对方的意图，训练兵器还没碰到自己，人就已经侧身让开了。 -->
     <skillGains>
       <Melee>3</Melee>
     </skillGains>
@@ -217,6 +218,7 @@
     </forcedTraits>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -294,7 +296,7 @@
       <Industriousness>-1</Industriousness>
     </forcedTraits>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -310,8 +312,8 @@
     <!-- 中文翻译：机修师 -->
     <titleShortFemale>fitter</titleShortFemale>
     <!-- 中文翻译：机修师 -->
-    <description>[PAWN_nameDef] fitted machinery in an alliance workshop, consulting old drawings whenever replacement parts did not match. [PAWN_pronoun] trusted carefully repaired equipment, but recoiled from artificial limbs and deliberate alterations to living bodies, refusing to treat [PAWN_possessive] own body as another machine to rebuild.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟工坊装配机器，零件不配套时就去查旧图纸。她信得过修好的设备，却始终反感人工肢体和人为改造身体的做法，不肯把自己的身体也当作一台可以拆换的机器。 -->
+    <description>[PAWN_nameDef] fitted industrial machinery and Rukaya-built mechanoid chassis in a workshop, checking old schematics whenever replacement parts did not match. [PAWN_pronoun] trusted carefully repaired machines, but recoiled from artificial limbs and bodily modifications, refusing to treat living flesh as another frame to rebuild.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在工坊装配工业设备与卢卡娅自制的机械底盘，零件不配套时就去查旧图纸。她信得过修好的机械体，却始终反感人工肢体和人为改造身体的做法，不肯把血肉之躯也当作一台可以拆换的机器。 -->
     <skillGains>
       <Crafting>3</Crafting>
       <Intellectual>1</Intellectual>
@@ -346,7 +348,7 @@
       <Abrasive>0</Abrasive>
     </forcedTraits>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -369,7 +371,7 @@
       <Crafting>2</Crafting>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -385,14 +387,14 @@
     <!-- 中文翻译：菌床种植员 -->
     <titleShortFemale>fungus grower</titleShortFemale>
     <!-- 中文翻译：菌床种植员 -->
-    <description>[PAWN_nameDef] tended mushroom beds in the cool cellars of alliance settlements, adjusting moisture and removing spoiled growth. Small harvests often went straight to the kitchen, where [PAWN_pronoun] learned how to turn varieties with very different textures into a dependable meal.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟聚居地阴凉的地窖里照料菌床，调整湿度，清走坏掉的部分。少量收下来的菌菇常被她直接送进厨房，后来连口感差别很大的几种，也能做成一顿吃得惯的饭。 -->
+    <description>[PAWN_nameDef] tended mushroom beds in the dim, quiet cellars and caverns of alliance settlements, keeping away from harsh daylight while adjusting moisture and clearing spoiled growth. Small harvests often went straight to the kitchen, where [PAWN_pronoun] turned varied fungi into dependable meals.</description>
+    <!-- 中文翻译：[PAWN_nameDef]避开刺眼的日照，在同盟聚居地昏暗安静的地窖与岩洞里照料菌床、调节湿度。少量收下来的菌菇常被她直接送进厨房，连口感差别很大的几种也能做成一顿吃得惯的饭。 -->
     <skillGains>
       <Plants>3</Plants>
       <Cooking>2</Cooking>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -415,7 +417,7 @@
       <Artistic>2</Artistic>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -431,14 +433,15 @@
     <!-- 中文翻译：驮队护卫 -->
     <titleShortFemale>train guard</titleShortFemale>
     <!-- 中文翻译：驮队护卫 -->
-    <description>[PAWN_nameDef] guarded alliance pack trains, leading nervous animals past narrow crossings and keeping a short weapon ready when trouble approached. [PAWN_pronoun] learned to fight without letting the lead rope tangle, since a scattered herd could strand the whole convoy.</description>
-    <!-- 中文翻译：[PAWN_nameDef]为同盟的驮队护行，牵着紧张的动物过窄路，遇到麻烦时就用随身的短兵器挡开。她学会了还击时也不让缰绳缠住，因为畜群一旦跑散，整支队伍都得停下来找。 -->
+    <description>[PAWN_nameDef] guarded supply pack trains, leading nervous animals past narrow crossings and keeping a short weapon ready when trouble approached. [PAWN_pronoun] learned to fight without letting the lead rope tangle, since a scattered herd could strand the whole convoy.</description>
+    <!-- 中文翻译：[PAWN_nameDef]为补给驮队护行，牵着紧张的动物过窄路，遇到麻烦时就用随身的短兵器挡开。她学会了还击时也不让缰绳缠住，因为畜群一旦跑散，整支队伍都得停下来找。 -->
     <skillGains>
       <Melee>3</Melee>
       <Animals>2</Animals>
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -454,8 +457,8 @@
     <!-- 中文翻译：清理工 -->
     <titleShortFemale>reclaimer</titleShortFemale>
     <!-- 中文翻译：清理工 -->
-    <description>[PAWN_nameDef] prepared abandoned sites for alliance resettlement, removing unsafe masonry and digging usable metal from buried foundations. [PAWN_pronoun] learned which walls could support another roof and which had to come down before anyone moved in.</description>
-    <!-- 中文翻译：[PAWN_nameDef]为同盟重新使用的旧址清理地基，拆掉不稳的砌墙，从掩埋的结构里挖出可用的金属。她逐渐认清了哪些墙还能撑起新屋顶，哪些必须在住人之前先拆干净。 -->
+    <description>[PAWN_nameDef] prepared abandoned sites for Rukaya resettlement, removing unsafe masonry and digging usable metal from buried foundations. [PAWN_pronoun] learned which walls could support another roof and which had to come down before anyone moved in.</description>
+    <!-- 中文翻译：[PAWN_nameDef]为重新使用的旧址清理地基，拆掉不稳的砌墙，从掩埋的结构里挖出可用的金属。她逐渐认清了哪些墙还能撑起新屋顶，哪些必须在住人之前先拆干净。 -->
     <skillGains>
       <Mining>3</Mining>
       <Construction>2</Construction>
@@ -477,14 +480,15 @@
     <!-- 中文翻译：试射记录员 -->
     <titleShortFemale>recorder</titleShortFemale>
     <!-- 中文翻译：试射记录员 -->
-    <description>[PAWN_nameDef] kept records at an alliance proving range, firing test groups and comparing their patterns with workshop specifications. [PAWN_pronoun] learned to distinguish a careless shot from a faulty sight, then wrote the findings clearly enough for the next repair crew to use.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟试射场记录测试结果，亲自打出靶痕，再对照工坊送来的规格。她学会了分清究竟是持枪的人失手，还是瞄具出了毛病，并把结果写得让接手的维修员能看懂。 -->
+    <description>[PAWN_nameDef] kept records at a military proving range, firing test groups and comparing their patterns with workshop specifications. [PAWN_pronoun] learned to distinguish a careless shot from a faulty sight, then wrote the findings clearly enough for the next repair crew to use.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在试射场记录测试结果，亲自打出靶痕，再对照工坊送来的规格。她学会了分清究竟是持枪的人失手，还是瞄具出了毛病，并把结果写得让接手的维修员能看懂。 -->
     <skillGains>
       <Shooting>2</Shooting>
       <Intellectual>3</Intellectual>
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -507,7 +511,7 @@
       <Intellectual>1</Intellectual>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -530,7 +534,7 @@
       <Medicine>2</Medicine>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -553,7 +557,7 @@
       <Mining>2</Mining>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -576,7 +580,7 @@
       <Artistic>2</Artistic>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -660,13 +664,13 @@
     <!-- 中文翻译：果园孩子 -->
     <titleShortFemale>orchard kid</titleShortFemale>
     <!-- 中文翻译：果园孩子 -->
-    <description>[PAWN_nameDef] spent childhood summers helping in the alliance&apos;s orchard, picking fruit, carrying water to the roots and checking older trees for split bark. [PAWN_pronoun] learned which branches would bear weight and which had weakened enough to need attention.</description>
-    <!-- 中文翻译：[PAWN_nameDef]小时候的夏天都待在同盟的果园里，爬上梯子够不到的枝头摘果子，提着小桶喂树根，也替老树查看裂开的树皮。她分得清哪根枝条承得住人，哪些已经撑不住了。 -->
+    <description>[PAWN_nameDef] spent childhood summers helping in the alliance&apos;s fig orchards, picking ripe figs, carrying water to the roots and checking older trees for split bark. [PAWN_pronoun] learned which branches would bear weight and which had weakened enough to need care.</description>
+    <!-- 中文翻译：[PAWN_nameDef]小时候的夏天都待在同盟的无花果园里，爬上枝头摘熟果，提着小桶喂树根，也替老树查看裂开的树皮。她分得清哪根枝条承得住人，哪些已经撑不住了。 -->
     <skillGains>
       <Plants>2</Plants>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -712,7 +716,7 @@
       <Construction>1</Construction>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -758,7 +762,7 @@
       <Social>1</Social>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -826,7 +830,7 @@
       <Social>2</Social>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -849,7 +853,7 @@
       <Artistic>1</Artistic>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -872,7 +876,7 @@
       <Plants>1</Plants>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 

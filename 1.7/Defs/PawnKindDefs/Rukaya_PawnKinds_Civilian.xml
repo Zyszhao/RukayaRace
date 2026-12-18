@@ -40,16 +40,6 @@
     </apparelDisallowTags>
     <weaponTags>
     </weaponTags>
-    <backstoryFiltersOverride>
-      <li>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFiltersOverride>
     <inventoryOptions>
       <subOptionsChooseOne>
         <li>

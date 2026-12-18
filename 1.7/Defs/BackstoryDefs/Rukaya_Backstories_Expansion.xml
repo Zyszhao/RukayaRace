@@ -13,8 +13,8 @@
     <!-- 中文翻译：营建员 -->
     <titleShortFemale>builder</titleShortFemale>
     <!-- 中文翻译：营建员 -->
-    <description>[PAWN_nameDef] built settlements for the alliance, turning salvaged metal frames and locally quarried stone into homes. [PAWN_pronoun] learned to strengthen foundations and mend walls, always considering which parts could be taken along when it was time to move again.</description>
-    <!-- 中文翻译：[PAWN_nameDef]曾负责同盟聚居地的营建，把回收的金属构件和就地开凿的石料变成住处。她学会了加固地基、修补围墙，也习惯在动工前先想好，下次迁移时哪些东西还能带走。 -->
+    <description>[PAWN_nameDef] built settlements across the rim, turning salvaged metal frames and locally quarried stone into homes. [PAWN_pronoun] learned to strengthen foundations and mend walls, always considering which parts could be taken along when it was time to move again.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾负责流亡聚居地的营建，把回收的金属构件和就地开凿的石料变成住处。她学会了加固地基、修补围墙，也习惯在动工前先想好，下次迁移时哪些东西还能带走。 -->
     <skillGains>
       <Construction>4</Construction>
       <Mining>2</Mining>
@@ -36,8 +36,8 @@
     <!-- 中文翻译：检验员 -->
     <titleShortFemale>inspector</titleShortFemale>
     <!-- 中文翻译：检验员 -->
-    <description>[PAWN_nameDef] inspected weapons and spare parts bound for the alliance's garrisons, spotting faults in wear patterns and assembly tolerances. [PAWN_pronoun] knew the inspection rules by heart and never excused a rejected batch. Eventually, even ordinary conversation began to sound like fault-finding.</description>
-    <!-- 中文翻译：[PAWN_nameDef]负责验收同盟送往各驻地的武器和零件，能从磨损和装配误差里找出毛病。她熟记检验规程，对不合格的批次从不通融，久而久之，连日常谈话也像在挑别人的错。 -->
+    <description>[PAWN_nameDef] inspected weapons and spare parts bound for Rukaya garrisons, spotting faults in wear patterns and assembly tolerances. [PAWN_pronoun] knew the inspection rules by heart and never excused a rejected batch. Eventually, even ordinary conversation began to sound like fault-finding.</description>
+    <!-- 中文翻译：[PAWN_nameDef]负责验收送往各驻地的武器和零件，能从磨损和装配误差里找出毛病。她熟记检验规程，对不合格的批次从不通融，久而久之，连日常谈话也像在挑别人的错。 -->
     <skillGains>
       <Crafting>4</Crafting>
       <Intellectual>1</Intellectual>
@@ -45,6 +45,7 @@
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -60,14 +61,14 @@
     <!-- 中文翻译：礼堂帮手 -->
     <titleShortFemale>hall helper</titleShortFemale>
     <!-- 中文翻译：礼堂帮手 -->
-    <description>As a child, [PAWN_nameDef] helped at the settlement's assembly hall, repainting faded banners and decorating for festivals. The elders taught [PAWN_objective] to recognize old patterns, and [PAWN_pronoun] enjoyed explaining to the guests what those designs had meant back home.</description>
+    <description>As a child, [PAWN_nameDef] helped at the settlement&apos;s assembly hall, repainting faded banners and decorating for festivals. The elders taught [PAWN_objective] to recognize old patterns, and [PAWN_pronoun] enjoyed explaining to the guests what those designs had meant back home.</description>
     <!-- 中文翻译：[PAWN_nameDef]小时候常在聚居地的礼堂里帮忙，描补褪色的旗帜，为节日布置场地。长辈教她辨认旧式纹样，她则喜欢向来参加庆典的人解释，那些图案在故乡代表着什么。 -->
     <skillGains>
       <Artistic>2</Artistic>
       <Social>1</Social>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -107,14 +108,15 @@
     <!-- 中文翻译：民兵教练 -->
     <titleShortFemale>trainer</titleShortFemale>
     <!-- 中文翻译：民兵教练 -->
-    <description>[PAWN_nameDef] trained militia members in an alliance settlement, teaching them to defend themselves with knives and clubs and hold narrow passages. [PAWN_pronoun] learned to explain each movement patiently until even the most hesitant recruits could follow along.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟聚居地训练民兵，教她们用短刀和棍棒自卫，也教她们怎样守住狭窄的通道。她习惯耐心地把每个动作拆开讲清楚，直到最怯场的学员也能跟上。 -->
+    <description>[PAWN_nameDef] trained militia members in an outlying settlement, teaching them to defend themselves with knives and clubs and hold narrow passages. [PAWN_pronoun] learned to explain each movement patiently until even the most hesitant recruits could follow along.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在聚居地训练民兵，教她们用短刀和棍棒自卫，也教她们怎样守住狭窄的通道。她习惯耐心地把每个动作拆开讲清楚，直到最怯场的学员也能跟上。 -->
     <skillGains>
       <Melee>4</Melee>
       <Social>1</Social>
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -136,7 +138,7 @@
       <Intellectual>4</Intellectual>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -159,7 +161,7 @@
       <Social>2</Social>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -175,14 +177,15 @@
     <!-- 中文翻译：守夜人 -->
     <titleShortFemale>watchkeeper</titleShortFemale>
     <!-- 中文翻译：守夜人 -->
-    <description>[PAWN_nameDef] kept watch over the approaches to an alliance settlement and practiced with a rifle between shifts. Most nights passed without incident. [PAWN_pronoun] grew used to answering through a radio in a few short words, and seldom said much more off duty.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟聚居地外围的哨塔上值守，换岗后还要练习步枪射击。大多数夜晚都平安无事，她逐渐习惯了在电台里用几个字答话，下了哨也很少再多说什么。 -->
+    <description>[PAWN_nameDef] kept watch over the approaches to a Rukaya settlement and practiced with a rifle between shifts. Most nights passed without incident. [PAWN_pronoun] grew used to answering through a radio in a few short words, and seldom said much more off duty.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在聚居地外围的哨塔上值守，换岗后还要练习步枪射击。大多数夜晚都平安无事，她逐渐习惯了在电台里用几个字答话，下了哨也很少再多说什么。 -->
     <skillGains>
       <Shooting>3</Shooting>
       <Social>-1</Social>
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -221,8 +224,8 @@
     <!-- 中文翻译：巡防老兵 -->
     <titleShortFemale>veteran</titleShortFemale>
     <!-- 中文翻译：巡防老兵 -->
-    <description>[PAWN_nameDef] spent years patrolling the roads between alliance settlements, learning to use a rifle and fight when a patrol was cornered. Bad weather and delayed relief became familiar troubles. [PAWN_pronoun] learned to stay calm until everyone had returned to shelter.</description>
-    <!-- 中文翻译：[PAWN_nameDef]常年在同盟聚居地之间巡防，学会了使用步枪，也学会了巡逻队被逼到近处时怎样还击。坏天气和迟来的接替队伍都是常事，她渐渐养成了沉住气、等所有人回到掩体再说的习惯。 -->
+    <description>[PAWN_nameDef] spent years patrolling the roads between outlying settlements, learning to use a rifle and fight when a patrol was cornered. Bad weather and delayed relief became familiar troubles. [PAWN_pronoun] learned to stay calm until everyone had returned to shelter.</description>
+    <!-- 中文翻译：[PAWN_nameDef]常年在各处聚居地之间巡防，学会了使用步枪，也学会了巡逻队被逼到近处时怎样还击。坏天气和迟来的接替队伍都是常事，她渐渐养成了沉住气、等所有人回到掩体再说的习惯。 -->
     <skillGains>
       <Shooting>3</Shooting>
       <Melee>1</Melee>
@@ -232,6 +235,7 @@
     </forcedTraits>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -247,8 +251,8 @@
     <!-- 中文翻译：炊事员 -->
     <titleShortFemale>cook</titleShortFemale>
     <!-- 中文翻译：炊事员 -->
-    <description>[PAWN_nameDef] cooked for an alliance field unit and patched its battered stoves between meals. [PAWN_pronoun] was usually the first awake and the last to finish work, unwilling to rest while the next shift still needed feeding.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟野战队伍里做饭，开饭的间隙还要修补磕坏的炉具。她总是最早起来、最晚收工的那一批人，只要下一班岗哨还没吃上饭，就不肯先去休息。 -->
+    <description>[PAWN_nameDef] cooked for a Rukaya field unit and patched its battered stoves between meals. [PAWN_pronoun] was usually the first awake and the last to finish work, unwilling to rest while the next shift still needed feeding.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在野战队伍里做饭，开饭的间隙还要修补磕坏的炉具。她总是最早起来、最晚收工的那一批人，只要下一班岗哨还没吃上饭，就不肯先去休息。 -->
     <skillGains>
       <Cooking>3</Cooking>
       <Crafting>1</Crafting>
@@ -258,6 +262,7 @@
     </forcedTraits>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -273,8 +278,8 @@
     <!-- 中文翻译：采掘班长 -->
     <titleShortFemale>foreman</titleShortFemale>
     <!-- 中文翻译：采掘班长 -->
-    <description>[PAWN_nameDef] led an alliance excavation crew, cutting useful metal from old foundations and bracing unsafe tunnels. An early attempt at farming had ended with a ruined harvest. [PAWN_pronoun] decided to leave crops to people who understood them and refused every planting assignment afterward.</description>
-    <!-- 中文翻译：[PAWN_nameDef]带着同盟的采掘班，从旧地基里开出还能用的金属，加固不稳的矿道。早年尝试务农时，她曾弄坏一季收成，从此认定作物该交给懂行的人，再也不肯接下种植和照料庄稼的活。 -->
+    <description>[PAWN_nameDef] led an excavation crew, cutting useful metal from old foundations and bracing unsafe tunnels. An early attempt at farming had ended with a ruined harvest. [PAWN_pronoun] decided to leave crops to people who understood them and refused every planting assignment afterward.</description>
+    <!-- 中文翻译：[PAWN_nameDef]带着采掘班从旧地基里开出还能用的金属，加固不稳的矿道。早年尝试务农时，她曾弄坏一季收成，从此认定作物该交给懂行的人，再也不肯接下种植和照料庄稼的活。 -->
     <skillGains>
       <Mining>4</Mining>
       <Construction>1</Construction>
@@ -308,7 +313,7 @@
       <Neurotic>1</Neurotic>
     </forcedTraits>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -324,14 +329,15 @@
     <!-- 中文翻译：调度员 -->
     <titleShortFemale>dispatcher</titleShortFemale>
     <!-- 中文翻译：调度员 -->
-    <description>[PAWN_nameDef] worked the night shift at an alliance communications station, comparing route reports and arranging relief teams. [PAWN_pronoun] learned to make sense of incomplete messages and settle disagreements over the radio before a missed handover became a larger problem.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟通讯站上夜班，核对沿途报告，安排接替的队伍。她学会了从不完整的消息里理出头绪，也学会了隔着电台把争执说清楚，免得一次交接耽误更多事情。 -->
+    <description>[PAWN_nameDef] worked the night shift at an airspace watch and radar post, logging convoy routes and guiding incoming flights through air-defense corridors. [PAWN_pronoun] learned to piece together incomplete reports and settle radio disputes before a missed handover caused trouble.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在夜间防空雷达与通讯值班室轮值，核对车队路线并引导进场航线。她学会了从残缺的报告里理出头绪，也学会了隔着电台把争执说清楚，免得一次交接出错。 -->
     <skillGains>
       <Intellectual>2</Intellectual>
       <Social>2</Social>
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -380,7 +386,7 @@
       <Construction>1</Construction>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -403,7 +409,7 @@
       <Medicine>1</Medicine>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -419,8 +425,8 @@
     <!-- 中文翻译：医护员 -->
     <titleShortFemale>medic</titleShortFemale>
     <!-- 中文翻译：医护员 -->
-    <description>[PAWN_nameDef] dressed wounds for an alliance patrol and studied its worn first-aid manuals between journeys. [PAWN_pronoun] could keep a steady hand while treating others, but even a small injury of [PAWN_possessive] own was hard to bear.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟巡逻队里处理伤口，行程之间反复翻看那几本磨旧的急救手册。给别人包扎时，她的手总能稳住，轮到自己受伤，却连不大的伤口也觉得难以忍受。 -->
+    <description>[PAWN_nameDef] dressed wounds for a Rukaya patrol and studied its worn first-aid manuals between journeys. [PAWN_pronoun] could keep a steady hand while treating others, but even a small injury of [PAWN_possessive] own was hard to bear.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在巡逻队里处理伤口，行程之间反复翻看那几本磨旧的急救手册。给别人包扎时，她的手总能稳住，轮到自己受伤，却连不大的伤口也觉得难以忍受。 -->
     <skillGains>
       <Medicine>4</Medicine>
       <Intellectual>1</Intellectual>
@@ -430,6 +436,7 @@
     </forcedTraits>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -452,7 +459,7 @@
       <Intellectual>1</Intellectual>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -468,8 +475,8 @@
     <!-- 中文翻译：供水维修员 -->
     <titleShortFemale>pipe fitter</titleShortFemale>
     <!-- 中文翻译：供水维修员 -->
-    <description>[PAWN_nameDef] repaired pumps and water lines in alliance settlements, tracing old diagrams whenever a buried pipe could not be found. [PAWN_pronoun] became good at fitting mismatched parts together and understanding systems their original builders had never fully documented.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟聚居地修水泵和管线，找不到埋在地下的管子时，就去翻旧图纸。她渐渐擅长把不配套的零件接好，也能读懂那些原先的建造者没来得及写清楚的管路。 -->
+    <description>[PAWN_nameDef] repaired pumps and water lines in outlying settlements, tracing old diagrams whenever a buried pipe could not be found. [PAWN_pronoun] became good at fitting mismatched parts together and understanding systems their original builders had never fully documented.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在各处聚居地修水泵和管线，找不到埋在地下的管子时，就去翻旧图纸。她渐渐擅长把不配套的零件接好，也能读懂那些原先的建造者没来得及写清楚的管路。 -->
     <skillGains>
       <Construction>3</Construction>
       <Intellectual>2</Intellectual>
@@ -502,6 +509,7 @@
     </forcedTraits>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -524,7 +532,7 @@
       <Artistic>2</Artistic>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -563,8 +571,8 @@
     <!-- 中文翻译：军营孩子 -->
     <titleShortFemale>garrison kid</titleShortFemale>
     <!-- 中文翻译：军营孩子 -->
-    <description>[PAWN_nameDef] grew up in the family quarters of an alliance garrison. Off-duty soldiers sometimes supervised the children at the practice range and taught them how to break a hold. [PAWN_pronoun] enjoyed those lessons much more than standing quietly at roll call.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟驻军的家属区长大。休班的士兵有时会带孩子们去靶场练习，也教她们被人抓住时怎样挣脱；比起点名时安安静静地站好，她显然更喜欢这些课程。 -->
+    <description>[PAWN_nameDef] grew up in the family quarters of a frontier garrison. Off-duty soldiers sometimes supervised the children at the practice range and taught them how to break a hold. [PAWN_pronoun] enjoyed those lessons much more than standing quietly at roll call.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在边防驻军的家属区长大。休班的士兵有时会带孩子们去靶场练习，也教她们被人抓住时怎样挣脱；比起点名时安安静静地站好，她显然更喜欢这些课程。 -->
     <skillGains>
       <Shooting>1</Shooting>
       <Melee>1</Melee>
@@ -586,8 +594,8 @@
     <!-- 中文翻译：拾荒孩子 -->
     <titleShortFemale>salvage kid</titleShortFemale>
     <!-- 中文翻译：拾荒孩子 -->
-    <description>[PAWN_nameDef] helped sort salvage at the edge of an alliance camp, cleaning reusable parts under adult supervision. To find the right bins, [PAWN_pronoun] learned to read the markings on old components and asked endless questions about what the broken machines had once done.</description>
-    <!-- 中文翻译：[PAWN_nameDef]小时候在同盟营地边帮忙分拣回收物，跟着大人清理还能用的零件。为了不放错箱子，她学着辨认旧部件上的标记，也总要问清楚，那些坏掉的机器原先是做什么的。 -->
+    <description>[PAWN_nameDef] helped sort salvage at the edge of an armed camp, cleaning reusable parts under adult supervision. To find the right bins, [PAWN_pronoun] learned to read the markings on old components and asked endless questions about what the broken machines had once done.</description>
+    <!-- 中文翻译：[PAWN_nameDef]小时候在营地边帮忙分拣回收物，跟着大人清理还能用的零件。为了不放错箱子，她学着辨认旧部件上的标记，也总要问清楚，那些坏掉的机器原先是做什么的。 -->
     <skillGains>
       <Crafting>1</Crafting>
       <Intellectual>1</Intellectual>
@@ -616,7 +624,7 @@
       <Animals>1</Animals>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -655,8 +663,8 @@
     <!-- 中文翻译：矿场孩子 -->
     <titleShortFemale>mine kid</titleShortFemale>
     <!-- 中文翻译：矿场孩子 -->
-    <description>[PAWN_nameDef] grew up beside an alliance mining camp, sorting ore and learning to spot useful seams in exposed rock. [PAWN_pronoun] spent much of [PAWN_possessive] free time following the work crews and found it difficult to join the other children&apos;s conversations.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在同盟矿场旁长大，帮忙挑拣矿石，也学会了辨认露在岩面上的矿脉。她把许多空闲时间都花在跟着作业队伍转，和其他孩子待在一起时，反倒常常插不上话。 -->
+    <description>[PAWN_nameDef] grew up beside a mining camp, sorting ore and learning to spot useful seams in exposed rock. [PAWN_pronoun] spent much of [PAWN_possessive] free time following the work crews and found it difficult to join the other children&apos;s conversations.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在矿场旁长大，帮忙挑拣矿石，也学会了辨认露在岩面上的矿脉。她把许多空闲时间都花在跟着作业队伍转，和其他孩子待在一起时，反倒常常插不上话。 -->
     <skillGains>
       <Mining>2</Mining>
       <Social>-1</Social>
@@ -724,8 +732,8 @@
     <!-- 中文翻译：电台孩子 -->
     <titleShortFemale>radio kid</titleShortFemale>
     <!-- 中文翻译：电台孩子 -->
-    <description>[PAWN_nameDef] did schoolwork beside the settlement radio while [PAWN_possessive] family took their shifts. [PAWN_pronoun] learned to copy call signs and pass along short messages, carefully repeating the words until the person at the other end confirmed they were right.</description>
-    <!-- 中文翻译：[PAWN_nameDef]小时候在聚居地电台旁写功课，等值班的家人下班。她学会了抄下呼号，也会替大人传几句简短的消息，一遍遍把话复述清楚，直到另一头的人确认没有听错。 -->
+    <description>[PAWN_nameDef] did schoolwork beside a forward air-station radio while [PAWN_possessive] family took flight-watch shifts. [PAWN_pronoun] learned to copy aircraft call signs and relay short route briefs, repeating each line until the other end confirmed it was clear.</description>
+    <!-- 中文翻译：[PAWN_nameDef]小时候在前哨航空站的电台旁写功课，等值守的家人下班。她学会了抄下战机呼号与航线简报，也会替大人转传短讯，一遍遍复述清楚，直到另一头确认没有听错。 -->
     <skillGains>
       <Intellectual>2</Intellectual>
       <Social>1</Social>
@@ -776,7 +784,7 @@
       <Social>2</Social>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 

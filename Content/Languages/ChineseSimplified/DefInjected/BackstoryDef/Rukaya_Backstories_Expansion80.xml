@@ -23,7 +23,7 @@
   <Rukaya_TrailScout.titleFemale>路标侦察员</Rukaya_TrailScout.titleFemale>
   <Rukaya_TrailScout.titleShort>路标员</Rukaya_TrailScout.titleShort>
   <Rukaya_TrailScout.titleShortFemale>路标员</Rukaya_TrailScout.titleShortFemale>
-  <Rukaya_TrailScout.description>[PAWN_nameDef]为同盟补给队探路，清理旧路标旁的杂草，也常要开枪驱走挡路的野兽。她逐渐认清哪些植物下面还有小径，哪些灌丛最好别碰，再给后面的队伍标好绕行的路。</Rukaya_TrailScout.description>
+  <Rukaya_TrailScout.description>[PAWN_nameDef]为补给队探路，清理旧路标旁的杂草，也常要开枪驱走挡路的野兽。她逐渐认清哪些植物下面还有小径，哪些灌丛最好别碰，再给后面的队伍标好绕行的路。</Rukaya_TrailScout.description>
 
   <Rukaya_ArchiveRestorer.title>旧籍修复员</Rukaya_ArchiveRestorer.title>
   <Rukaya_ArchiveRestorer.titleFemale>旧籍修复员</Rukaya_ArchiveRestorer.titleFemale>
@@ -53,7 +53,7 @@
   <Rukaya_SparringPartner.titleFemale>陪练员</Rukaya_SparringPartner.titleFemale>
   <Rukaya_SparringPartner.titleShort>陪练员</Rukaya_SparringPartner.titleShort>
   <Rukaya_SparringPartner.titleShortFemale>陪练员</Rukaya_SparringPartner.titleShortFemale>
-  <Rukaya_SparringPartner.description>[PAWN_nameDef]在同盟训练馆陪新兵练习近身格斗，一遍遍重做动作，直到双方都能稳住分寸。她逐渐学会从肩膀的晃动里看出对方的意图，训练兵器还没碰到自己，人就已经侧身让开了。</Rukaya_SparringPartner.description>
+  <Rukaya_SparringPartner.description>[PAWN_nameDef]在训练馆陪新兵练习近身格斗，一遍遍重做动作，直到双方都能稳住分寸。她逐渐学会从肩膀的晃动里看出对方的意图，训练兵器还没碰到自己，人就已经侧身让开了。</Rukaya_SparringPartner.description>
 
   <Rukaya_ItinerantRepairer.title>巡回修缮工</Rukaya_ItinerantRepairer.title>
   <Rukaya_ItinerantRepairer.titleFemale>巡回修缮工</Rukaya_ItinerantRepairer.titleFemale>
@@ -77,7 +77,7 @@
   <Rukaya_MechanicalFitter.titleFemale>旧式机修师</Rukaya_MechanicalFitter.titleFemale>
   <Rukaya_MechanicalFitter.titleShort>机修师</Rukaya_MechanicalFitter.titleShort>
   <Rukaya_MechanicalFitter.titleShortFemale>机修师</Rukaya_MechanicalFitter.titleShortFemale>
-  <Rukaya_MechanicalFitter.description>[PAWN_nameDef]在同盟工坊装配机器，零件不配套时就去查旧图纸。她信得过修好的设备，却始终反感人工肢体和人为改造身体的做法，不肯把自己的身体也当作一台可以拆换的机器。</Rukaya_MechanicalFitter.description>
+  <Rukaya_MechanicalFitter.description>[PAWN_nameDef]在工坊装配工业设备与卢卡娅自制的机械底盘，零件不配套时就去查旧图纸。她信得过修好的机械体，却始终反感人工肢体和人为改造身体的做法，不肯把血肉之躯也当作一台可以拆换的机器。</Rukaya_MechanicalFitter.description>
 
   <Rukaya_RationSupervisor.title>配给监督员</Rukaya_RationSupervisor.title>
   <Rukaya_RationSupervisor.titleFemale>配给监督员</Rukaya_RationSupervisor.titleFemale>
@@ -95,7 +95,7 @@
   <Rukaya_MushroomFarmer.titleFemale>菌床种植员</Rukaya_MushroomFarmer.titleFemale>
   <Rukaya_MushroomFarmer.titleShort>菌床种植员</Rukaya_MushroomFarmer.titleShort>
   <Rukaya_MushroomFarmer.titleShortFemale>菌床种植员</Rukaya_MushroomFarmer.titleShortFemale>
-  <Rukaya_MushroomFarmer.description>[PAWN_nameDef]在同盟聚居地阴凉的地窖里照料菌床，调整湿度，清走坏掉的部分。少量收下来的菌菇常被她直接送进厨房，后来连口感差别很大的几种，也能做成一顿吃得惯的饭。</Rukaya_MushroomFarmer.description>
+  <Rukaya_MushroomFarmer.description>[PAWN_nameDef]避开刺眼的日照，在同盟聚居地昏暗安静的地窖与岩洞里照料菌床、调节湿度。少量收下来的菌菇常被她直接送进厨房，连口感差别很大的几种也能做成一顿吃得惯的饭。</Rukaya_MushroomFarmer.description>
 
   <Rukaya_PatternWeaver.title>纹样织工</Rukaya_PatternWeaver.title>
   <Rukaya_PatternWeaver.titleFemale>纹样织工</Rukaya_PatternWeaver.titleFemale>
@@ -107,19 +107,19 @@
   <Rukaya_PackTrainGuard.titleFemale>驮队护卫</Rukaya_PackTrainGuard.titleFemale>
   <Rukaya_PackTrainGuard.titleShort>驮队护卫</Rukaya_PackTrainGuard.titleShort>
   <Rukaya_PackTrainGuard.titleShortFemale>驮队护卫</Rukaya_PackTrainGuard.titleShortFemale>
-  <Rukaya_PackTrainGuard.description>[PAWN_nameDef]为同盟的驮队护行，牵着紧张的动物过窄路，遇到麻烦时就用随身的短兵器挡开。她学会了还击时也不让缰绳缠住，因为畜群一旦跑散，整支队伍都得停下来找。</Rukaya_PackTrainGuard.description>
+  <Rukaya_PackTrainGuard.description>[PAWN_nameDef]为补给驮队护行，牵着紧张的动物过窄路，遇到麻烦时就用随身的短兵器挡开。她学会了还击时也不让缰绳缠住，因为畜群一旦跑散，整支队伍都得停下来找。</Rukaya_PackTrainGuard.description>
 
   <Rukaya_ReclamationWorker.title>旧址清理工</Rukaya_ReclamationWorker.title>
   <Rukaya_ReclamationWorker.titleFemale>旧址清理工</Rukaya_ReclamationWorker.titleFemale>
   <Rukaya_ReclamationWorker.titleShort>清理工</Rukaya_ReclamationWorker.titleShort>
   <Rukaya_ReclamationWorker.titleShortFemale>清理工</Rukaya_ReclamationWorker.titleShortFemale>
-  <Rukaya_ReclamationWorker.description>[PAWN_nameDef]为同盟重新使用的旧址清理地基，拆掉不稳的砌墙，从掩埋的结构里挖出可用的金属。她逐渐认清了哪些墙还能撑起新屋顶，哪些必须在住人之前先拆干净。</Rukaya_ReclamationWorker.description>
+  <Rukaya_ReclamationWorker.description>[PAWN_nameDef]为重新使用的旧址清理地基，拆掉不稳的砌墙，从掩埋的结构里挖出可用的金属。她逐渐认清了哪些墙还能撑起新屋顶，哪些必须在住人之前先拆干净。</Rukaya_ReclamationWorker.description>
 
   <Rukaya_BallisticsRecorder.title>试射记录员</Rukaya_BallisticsRecorder.title>
   <Rukaya_BallisticsRecorder.titleFemale>试射记录员</Rukaya_BallisticsRecorder.titleFemale>
   <Rukaya_BallisticsRecorder.titleShort>试射记录员</Rukaya_BallisticsRecorder.titleShort>
   <Rukaya_BallisticsRecorder.titleShortFemale>试射记录员</Rukaya_BallisticsRecorder.titleShortFemale>
-  <Rukaya_BallisticsRecorder.description>[PAWN_nameDef]在同盟试射场记录测试结果，亲自打出靶痕，再对照工坊送来的规格。她学会了分清究竟是持枪的人失手，还是瞄具出了毛病，并把结果写得让接手的维修员能看懂。</Rukaya_BallisticsRecorder.description>
+  <Rukaya_BallisticsRecorder.description>[PAWN_nameDef]在试射场记录测试结果，亲自打出靶痕，再对照工坊送来的规格。她学会了分清究竟是持枪的人失手，还是瞄具出了毛病，并把结果写得让接手的维修员能看懂。</Rukaya_BallisticsRecorder.description>
 
   <Rukaya_CampNegotiator.title>营地协调员</Rukaya_CampNegotiator.title>
   <Rukaya_CampNegotiator.titleFemale>营地协调员</Rukaya_CampNegotiator.titleFemale>
@@ -167,7 +167,7 @@
   <Rukaya_OrchardKid.titleFemale>果园孩子</Rukaya_OrchardKid.titleFemale>
   <Rukaya_OrchardKid.titleShort>果园孩子</Rukaya_OrchardKid.titleShort>
   <Rukaya_OrchardKid.titleShortFemale>果园孩子</Rukaya_OrchardKid.titleShortFemale>
-  <Rukaya_OrchardKid.description>[PAWN_nameDef]小时候的夏天都待在同盟的果园里，爬上梯子够不到的枝头摘果子，提着小桶喂树根，也替老树查看裂开的树皮。她分得清哪根枝条承得住人，哪些已经撑不住了。</Rukaya_OrchardKid.description>
+  <Rukaya_OrchardKid.description>[PAWN_nameDef]小时候的夏天都待在同盟的无花果园里，爬上枝头摘熟果，提着小桶喂树根，也替老树查看裂开的树皮。她分得清哪根枝条承得住人，哪些已经撑不住了。</Rukaya_OrchardKid.description>
 
   <Rukaya_DryingYardKid.title>晒粮孩子</Rukaya_DryingYardKid.title>
   <Rukaya_DryingYardKid.titleFemale>晒粮孩子</Rukaya_DryingYardKid.titleFemale>

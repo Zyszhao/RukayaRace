@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rukaya_PistolDuel_NeedSpace>仪式点左右（或上下）3 格内需要无遮挡的站立空间以进行手枪对射。</Rukaya_PistolDuel_NeedSpace>
+  <Rukaya_PistolDuel_CancelMessage>手枪对射竞赛已中止：{0}</Rukaya_PistolDuel_CancelMessage>
+  <Rukaya_PistolDuel_CancelUnusable>场地或参赛者状态异常。</Rukaya_PistolDuel_CancelUnusable>
+  <Rukaya_PistolDuel_CancelTimeout>参赛者未能及时就位。</Rukaya_PistolDuel_CancelTimeout>
+
+  <Rukaya_PistolDuel_Flinch1>嘶——好疼！</Rukaya_PistolDuel_Flinch1>
+  <Rukaya_PistolDuel_Flinch2>唔……挺得住！</Rukaya_PistolDuel_Flinch2>
+  <Rukaya_PistolDuel_Flinch3>打得挺准啊！</Rukaya_PistolDuel_Flinch3>
+  <Rukaya_PistolDuel_Miss1>打偏了！</Rukaya_PistolDuel_Miss1>
+  <Rukaya_PistolDuel_Miss2>擦过去了！</Rukaya_PistolDuel_Miss2>
+  <Rukaya_PistolDuel_Surrender>行了行了，我认输！</Rukaya_PistolDuel_Surrender>
+
+  <Rukaya_PistolDuel_LetterTitleWin>手枪对射竞赛：{0} 胜出</Rukaya_PistolDuel_LetterTitleWin>
+  <Rukaya_PistolDuel_LetterDescWin>{0} 与 {1} 在仪式点进行了减装药橡皮弹左轮对射竞赛。经过 {2} 次命中交锋后，{1} 率先喊疼认输，{0} 赢得了全场的欢呼！</Rukaya_PistolDuel_LetterDescWin>
+  <Rukaya_PistolDuel_LetterTitleDraw>手枪对射竞赛：难分胜负</Rukaya_PistolDuel_LetterTitleDraw>
+  <Rukaya_PistolDuel_LetterDescDraw>{0} 与 {1} 在仪式点用减装药橡皮弹左轮大战六轮（共命中 {2} 发），双方咬牙硬撑谁都没有先认输，比赛在喝彩声中以平局收场。</Rukaya_PistolDuel_LetterDescDraw>
+
+</LanguageData>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_PistolDuel_Win.stages.0.label>手枪对射获胜</Rukaya_PistolDuel_Win.stages.0.label>
+  <Rukaya_PistolDuel_Win.stages.0.description>顶住橡皮弹的痛感撑到了最后，看着对面先喊疼认输真是太痛快了！</Rukaya_PistolDuel_Win.stages.0.description>
+
+  <Rukaya_PistolDuel_Lose.stages.0.label>手枪对射认输</Rukaya_PistolDuel_Lose.stages.0.label>
+  <Rukaya_PistolDuel_Lose.stages.0.description>就算减装药橡皮弹打在身上也疼得要命……下次绝对不能先喊疼。</Rukaya_PistolDuel_Lose.stages.0.description>
+
+  <Rukaya_PistolDuel_Draw.stages.0.label>手枪对射打成平手</Rukaya_PistolDuel_Draw.stages.0.label>
+  <Rukaya_PistolDuel_Draw.stages.0.description>整整六轮互射谁都没退缩，真是一场旗鼓相当的较量！</Rukaya_PistolDuel_Draw.stages.0.description>
+
+  <Rukaya_PistolDuel_SpectatorGreat.stages.0.label>精彩绝伦的手枪对射竞赛</Rukaya_PistolDuel_SpectatorGreat.stages.0.label>
+  <Rukaya_PistolDuel_SpectatorGreat.stages.0.description>看她们面不改色地举枪互射，实在太刺激、太难忘了！</Rukaya_PistolDuel_SpectatorGreat.stages.0.description>
+
+  <Rukaya_PistolDuel_SpectatorGood.stages.0.label>有趣的手枪对射竞赛</Rukaya_PistolDuel_SpectatorGood.stages.0.label>
+  <Rukaya_PistolDuel_SpectatorGood.stages.0.description>这场比试既考枪法又拼胆量，看下来让人心情舒畅。</Rukaya_PistolDuel_SpectatorGood.stages.0.description>
+
+  <Rukaya_PistolDuel_SpectatorDull.stages.0.label>乏味的手枪对射竞赛</Rukaya_PistolDuel_SpectatorDull.stages.0.label>
+  <Rukaya_PistolDuel_SpectatorDull.stages.0.description>子弹几乎全打偏了，场面温吞乏味，看得真让人扫兴。</Rukaya_PistolDuel_SpectatorDull.stages.0.description>
+</LanguageData>

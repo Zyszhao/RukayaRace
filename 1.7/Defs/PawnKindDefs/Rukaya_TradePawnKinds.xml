@@ -73,15 +73,5 @@
         <range>8~12</range>
       </li>
     </skills>
-    <backstoryFiltersOverride>
-      <li>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFiltersOverride>
   </PawnKindDef>
 </Defs>

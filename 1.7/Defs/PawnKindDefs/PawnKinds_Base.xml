@@ -93,16 +93,6 @@
     <apparelAllowHeadgearChance>0.5</apparelAllowHeadgearChance>
     <weaponTags>
     </weaponTags>
-    <backstoryFiltersOverride>
-      <li>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFiltersOverride>
     <inventoryOptions>
       <subOptionsChooseOne>
         <li>
@@ -159,9 +149,13 @@
       <li>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
+          <li>Rukaya_ChildAlliance</li>
+          <li>Rukaya_ChildBrokenStar</li>
         </categoriesChildhood>
         <categoriesAdulthood>
           <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultAlliance</li>
+          <li>Rukaya_AdultBrokenStar</li>
         </categoriesAdulthood>
       </li>
     </backstoryFiltersOverride>

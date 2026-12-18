@@ -13,8 +13,8 @@
     <!-- 中文：士兵 -->
     <titleShortFemale>soldier</titleShortFemale>
     <!-- 中文翻译：士兵 -->
-    <description>[PAWN_nameDef] was an excellent soldier, achieving victories through superb combat skill and earning the respect of [PAWN_possessive] comrades. But only [PAWN_pronoun] knew the pressure of combat had taken a toll, and years of warfare had made [PAWN_objective] difficult to talk to.</description>
-    <!-- 中文翻译：[PAWN_nameDef]是一名优秀的士兵，凭借着高超的战斗技术取得战果，获得了同僚们的肯定。但只有她知道，作战的压力已经影响了自己，长期的作战让她变得难以和人沟通。 -->
+    <description>[PAWN_nameDef] served in a Rukaya special operations squad clad in power armor, breaking fortified positions through disciplined marksmanship and close-quarters drills. Though [PAWN_possessive] peers respected [PAWN_possessive] combat record, years of high-risk deployments left [PAWN_objective] distant and difficult to talk to.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾服役于一支穿戴动力装甲的卢卡娅特战小队，凭借严密的射击与近战协同多次撕开坚固防线，赢得了同僚的敬重。但只有她知道，常年高危部署的压力早已积压在心底，使她变得难以与人沟通。 -->
     <skillGains>
       <Shooting>4</Shooting>
       <Melee>1</Melee>
@@ -22,6 +22,7 @@
     </skillGains>
     <spawnCategories>
       <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -37,8 +38,8 @@
     <!-- 中文：铁匠 -->
     <titleShortFemale>smith</titleShortFemale>
     <!-- 中文翻译：铁匠 -->
-    <description>[PAWN_nameDef] had once served as a blacksmith for the alliance, forging weapons for settlements without fabrication machines. [PAWN_pronoun] was not only skilled at making equipment, but also designed several improvements.</description>
-    <!-- 中文翻译：[PAWN_nameDef]在曾经担任过同盟中的铁匠，为没有制造机的聚居地制造武器。她不仅擅长制造装备，还设计过一些改进方案。 -->
+    <description>[PAWN_nameDef] once worked as a smith at a frontier outpost, refurbishing standardized weapons and fitting active-matter parts for settlements without fabrication machines. [PAWN_pronoun] was not only skilled at forging equipment, but also drew up several practical improvements.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾在一处边防驻地担任铁匠，为没有制造机的聚居地翻修制式武器并装配活性物质零件。她不仅擅长打造装备，还设计过几套实用的改进方案。 -->
     <skillGains>
       <Crafting>4</Crafting>
       <Intellectual>2</Intellectual>
@@ -83,13 +84,13 @@
     <titleShortFemale>farmhand</titleShortFemale>
     <!-- 中文翻译：农场童工 -->
     <description>[PAWN_nameDef] came from a family that was part of the alliance's collective farms, and [PAWN_pronoun] worked the fields with the adults from an early age. Sometimes, [PAWN_pronoun] would use scraps found around the garrison base to make small crafts.</description>
-    <!-- 中文翻译：[PAWN_nameDef]家里属于联盟集体农场的一部分，她在小时候就和大人们一起干农活。有时候，她会用驻军基地周围捡到的废料做一些小手工。 -->
+    <!-- 中文翻译：[PAWN_nameDef]家里属于同盟集体农场的一部分，她在小时候就和大人们一起干农活。有时候，她会用驻军基地周围捡到的废料做一些小手工。 -->
     <skillGains>
       <Plants>2</Plants>
       <Crafting>1</Crafting>
     </skillGains>
     <spawnCategories>
-      <li>Rukaya_ChildGeneral</li>
+      <li>Rukaya_ChildAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 
@@ -166,7 +167,7 @@
     </forcedTraits>
     <workDisables>Violent</workDisables>
     <spawnCategories>
-      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultAlliance</li>
     </spawnCategories>
   </BackstoryDef>
 

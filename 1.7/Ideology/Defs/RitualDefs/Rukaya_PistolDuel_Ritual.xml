@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <AbilityGroupDef>
+    <defName>Rukaya_PistolDuelCooldownGroup</defName>
+    <cooldownTicks>600000</cooldownTicks>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <ritualRoleIds>
+      <li>Shooter1</li>
+    </ritualRoleIds>
+  </AbilityGroupDef>
+
+  <RitualPatternDef>
+    <defName>Rukaya_PistolDuelPattern</defName>
+    <shortDescOverride>pistol duel contest</shortDescOverride>
+    <!-- 中文：手枪对射竞赛 -->
+    <descOverride>Two colonists face off at a ritual spot and trade reduced-charge rubber revolver rounds until one yields or all rounds finish.</descOverride>
+    <!-- 中文翻译：两名殖民者在仪式点两侧相对而立，使用减装药橡皮弹左轮互射，直到一方喊疼认输或回合结束。 -->
+    <iconPathOverride>Rukaya/UI/Rukaya_PistolDuel</iconPathOverride>
+    <canStartAnytime>true</canStartAnytime>
+    <alwaysStartAnytime>true</alwaysStartAnytime>
+    <ritualOnlyForIdeoMembers>false</ritualOnlyForIdeoMembers>
+    <ritualObligationTargetFilter>AnyRitualSpot</ritualObligationTargetFilter>
+    <ritualBehavior>Rukaya_PistolDuelBehavior</ritualBehavior>
+    <ritualOutcomeEffect>Rukaya_PistolDuelOutcome</ritualOutcomeEffect>
+    <playsIdeoMusic>false</playsIdeoMusic>
+  </RitualPatternDef>
+
+  <PreceptDef>
+    <defName>Rukaya_PistolDuelPrecept</defName>
+    <label>pistol duel contest</label>
+    <!-- 中文：手枪对射竞赛 -->
+    <description>Colonists gather around a ritual spot to watch two contenders trade reduced-charge rubber revolver rounds in a test of nerves and grit. Participants gain shooting experience, and everyone enjoys the spectacle.</description>
+    <!-- 中文翻译：殖民者围聚在仪式点旁，观看两名选手用减装药橡皮弹左轮手枪对射，比拼胆量与忍痛毅力。参赛者将获得射击经验，观赛者也能借此振奋心情。 -->
+    <ignoreNameUniqueness>true</ignoreNameUniqueness>
+    <issue>Ritual</issue>
+    <impact>Medium</impact>
+    <iconPath>Rukaya/UI/Rukaya_PistolDuel</iconPath>
+    <preceptClass>Precept_Ritual</preceptClass>
+    <ritualPatternBase>Rukaya_PistolDuelPattern</ritualPatternBase>
+    <useCooldownFromAbilityGroupDef>Rukaya_PistolDuelCooldownGroup</useCooldownFromAbilityGroupDef>
+    <countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
+    <ignoreLimitsInEditMode>true</ignoreLimitsInEditMode>
+    <canGenerateAsSpecialPrecept>false</canGenerateAsSpecialPrecept>
+  </PreceptDef>
+
+  <RitualBehaviorDef>
+    <defName>Rukaya_PistolDuelBehavior</defName>
+    <workerClass>RukayaRace.Rituals.RitualBehaviorWorker_PistolDuel</workerClass>
+    <durationTicks>3600</durationTicks>
+    <roles>
+      <li Class="RitualRoleColonist">
+        <id>Shooter1</id>
+        <label>duelist</label>
+        <!-- 中文：对射选手 -->
+        <categoryLabel>duelists</categoryLabel>
+        <!-- 中文：对射选手 -->
+        <missingDesc>non-downed colonists capable of shooting</missingDesc>
+        <!-- 中文：未倒地且具备射击能力的殖民者 -->
+        <mergeId>Shooter</mergeId>
+        <required>true</required>
+        <maxCount>1</maxCount>
+        <allowChild>false</allowChild>
+        <allowOtherIdeos>true</allowOtherIdeos>
+        <usedSkill>Shooting</usedSkill>
+        <mustBeAbleToReachTarget>true</mustBeAbleToReachTarget>
+      </li>
+      <li Class="RitualRoleColonist">
+        <id>Shooter2</id>
+        <label>duelist</label>
+        <!-- 中文：对射选手 -->
+        <categoryLabel>duelists</categoryLabel>
+        <!-- 中文：对射选手 -->
+        <missingDesc>non-downed colonists capable of shooting</missingDesc>
+        <!-- 中文：未倒地且具备射击能力的殖民者 -->
+        <mergeId>Shooter</mergeId>
+        <required>true</required>
+        <maxCount>1</maxCount>
+        <allowChild>false</allowChild>
+        <allowOtherIdeos>true</allowOtherIdeos>
+        <usedSkill>Shooting</usedSkill>
+        <mustBeAbleToReachTarget>true</mustBeAbleToReachTarget>
+      </li>
+    </roles>
+    <spectatorsLabel>Spectators</spectatorsLabel>
+    <!-- 中文：观众 -->
+    <spectatorGerund>watch</spectatorGerund>
+    <!-- 中文：观看 -->
+    <stages>
+      <li>
+        <defaultDuty>SpectateCircle</defaultDuty>
+        <spectateDistanceOverride>4~6</spectateDistanceOverride>
+        <showProgressBar>false</showProgressBar>
+        <endTriggers>
+          <li Class="StageEndTrigger_RolesArrived">
+            <roleIds>
+              <li>Shooter1</li>
+              <li>Shooter2</li>
+            </roleIds>
+          </li>
+        </endTriggers>
+        <roleBehaviors>
+          <li>
+            <roleId>Shooter1</roleId>
+            <dutyDef>ArriveToCell</dutyDef>
+            <customPositions>
+              <li Class="RukayaRace.Rituals.RitualPosition_PistolDuelist">
+                <slot>0</slot>
+              </li>
+            </customPositions>
+          </li>
+          <li>
+            <roleId>Shooter2</roleId>
+            <dutyDef>ArriveToCell</dutyDef>
+            <customPositions>
+              <li Class="RukayaRace.Rituals.RitualPosition_PistolDuelist">
+                <slot>1</slot>
+              </li>
+            </customPositions>
+          </li>
+        </roleBehaviors>
+      </li>
+      <li>
+        <defaultDuty>SpectateCircle</defaultDuty>
+        <spectateDistanceOverride>4~6</spectateDistanceOverride>
+        <showProgressBar>true</showProgressBar>
+        <endTriggers>
+          <li Class="StageEndTrigger_DurationPercentage">
+            <percentage>1</percentage>
+          </li>
+        </endTriggers>
+        <roleBehaviors>
+          <li>
+            <roleId>Shooter1</roleId>
+            <dutyDef>StandOnCell</dutyDef>
+            <customPositions>
+              <li Class="RukayaRace.Rituals.RitualPosition_PistolDuelist">
+                <slot>0</slot>
+              </li>
+            </customPositions>
+          </li>
+          <li>
+            <roleId>Shooter2</roleId>
+            <dutyDef>StandOnCell</dutyDef>
+            <customPositions>
+              <li Class="RukayaRace.Rituals.RitualPosition_PistolDuelist">
+                <slot>1</slot>
+              </li>
+            </customPositions>
+          </li>
+        </roleBehaviors>
+      </li>
+    </stages>
+  </RitualBehaviorDef>
+
+  <RitualOutcomeEffectDef>
+    <defName>Rukaya_PistolDuelOutcome</defName>
+    <description>Contestants and spectators gain mood boosts and shooting experience based on how fiercely the duel unfolds.</description>
+    <!-- 中文翻译：对射的激烈程度与胜负结果将决定参赛者及观众的心情加成与射击经验奖励。 -->
+    <workerClass>RukayaRace.Rituals.RitualOutcomeEffectWorker_PistolDuel</workerClass>
+    <startingQuality>0.25</startingQuality>
+    <minQuality>0.1</minQuality>
+    <maxQuality>1</maxQuality>
+    <warnOnLowQuality>false</warnOnLowQuality>
+    <givesDevelopmentPoints>false</givesDevelopmentPoints>
+    <comps>
+      <li Class="RitualOutcomeComp_ParticipantCount">
+        <label>participant count</label>
+        <!-- 中文：参与者数量 -->
+        <curve>
+          <points>
+            <li>(2, 0.0)</li>
+            <li>(5, 0.35)</li>
+            <li>(10, 0.6)</li>
+          </points>
+        </curve>
+      </li>
+    </comps>
+  </RitualOutcomeEffectDef>
+
+  <AnimationDef>
+    <defName>Rukaya_PistolDuelAnim</defName>
+    <durationTicks>3600</durationTicks>
+    <keyframeParts>
+      <li>
+        <key>Root</key>
+        <value>
+          <workerType>RukayaRace.Rituals.AnimationWorker_PistolDuel</workerType>
+          <pivot>(0.5, 0)</pivot>
+        </value>
+      </li>
+      <li>
+        <key>Body</key>
+        <value>
+          <workerType>RukayaRace.Rituals.AnimationWorker_PistolDuel</workerType>
+          <pivot>(0.5, 0)</pivot>
+        </value>
+      </li>
+    </keyframeParts>
+  </AnimationDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_RubberRound</defName>
+    <label>reduced-charge rubber round</label>
+    <!-- 中文：减装药橡皮弹 -->
+    <thingClass>RukayaRace.Rituals.Projectile_RukayaRubberRound</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <stoppingPower>0</stoppingPower>
+      <speed>42</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>Rukaya_PistolDuel_Win</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stages>
+      <li>
+        <label>won pistol duel contest</label>
+        <!-- 中文：手枪对射获胜 -->
+        <description>I held my nerve against those rubber rounds and watched my opponent flinch first!</description>
+        <!-- 中文翻译：顶住橡皮弹的痛感撑到了最后，看着对面先喊疼认输真是太痛快了！ -->
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rukaya_PistolDuel_Lose</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stages>
+      <li>
+        <label>yielded in pistol duel</label>
+        <!-- 中文：手枪对射认输 -->
+        <description>Those reduced-charge rubber bullets still stung like crazy... Next time I am not flinching first.</description>
+        <!-- 中文翻译：就算减装药橡皮弹打在身上也疼得要命……下次绝对不能先喊疼。 -->
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rukaya_PistolDuel_Draw</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stages>
+      <li>
+        <label>pistol duel standoff</label>
+        <!-- 中文：手枪对射打成平手 -->
+        <description>Six whole rounds and neither of us backed down. That was exhilarating!</description>
+        <!-- 中文翻译：整整六轮互射谁都没退缩，真是一场旗鼓相当的较量！ -->
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rukaya_PistolDuel_SpectatorGreat</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stages>
+      <li>
+        <label>thrilling pistol duel contest</label>
+        <!-- 中文：精彩绝伦的手枪对射竞赛 -->
+        <description>Watching them trade revolver fire without blinking was unforgettable!</description>
+        <!-- 中文翻译：看她们面不改色地举枪互射，实在太刺激、太难忘了！ -->
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rukaya_PistolDuel_SpectatorGood</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stages>
+      <li>
+        <label>fun pistol duel contest</label>
+        <!-- 中文：有趣的手枪对射竞赛 -->
+        <description>A lively marksmanship and grit contest—definitely brightened the day.</description>
+        <!-- 中文翻译：这场比试既考枪法又拼胆量，看下来让人心情舒畅。 -->
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rukaya_PistolDuel_SpectatorDull</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stages>
+      <li>
+        <label>dull pistol duel contest</label>
+        <!-- 中文：乏味的手枪对射竞赛 -->
+        <description>Most of the shots flew wide and nobody seemed eager to commit. What a letdown.</description>
+        <!-- 中文翻译：子弹几乎全打偏了，场面温吞乏味，看得真让人扫兴。 -->
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

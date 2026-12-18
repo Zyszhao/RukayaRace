@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 残星兵团·幼年（10条） ==================== -->
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_WarlordErrandKid</defName>
+    <identifier>Rukaya_BS_WarlordErrandKid</identifier>
+    <slot>Childhood</slot>
+    <title>warlord camp errand kid</title>
+    <!-- 中文翻译：军阀营地杂役 -->
+    <titleFemale>warlord camp errand kid</titleFemale>
+    <!-- 中文翻译：军阀营地杂役 -->
+    <titleShort>camp hand</titleShort>
+    <!-- 中文翻译：营地杂役 -->
+    <titleShortFemale>camp hand</titleShortFemale>
+    <!-- 中文翻译：营地杂役 -->
+    <description>[PAWN_nameDef] grew up hauling ammunition crates and wiping down rifle bolts inside a Broken-Star warlord&apos;s camp. [PAWN_pronoun] learned to strip a jammed receiver long before reaching adult height, and earned extra rations by helping armorers sort spent brass.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星军阀的营地里扛着弹药箱、擦洗枪机长大。她还没长到成年身高就学会了拆解卡壳的机匣，常靠替军械员分拣弹壳换取额外的口粮。 -->
+    <skillGains>
+      <Shooting>1</Shooting>
+      <Crafting>1</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_TollGateRunner</defName>
+    <identifier>Rukaya_BS_TollGateRunner</identifier>
+    <slot>Childhood</slot>
+    <title>toll-gate runner</title>
+    <!-- 中文翻译：关卡跑腿童 -->
+    <titleFemale>toll-gate runner</titleFemale>
+    <!-- 中文翻译：关卡跑腿童 -->
+    <titleShort>gate runner</titleShort>
+    <!-- 中文翻译：关卡跑腿 -->
+    <titleShortFemale>gate runner</titleShortFemale>
+    <!-- 中文翻译：关卡跑腿 -->
+    <description>[PAWN_nameDef] ran tally slips and transit tokens at a checkpoint controlled by Broken-Star oligarchs. Watching caravan drivers haggle over passage levies taught [PAWN_objective] how to read a traveler&apos;s pockets and keep a straight face while quoting steep fees.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星寡头把控的商路关卡里负责递送货单与通行牌。看着来往车队为过路征税讨价还价，她早早学会了打量旅人的家底，并面不改色地报出高价。 -->
+    <skillGains>
+      <Social>2</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_TunnelListener</defName>
+    <identifier>Rukaya_BS_TunnelListener</identifier>
+    <slot>Childhood</slot>
+    <title>tunnel echo listener</title>
+    <!-- 中文翻译：坑道听音童 -->
+    <titleFemale>tunnel echo listener</titleFemale>
+    <!-- 中文翻译：坑道听音童 -->
+    <titleShort>echo kid</titleShort>
+    <!-- 中文翻译：听音童 -->
+    <titleShortFemale>echo kid</titleShortFemale>
+    <!-- 中文翻译：听音童 -->
+    <description>[PAWN_nameDef] followed Broken-Star sappers into pitch-dark mining tunnels, clicking [PAWN_possessive] tongue to judge ceiling cracks and distant movement by echo alone. [PAWN_pronoun] grew quick with a prybar in narrow shafts, though [PAWN_pronoun] rarely opened a book.</description>
+    <!-- 中文翻译：[PAWN_nameDef]跟着残星兵团的掘进队钻进漆黑的坑道，只凭弹舌后的回声判断岩顶裂隙与深处动静。她在狭窄矿井里练就了利落的身手，书本却没翻过几页。 -->
+    <skillGains>
+      <Mining>2</Mining>
+      <Melee>1</Melee>
+      <Intellectual>-1</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_TrapNetTender</defName>
+    <identifier>Rukaya_BS_TrapNetTender</identifier>
+    <slot>Childhood</slot>
+    <title>bug-net tender</title>
+    <!-- 中文翻译：捕虫网看护童 -->
+    <titleFemale>bug-net tender</titleFemale>
+    <!-- 中文翻译：捕虫网看护童 -->
+    <titleShort>net tender</titleShort>
+    <!-- 中文翻译：看网童 -->
+    <titleShortFemale>net tender</titleShortFemale>
+    <!-- 中文翻译：看网童 -->
+    <description>Every dusk, [PAWN_nameDef] walked the perimeter of a Broken-Star garrison to empty its bug nets, sorting wriggling insect meat and thick jelly into camp tubs. [PAWN_pronoun] learned how to keep wild scavengers off the nets and sear insect cuts without ruining the flavor.</description>
+    <!-- 中文翻译：每天黄昏，[PAWN_nameDef]都会沿着残星营地外围清空捕虫网，把虫肉和粘稠的虫胶分拣进营桶。她学会了赶走偷食的野兽，也摸熟了怎么把虫肉烤得不腥不柴。 -->
+    <skillGains>
+      <Animals>1</Animals>
+      <Cooking>1</Cooking>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_SalvageYardKid</defName>
+    <identifier>Rukaya_BS_SalvageYardKid</identifier>
+    <slot>Childhood</slot>
+    <title>spoils yard breaker</title>
+    <!-- 中文翻译：废场拆解童 -->
+    <titleFemale>spoils yard breaker</titleFemale>
+    <!-- 中文翻译：废场拆解童 -->
+    <titleShort>breaker kid</titleShort>
+    <!-- 中文翻译：拆解童 -->
+    <titleShortFemale>breaker kid</titleShortFemale>
+    <!-- 中文翻译：拆解童 -->
+    <description>[PAWN_nameDef] spent childhood in a Broken-Star spoils yard, knocking usable servos and armor plates off wrecked mechanoid chassis and captured rigs. [PAWN_pronoun] developed a knack for spotting intact joints under layers of soot and rust.</description>
+    <!-- 中文翻译：[PAWN_nameDef]整个童年都在兵团的战利品堆场里度过，负责敲下报废机械底盘与缴获护甲上还算完好的伺服机构和衬板。她练出了一双在煤灰与铁锈里挑出好零件的眼睛。 -->
+    <skillGains>
+      <Crafting>2</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_AirstripKid</defName>
+    <identifier>Rukaya_BS_AirstripKid</identifier>
+    <slot>Childhood</slot>
+    <title>airstrip bird-scarer</title>
+    <!-- 中文翻译：机坪驱鸟童 -->
+    <titleFemale>airstrip bird-scarer</titleFemale>
+    <!-- 中文翻译：机坪驱鸟童 -->
+    <titleShort>runway kid</titleShort>
+    <!-- 中文翻译：机坪童 -->
+    <titleShortFemale>runway kid</titleShortFemale>
+    <!-- 中文翻译：机坪童 -->
+    <description>[PAWN_nameDef] grew up beside a gravel airstrip run by Broken-Star raiders, clearing loose stones before sorties and firing flares or birdshot to drive wildlife off the runway. Between takeoffs, [PAWN_pronoun] helped crews patch wheel ruts in the compacted strip.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星兵团的简易碎石跑道旁长大，战机起飞前负责清走碎石、鸣枪驱赶闯入跑道的野兽，起降间隙还要帮地勤填平压塌的车辙。 -->
+    <skillGains>
+      <Construction>1</Construction>
+      <Shooting>1</Shooting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_ColdVaultWatcher</defName>
+    <identifier>Rukaya_BS_ColdVaultWatcher</identifier>
+    <slot>Childhood</slot>
+    <title>dark-vault watcher</title>
+    <!-- 中文翻译：暗仓守夜童 -->
+    <titleFemale>dark-vault watcher</titleFemale>
+    <!-- 中文翻译：暗仓守夜童 -->
+    <titleShort>vault kid</titleShort>
+    <!-- 中文翻译：暗仓童 -->
+    <titleShortFemale>vault kid</titleShortFemale>
+    <!-- 中文翻译：暗仓童 -->
+    <description>[PAWN_nameDef] minded the shaded medical locker of a Broken-Star redoubt, rotating chilled hemogen packs and bandages while older troops slept through the daylight hours. Working alone in the cool dark taught [PAWN_objective] careful medical habits, though [PAWN_pronoun] grew awkward around crowds.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星堡垒的避光暗仓里看管冷链血原包和急救敷料，趁着白天守军休整时轮换库存。长期在阴冷暗处独处让她养成了严谨的看护习惯，却不太懂得和热闹人群打交道。 -->
+    <skillGains>
+      <Medicine>2</Medicine>
+      <Social>-1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_OldRegimentBugler</defName>
+    <identifier>Rukaya_BS_OldRegimentBugler</identifier>
+    <slot>Childhood</slot>
+    <title>old-regiment bugler</title>
+    <!-- 中文翻译：旧番号号手 -->
+    <titleFemale>old-regiment bugler</titleFemale>
+    <!-- 中文翻译：旧番号号手 -->
+    <titleShort>bugler</titleShort>
+    <!-- 中文翻译：小号手 -->
+    <titleShortFemale>bugler</titleShortFemale>
+    <!-- 中文翻译：小号手 -->
+    <description>[PAWN_nameDef] memorized the faded unit designations of a Broken-Star band and sounded muster calls on a battered brass horn. Between drills, older soldiers showed [PAWN_objective] basic blade parries so the camp&apos;s youngest messenger could defend [PAWN_objective]self in a brawl.</description>
+    <!-- 中文翻译：[PAWN_nameDef]跟着残星兵团的老兵背熟了那些残缺的旧师团番号，每日在营地里吹响集结铜号。操练之余，老兵们还会教她几手格挡与短刀防身，好让最小的传令兵不至于在营地争斗里吃亏。 -->
+    <skillGains>
+      <Artistic>1</Artistic>
+      <Melee>1</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_SmugglerHoldKid</defName>
+    <identifier>Rukaya_BS_SmugglerHoldKid</identifier>
+    <slot>Childhood</slot>
+    <title>smuggler hold counter</title>
+    <!-- 中文翻译：走私船舱童 -->
+    <titleFemale>smuggler hold counter</titleFemale>
+    <!-- 中文翻译：走私船舱童 -->
+    <titleShort>hold counter</titleShort>
+    <!-- 中文翻译：舱底童 -->
+    <titleShortFemale>hold counter</titleShortFemale>
+    <!-- 中文翻译：舱底童 -->
+    <description>Tucked inside false compartments of oligarch freight wagons, [PAWN_nameDef] kept quiet tally of sealed active matter canisters during checkpoint inspections. [PAWN_pronoun] learned both quick mental arithmetic and exactly when to hold [PAWN_possessive] tongue around outsiders.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾躲在寡头货运车厢的夹层里，趁着盘查间隙默记封装活性物质铅罐的数目。她借此练出了飞快的心算能力，也学会了在外人面前什么时候必须彻底闭嘴。 -->
+    <skillGains>
+      <Intellectual>1</Intellectual>
+      <Social>1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_SlagSmelterKid</defName>
+    <identifier>Rukaya_BS_SlagSmelterKid</identifier>
+    <slot>Childhood</slot>
+    <title>slag smelter kid</title>
+    <!-- 中文翻译：矿渣冶炼童 -->
+    <titleFemale>slag smelter kid</titleFemale>
+    <!-- 中文翻译：矿渣冶炼童 -->
+    <titleShort>smelter kid</titleShort>
+    <!-- 中文翻译：炼炉童 -->
+    <titleShortFemale>smelter kid</titleShortFemale>
+    <!-- 中文翻译：炼炉童 -->
+    <description>[PAWN_nameDef] pumped bellows and sifted slag beside a Broken-Star field furnace, feeding scrap iron and raw ore into crude ingots for gun barrels. Growing up among soot and cinders built tough hands, though [PAWN_pronoun] barely saw a green field.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星兵团的野战炼炉旁拉风箱、筛矿渣，把废铁和粗矿熔成枪管毛坯。终日在煤灰与炉渣里打转练出了一身力气，庄稼长什么样她却几乎没见过。 -->
+    <skillGains>
+      <Mining>1</Mining>
+      <Crafting>1</Crafting>
+      <Plants>-1</Plants>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <!-- ==================== 残星兵团·成年（22条） ==================== -->
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_LevyCollector</defName>
+    <identifier>Rukaya_BS_LevyCollector</identifier>
+    <slot>Adulthood</slot>
+    <title>Broken-Star levy collector</title>
+    <!-- 中文翻译：残星征税官 -->
+    <titleFemale>Broken-Star levy collector</titleFemale>
+    <!-- 中文翻译：残星征税官 -->
+    <titleShort>levy officer</titleShort>
+    <!-- 中文翻译：征税官 -->
+    <titleShortFemale>levy officer</titleShortFemale>
+    <!-- 中文翻译：征税官 -->
+    <description>[PAWN_nameDef] rode with armed Broken-Star columns to collect grain, steel, and active matter quotas from outlying settlements. [PAWN_pronoun] preferred firm words and an unmistakable rifle slung across [PAWN_possessive] chest, knowing most headsmen paid faster when neither side had to fire a shot.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾随残星兵团的武装车队巡行，向沿线聚居地摊派粮食、钢铁与活性物质配额。她习惯用不容置疑的口吻搭配挂在胸前的步枪谈条件——只要账本合得上，双方都省得开火。 -->
+    <skillGains>
+      <Social>3</Social>
+      <Shooting>2</Shooting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_OligarchEnforcer</defName>
+    <identifier>Rukaya_BS_OligarchEnforcer</identifier>
+    <slot>Adulthood</slot>
+    <title>oligarch route enforcer</title>
+    <!-- 中文翻译：寡头护航打手 -->
+    <titleFemale>oligarch route enforcer</titleFemale>
+    <!-- 中文翻译：寡头护航打手 -->
+    <titleShort>enforcer</titleShort>
+    <!-- 中文翻译：护航打手 -->
+    <titleShortFemale>enforcer</titleShortFemale>
+    <!-- 中文翻译：护航打手 -->
+    <description>Hired by supply-route oligarchs in the Broken-Star Corps, [PAWN_nameDef] kept toll-jumpers and rival gangs off monopoly convoys. [PAWN_pronoun] specialized in closing distance fast with heavy blades and short-barreled guns when negotiations turned ugly.</description>
+    <!-- 中文翻译：[PAWN_nameDef]受雇于把控物资通路的残星寡头，专门清理闯卡走私客和抢路的同行。只要路上的交涉谈崩，她便拎着重型短刀与短管枪贴脸冲上去清场。 -->
+    <skillGains>
+      <Melee>4</Melee>
+      <Shooting>1</Shooting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_RemnantArmorer</defName>
+    <identifier>Rukaya_BS_RemnantArmorer</identifier>
+    <slot>Adulthood</slot>
+    <title>remnant company armorer</title>
+    <!-- 中文翻译：旧番号整备兵 -->
+    <titleFemale>remnant company armorer</titleFemale>
+    <!-- 中文翻译：旧番号整备兵 -->
+    <titleShort>armorer</titleShort>
+    <!-- 中文翻译：整备兵 -->
+    <titleShortFemale>armorer</titleShortFemale>
+    <!-- 中文翻译：整备兵 -->
+    <description>[PAWN_nameDef] kept a cobbled-together Broken-Star infantry company combat-ready under an old regimental number. Though its weapons came from half a dozen scavenged stocks, [PAWN_pronoun] zeroed every rifle personally and tuned worn actions until they ran like standardized issue.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星兵团一支沿用旧番号的拼凑步兵连里担任整备兵。尽管连里的枪械来自七拼八凑的库存与缴获，她仍坚持逐支校零并打磨机件，把杂牌军械收拾得像制式装备一样可靠。 -->
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Crafting>2</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_CavernBreacher</defName>
+    <identifier>Rukaya_BS_CavernBreacher</identifier>
+    <slot>Adulthood</slot>
+    <title>cavern assault breacher</title>
+    <!-- 中文翻译：洞穴破门手 -->
+    <titleFemale>cavern assault breacher</titleFemale>
+    <!-- 中文翻译：洞穴破门手 -->
+    <titleShort>breacher</titleShort>
+    <!-- 中文翻译：破门手 -->
+    <titleShortFemale>breacher</titleShortFemale>
+    <!-- 中文翻译：破门手 -->
+    <description>[PAWN_nameDef] led Broken-Star shock teams into dark mines and sealed bunkers, using sharp echolocation clicks to map corners before swinging a breaching pick. Living underground made [PAWN_objective] fierce in tight quarters, though [PAWN_pronoun] had little patience for paperwork.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾带领残星兵团突击队强攻漆黑矿洞与地下掩体，靠敏锐的回声定位摸清拐角后的敌情，再抡起破门镐凿开封门。地下搏杀的经历让她近战凶悍，却极没耐心应付文书工作。 -->
+    <skillGains>
+      <Melee>4</Melee>
+      <Mining>2</Mining>
+      <Intellectual>-1</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_HemogenRaider</defName>
+    <identifier>Rukaya_BS_HemogenRaider</identifier>
+    <slot>Adulthood</slot>
+    <title>hemogenic night raider</title>
+    <!-- 中文翻译：血原突击斥候 -->
+    <titleFemale>hemogenic night raider</titleFemale>
+    <!-- 中文翻译：血原突击斥候 -->
+    <titleShort>night raider</titleShort>
+    <!-- 中文翻译：暗夜斥候 -->
+    <titleShortFemale>night raider</titleShortFemale>
+    <!-- 中文翻译：暗夜斥候 -->
+    <description>Among the rare hemogenic Rukaya in Broken-Star shock squads, [PAWN_nameDef] struck only after sunset—slipping past sentries, sealing teammates&apos; bleeding wounds in the dark, and retreating to shaded vaults before dawn. Daylight missions and farm work were completely out of the question.</description>
+    <!-- 中文翻译：作为残星兵团突击队里极少数血原化卢卡娅，[PAWN_nameDef]只在日落之后出动，借夜色潜行突袭，并在黑夜里迅速替同伴凝血止伤，天亮前便撤回暗仓补血。日照下的农活与她向来无缘。 -->
+    <skillGains>
+      <Melee>4</Melee>
+      <Medicine>2</Medicine>
+      <Plants>-2</Plants>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_BreachSapper</defName>
+    <identifier>Rukaya_BS_BreachSapper</identifier>
+    <slot>Adulthood</slot>
+    <title>corps siege sapper</title>
+    <!-- 中文翻译：劫掠工兵 -->
+    <titleFemale>corps siege sapper</titleFemale>
+    <!-- 中文翻译：劫掠工兵 -->
+    <titleShort>sapper</titleShort>
+    <!-- 中文翻译：劫掠工兵 -->
+    <titleShortFemale>sapper</titleShortFemale>
+    <!-- 中文翻译：劫掠工兵 -->
+    <description>[PAWN_nameDef] served in a Broken-Star demolition crew, digging sapper trenches around stubborn settlements and collapsing perimeter walls with shaped charges. When a raid stalled, [PAWN_pronoun] knew exactly which load-bearing pillar would bring the whole bastion down.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星兵团的爆破工兵队服役，专门针对拒不纳贡的据点掘进掩体、用定向装药炸塌外墙。袭击陷入僵局时，她一眼就能挑出哪根承重墙柱一敲就会整片垮塌。 -->
+    <skillGains>
+      <Mining>4</Mining>
+      <Construction>2</Construction>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_SpoilsStripper</defName>
+    <identifier>Rukaya_BS_SpoilsStripper</identifier>
+    <slot>Adulthood</slot>
+    <title>spoils dismantler</title>
+    <!-- 中文翻译：战利品拆解匠 -->
+    <titleFemale>spoils dismantler</titleFemale>
+    <!-- 中文翻译：战利品拆解匠 -->
+    <titleShort>dismantler</titleShort>
+    <!-- 中文翻译：拆解匠 -->
+    <titleShortFemale>dismantler</titleShortFemale>
+    <!-- 中文翻译：拆解匠 -->
+    <description>After every Broken-Star raid, [PAWN_nameDef] oversaw the salvage benches, stripping captured rifles, battered armor, and ruined mechanoid frames into spare components. [PAWN_pronoun] could assemble two working weapons out of three wrecked ones before the next march.</description>
+    <!-- 中文翻译：每次残星兵团劫掠归来，[PAWN_nameDef]都在拆解工位前坐镇，把缴获的步枪、残破护甲和打坏的机械体残骸拆成零件。下一次出兵前，她总能拿三堆废铁拼出两套能打响的装备。 -->
+    <skillGains>
+      <Crafting>4</Crafting>
+      <Intellectual>1</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_ActiveMatterBroker</defName>
+    <identifier>Rukaya_BS_ActiveMatterBroker</identifier>
+    <slot>Adulthood</slot>
+    <title>black-market matter broker</title>
+    <!-- 中文翻译：黑市活性物质掮客 -->
+    <titleFemale>black-market matter broker</titleFemale>
+    <!-- 中文翻译：黑市活性物质掮客 -->
+    <titleShort>matter broker</titleShort>
+    <!-- 中文翻译：黑市掮客 -->
+    <titleShortFemale>matter broker</titleShortFemale>
+    <!-- 中文翻译：黑市掮客 -->
+    <description>[PAWN_nameDef] brokered unrefined active matter and untraceable munitions between Broken-Star captains and rimworld syndicates. Knowing both assay purity and what each warlord was desperate to buy kept [PAWN_objective] welcome—and alive—in some very dangerous rooms.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星武装头目与边缘黑市之间倒腾提炼不完全的活性物质和无编号弹药。摸清货色成色与各位军阀急需的缺口，让她在最危险的交易桌上也能全身而退。 -->
+    <skillGains>
+      <Social>4</Social>
+      <Intellectual>1</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_CorpsFighterPilot</defName>
+    <identifier>Rukaya_BS_CorpsFighterPilot</identifier>
+    <slot>Adulthood</slot>
+    <title>corps strike pilot</title>
+    <!-- 中文翻译：兵团战机飞行员 -->
+    <titleFemale>corps strike pilot</titleFemale>
+    <!-- 中文翻译：兵团战机飞行员 -->
+    <titleShort>strike pilot</titleShort>
+    <!-- 中文翻译：战机飞行员 -->
+    <titleShortFemale>strike pilot</titleShortFemale>
+    <!-- 中文翻译：战机飞行员 -->
+    <description>[PAWN_nameDef] flew patched-up light fighters for the Broken-Star Corps, skimming ridges to drop iron bombs and rocket pods ahead of ground raids. Flying aircraft kept running on salvaged parts taught [PAWN_objective] to calculate fuel, wind, and ordnance drop to the second.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾驾驶残星兵团拼装翻修的轻型战机，贴着山脊掠袭目标，替地面劫掠部队投下炸弹与火箭巢。驾驶靠拆东墙补西墙维持适航的飞机，把她逼出了精确到秒的航算本领。 -->
+    <skillGains>
+      <Shooting>4</Shooting>
+      <Intellectual>2</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_FieldAirMechanic</defName>
+    <identifier>Rukaya_BS_FieldAirMechanic</identifier>
+    <slot>Adulthood</slot>
+    <title>frontline airframe mechanic</title>
+    <!-- 中文翻译：前线机务地勤 -->
+    <titleFemale>frontline airframe mechanic</titleFemale>
+    <!-- 中文翻译：前线机务地勤 -->
+    <titleShort>air mechanic</titleShort>
+    <!-- 中文翻译：机务地勤 -->
+    <titleShortFemale>air mechanic</titleShortFemale>
+    <!-- 中文翻译：机务地勤 -->
+    <description>Working on muddy forward strips for the Broken-Star Corps, [PAWN_nameDef] riveted sheet metal over flak holes, leveled makeshift landing pads, and slung rocket pods under fighter wings before dawn. If an airframe could still fly, [PAWN_pronoun] refused to let a bad runway ground it.</description>
+    <!-- 中文翻译：[PAWN_nameDef]常年在残星兵团泥泞的前线土跑道上抢修战机，趁着天亮前铆补防空炮留下的弹孔、平整机坪并挂装火箭巢。只要机身还能起飞，她绝不让跑道或零件耽误出击。 -->
+    <skillGains>
+      <Crafting>3</Crafting>
+      <Construction>2</Construction>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_SAMOperator</defName>
+    <identifier>Rukaya_BS_SAMOperator</identifier>
+    <slot>Adulthood</slot>
+    <title>air-defense missile gunner</title>
+    <!-- 中文翻译：防空阵地炮手 -->
+    <titleFemale>air-defense missile gunner</titleFemale>
+    <!-- 中文翻译：防空阵地炮手 -->
+    <titleShort>SAM gunner</titleShort>
+    <!-- 中文翻译：防空炮手 -->
+    <titleShortFemale>SAM gunner</titleShortFemale>
+    <!-- 中文翻译：防空炮手 -->
+    <description>[PAWN_nameDef] manned a Broken-Star SAM launcher battery, tracking incoming drop pods and hostile aircraft on battered radar scopes. [PAWN_pronoun] learned to judge launch arcs, reload active-matter interceptors under pressure, and hold fire until targets entered the kill envelope.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾值守残星据点的地对空导弹发射架，在老旧雷达屏幕上紧盯来袭空投仓与敌机轨迹。她熟知如何判断拦截弹道、在高压下补弹，并稳住手指直到目标飞进必杀区。 -->
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Intellectual>2</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_ChassisMechanic</defName>
+    <identifier>Rukaya_BS_ChassisMechanic</identifier>
+    <slot>Adulthood</slot>
+    <title>mechanoid chassis maintainer</title>
+    <!-- 中文翻译：机械底盘整备师 -->
+    <titleFemale>mechanoid chassis maintainer</titleFemale>
+    <!-- 中文翻译：机械底盘整备师 -->
+    <titleShort>chassis tech</titleShort>
+    <!-- 中文翻译：底盘技师 -->
+    <titleShortFemale>chassis tech</titleShortFemale>
+    <!-- 中文翻译：底盘技师 -->
+    <description>[PAWN_nameDef] maintained the laser and autocannon mechanoid chassis that Broken-Star warbands sent ahead of their infantry. [PAWN_pronoun] understood control relays and active-matter cooling loops far better than [PAWN_pronoun] understood living squadmates.</description>
+    <!-- 中文翻译：[PAWN_nameDef]负责维护残星武装用来正面强攻的激光与机炮机械体底盘。相比起和活人同袍周旋，她对控制继电器和活性物质冷却回路的脾气摸得透彻得多。 -->
+    <skillGains>
+      <Crafting>4</Crafting>
+      <Intellectual>2</Intellectual>
+      <Social>-1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_CoreMemoryCracker</defName>
+    <identifier>Rukaya_BS_CoreMemoryCracker</identifier>
+    <slot>Adulthood</slot>
+    <title>core memory cracker</title>
+    <!-- 中文翻译：磁芯破解员 -->
+    <titleFemale>core memory cracker</titleFemale>
+    <!-- 中文翻译：磁芯破解员 -->
+    <titleShort>code cracker</titleShort>
+    <!-- 中文翻译：磁芯破解员 -->
+    <titleShortFemale>code cracker</titleShortFemale>
+    <!-- 中文翻译：磁芯破解员 -->
+    <description>[PAWN_nameDef] scoured abandoned missile sites and raided convoys for old Rukaya core memories, rigging makeshift readers to extract military blueprints before the fragile cores burned out. To [PAWN_objective], a dusty circuit vault was worth more than a wagon of silver.</description>
+    <!-- 中文翻译：[PAWN_nameDef]专门从废弃导弹阵地和遭劫商队里搜罗旧时代的磁芯存储器，拼凑简易读卡架抢救军工图纸，赶在脆弱的磁芯烧毁前榨出技术记录。在她眼里，一座落灰的资料库远比一车白银值钱。 -->
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Crafting>1</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_InsectTrapper</defName>
+    <identifier>Rukaya_BS_InsectTrapper</identifier>
+    <slot>Adulthood</slot>
+    <title>corps insect trapper</title>
+    <!-- 中文翻译：捕虫场主 -->
+    <titleFemale>corps insect trapper</titleFemale>
+    <!-- 中文翻译：捕虫场主 -->
+    <titleShort>trapper</titleShort>
+    <!-- 中文翻译：捕虫场主 -->
+    <titleShortFemale>trapper</titleShortFemale>
+    <!-- 中文翻译：捕虫场主 -->
+    <description>To feed the insectivorous majority of a Broken-Star garrison, [PAWN_nameDef] ran rows of outdoor bug nets alongside an insect lure. [PAWN_pronoun] turned steady hauls of insect meat and jelly into spiced stews, keeping tough cave fighters fed through lean sieges.</description>
+    <!-- 中文翻译：为了养活残星兵团里占大多数的虫蝠种战士，[PAWN_nameDef]在营地外圈布下成排捕虫网并搭设诱虫器。她把源源不断收获的虫肉与虫胶烹制成重味炖菜，让整支坑道部队在漫长围困中不缺口粮。 -->
+    <skillGains>
+      <Cooking>3</Cooking>
+      <Animals>2</Animals>
+      <Plants>1</Plants>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_BloodBankMedic</defName>
+    <identifier>Rukaya_BS_BloodBankMedic</identifier>
+    <slot>Adulthood</slot>
+    <title>corps blood-bank medic</title>
+    <!-- 中文翻译：血库冷链医官 -->
+    <titleFemale>corps blood-bank medic</titleFemale>
+    <!-- 中文翻译：血库冷链医官 -->
+    <titleShort>blood medic</titleShort>
+    <!-- 中文翻译：冷链医官 -->
+    <titleShortFemale>blood medic</titleShortFemale>
+    <!-- 中文翻译：冷链医官 -->
+    <description>[PAWN_nameDef] managed trauma tables and hemogen storage for a Broken-Star regiment, keeping wounded raiders alive while rationing every chilled pack for blood-bat shock troops. Years of triage left [PAWN_objective] calm, clinical, and completely unmoved by gore.</description>
+    <!-- 中文翻译：[PAWN_nameDef]管理着残星兵团的战伤急救台与血原包冷库，一边抢救劫掠归来的伤兵，一边精打细算地配给血蝠种突击队员的血原库存。多年的战地检伤让她冷静麻木，对血肉模糊的场面早已司空见惯。 -->
+    <skillGains>
+      <Medicine>4</Medicine>
+      <Intellectual>1</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_AllianceDefector</defName>
+    <identifier>Rukaya_BS_AllianceDefector</identifier>
+    <slot>Adulthood</slot>
+    <title>defected patrol sergeant</title>
+    <!-- 中文翻译：叛离同盟的巡防员 -->
+    <titleFemale>defected patrol sergeant</titleFemale>
+    <!-- 中文翻译：叛离同盟的巡防员 -->
+    <titleShort>defector</titleShort>
+    <!-- 中文翻译：叛离巡防员 -->
+    <titleShortFemale>defector</titleShortFemale>
+    <!-- 中文翻译：叛离巡防员 -->
+    <description>Once a frontier patrol leader for the Drifter Alliance, [PAWN_nameDef] grew bitter over cautious council orders and led half a squad into the Broken-Star Corps with their rifles intact. [PAWN_pronoun] fights hard and distrusts lectures from anyone in a clean coat.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾是漂泊者同盟的边防巡逻队骨干，却因不满高层处处忍让的指令，带着半个班的制式武器投奔了残星兵团。她打起仗来毫不手软，最反感穿戴体面的文官说教。 -->
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Melee>2</Melee>
+      <Social>-1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_CorpsStaffPlanner</defName>
+    <identifier>Rukaya_BS_CorpsStaffPlanner</identifier>
+    <slot>Adulthood</slot>
+    <title>corps raid planner</title>
+    <!-- 中文翻译：兵团前线参谋 -->
+    <titleFemale>corps raid planner</titleFemale>
+    <!-- 中文翻译：兵团前线参谋 -->
+    <titleShort>staff planner</titleShort>
+    <!-- 中文翻译：前线参谋 -->
+    <titleShortFemale>staff planner</titleShortFemale>
+    <!-- 中文翻译：前线参谋 -->
+    <description>[PAWN_nameDef] balanced munitions costs against expected plunder for a Broken-Star commandant, drafting raid schedules and ceasefire terms alike. [PAWN_pronoun] argued for force only when the numbers promised profit—and knew how to talk an enemy into paying tribute instead.</description>
+    <!-- 中文翻译：[PAWN_nameDef]替残星司令官核算弹药损耗与预期缴获，既拟定袭扰计划，也起草停战赔款条款。只要账面算得过来才主张开火，算不过来时她也能靠谈判让对手掏钱买平安。 -->
+    <skillGains>
+      <Intellectual>3</Intellectual>
+      <Social>3</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_PowerArmorReaper</defName>
+    <identifier>Rukaya_BS_PowerArmorReaper</identifier>
+    <slot>Adulthood</slot>
+    <title>salvage-plate reaper</title>
+    <!-- 中文翻译：动力甲收割者 -->
+    <titleFemale>salvage-plate reaper</titleFemale>
+    <!-- 中文翻译：动力甲收割者 -->
+    <titleShort>reaper</titleShort>
+    <!-- 中文翻译：收割者 -->
+    <titleShortFemale>reaper</titleShortFemale>
+    <!-- 中文翻译：收割者 -->
+    <description>Clad in powered armor pieced together from half a dozen battlefields, [PAWN_nameDef] spearheaded Broken-Star special operations raids. [PAWN_pronoun] spoke little outside briefings, preferring to let laser bursts and monoblade sweeps settle every argument.</description>
+    <!-- 中文翻译：[PAWN_nameDef]穿着从多处战场残骸拼凑起来的动力装甲，是残星兵团特战分队冲在最前线的突击手。简报之外她极少开口，习惯用激光点射和近战斩击解决所有争执。 -->
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Melee>3</Melee>
+      <Social>-2</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_PitOverseer</defName>
+    <identifier>Rukaya_BS_PitOverseer</identifier>
+    <slot>Adulthood</slot>
+    <title>extraction pit overseer</title>
+    <!-- 中文翻译：矿道监工 -->
+    <titleFemale>extraction pit overseer</titleFemale>
+    <!-- 中文翻译：矿道监工 -->
+    <titleShort>overseer</titleShort>
+    <!-- 中文翻译：矿道监工 -->
+    <titleShortFemale>overseer</titleShortFemale>
+    <!-- 中文翻译：矿道监工 -->
+    <description>[PAWN_nameDef] pushed crews and captives through unstable Broken-Star ore seams to meet weekly steel quotas. Whenever a shaft threatened to stall, [PAWN_pronoun] walked down into the dust [PAWN_objective]self with a pickaxe in one hand and a tally board in the other.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在残星兵团的危险矿脉里督促矿工与俘虏抢挖钢铁，以凑足每周的军工指标。每当矿道进度慢下来，她就会一手拎镐、一手拿着记工板亲自下井。 -->
+    <skillGains>
+      <Mining>4</Mining>
+      <Social>2</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_WarlordCampCook</defName>
+    <identifier>Rukaya_BS_WarlordCampCook</identifier>
+    <slot>Adulthood</slot>
+    <title>warlord camp cook</title>
+    <!-- 中文翻译：军阀营地大厨 -->
+    <titleFemale>warlord camp cook</titleFemale>
+    <!-- 中文翻译：军阀营地大厨 -->
+    <titleShort>camp cook</titleShort>
+    <!-- 中文翻译：营地大厨 -->
+    <titleShortFemale>camp cook</titleShortFemale>
+    <!-- 中文翻译：营地大厨 -->
+    <description>Running the iron cauldrons of a noisy Broken-Star warband, [PAWN_nameDef] turned raided rations, tough game, and insect hauls into hot meals before every sortie. Anyone who tried stealing from [PAWN_possessive] larder quickly learned how hard [PAWN_pronoun] swung a cleaver.</description>
+    <!-- 中文翻译：[PAWN_nameDef]掌管着一支残星武装的大灶铁锅，把劫掠来的口粮、硬肉和捕虫网收获煮成热饭，保证出击前每人吃饱。曾有人试图偷拿她的存粮，很快便领教了她抡起砍肉刀的分量。 -->
+    <skillGains>
+      <Cooking>4</Cooking>
+      <Melee>1</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_RouteInformant</defName>
+    <identifier>Rukaya_BS_RouteInformant</identifier>
+    <slot>Adulthood</slot>
+    <title>caravan route informant</title>
+    <!-- 中文翻译：商路情报贩子 -->
+    <titleFemale>caravan route informant</titleFemale>
+    <!-- 中文翻译：商路情报贩子 -->
+    <titleShort>informant</titleShort>
+    <!-- 中文翻译：情报贩子 -->
+    <titleShortFemale>informant</titleShortFemale>
+    <!-- 中文翻译：情报贩子 -->
+    <description>[PAWN_nameDef] frequented frontier taverns and neutral trading posts, buying gossip on caravan schedules and selling it to whichever Broken-Star captain bid highest. Carrying a concealed pistol under [PAWN_possessive] coat kept dissatisfied clients polite.</description>
+    <!-- 中文翻译：[PAWN_nameDef]常年混迹在中立驿站与边疆酒馆打听商队行期，把路线消息卖给出价最高的残星头目。大衣底下藏着的那把防身手枪，总能让后悔的买家保持礼貌。 -->
+    <skillGains>
+      <Social>4</Social>
+      <Shooting>1</Shooting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BS_HullPainter</defName>
+    <identifier>Rukaya_BS_HullPainter</identifier>
+    <slot>Adulthood</slot>
+    <title>corps insignia painter</title>
+    <!-- 中文翻译：战地纹章画师 -->
+    <titleFemale>corps insignia painter</titleFemale>
+    <!-- 中文翻译：战地纹章画师 -->
+    <titleShort>painter</titleShort>
+    <!-- 中文翻译：纹章画师 -->
+    <titleShortFemale>painter</titleShortFemale>
+    <!-- 中文翻译：纹章画师 -->
+    <description>[PAWN_nameDef] stenciled worn regimental numbers, kill tallies, and crimson warning stripes onto Broken-Star armor plates, aircraft noses, and war banners. [PAWN_pronoun] also mixed durable field paints from mineral pigments so every band carried a mark outsiders learned to fear.</description>
+    <!-- 中文翻译：[PAWN_nameDef]替各支残星武装在装甲板、战机机鼻与旗帜上重新喷涂旧番号、战果标记和暗红警戒纹。她还自己研配耐晒耐磨的矿物漆，让每支队伍都有一套令外人望而生畏的徽记。 -->
+    <skillGains>
+      <Artistic>4</Artistic>
+      <Crafting>1</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultBrokenStar</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+</Defs>

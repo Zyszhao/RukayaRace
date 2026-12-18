@@ -3,11 +3,11 @@
 
   <Rukaya_Commando.title>突击队员</Rukaya_Commando.title>
   <Rukaya_Commando.titleShort>士兵</Rukaya_Commando.titleShort>
-  <Rukaya_Commando.description>[PAWN_nameDef]是一名优秀的士兵，凭借着高超的战斗技术取得战果，获得了同僚们的肯定。但只有她知道，作战的压力已经影响了自己，长期的作战让她变得难以和人沟通。</Rukaya_Commando.description>
+  <Rukaya_Commando.description>[PAWN_nameDef]曾服役于一支穿戴动力装甲的卢卡娅特战小队，凭借严密的射击与近战协同多次撕开坚固防线，赢得了同僚的敬重。但只有她知道，常年高危部署的压力早已积压在心底，使她变得难以与人沟通。</Rukaya_Commando.description>
 
   <Rukaya_Blacksmith.title>铁匠</Rukaya_Blacksmith.title>
   <Rukaya_Blacksmith.titleShort>铁匠</Rukaya_Blacksmith.titleShort>
-  <Rukaya_Blacksmith.description>[PAWN_nameDef]在曾经担任过同盟中的铁匠，为没有制造机的聚居地制造武器。她不仅擅长制造装备，还设计过一些改进方案。</Rukaya_Blacksmith.description>
+  <Rukaya_Blacksmith.description>[PAWN_nameDef]曾在一处边防驻地担任铁匠，为没有制造机的聚居地翻修制式武器并装配活性物质零件。她不仅擅长打造装备，还设计过几套实用的改进方案。</Rukaya_Blacksmith.description>
 
   <Rukaya_HomesickChild.title>思乡的孩子</Rukaya_HomesickChild.title>
   <Rukaya_HomesickChild.titleShort>思乡</Rukaya_HomesickChild.titleShort>
@@ -15,7 +15,7 @@
 
   <Rukaya_FarmChildLaborer.title>农场童工</Rukaya_FarmChildLaborer.title>
   <Rukaya_FarmChildLaborer.titleShort>农场童工</Rukaya_FarmChildLaborer.titleShort>
-  <Rukaya_FarmChildLaborer.description>[PAWN_nameDef]家里属于联盟集体农场的一部分，她在小时候就和大人们一起干农活。有时候，她会用驻军基地周围捡到的废料做一些小手工。</Rukaya_FarmChildLaborer.description>
+  <Rukaya_FarmChildLaborer.description>[PAWN_nameDef]家里属于同盟集体农场的一部分，她在小时候就和大人们一起干农活。有时候，她会用驻军基地周围捡到的废料做一些小手工。</Rukaya_FarmChildLaborer.description>
 
   <Rukaya_Archivist.title>档案管理员</Rukaya_Archivist.title>
   <Rukaya_Archivist.titleShort>档案管理员</Rukaya_Archivist.titleShort>

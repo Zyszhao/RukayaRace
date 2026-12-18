@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rukaya_RubberDuelVeteran.title>橡皮弹对射手</Rukaya_RubberDuelVeteran.title>
+  <Rukaya_RubberDuelVeteran.titleFemale>橡皮弹对射手</Rukaya_RubberDuelVeteran.titleFemale>
+  <Rukaya_RubberDuelVeteran.titleShort>对射手</Rukaya_RubberDuelVeteran.titleShort>
+  <Rukaya_RubberDuelVeteran.titleShortFemale>对射手</Rukaya_RubberDuelVeteran.titleShortFemale>
+  <Rukaya_RubberDuelVeteran.description>[PAWN_nameDef]曾在冬季驻防的夜里和同袍用减装药橡皮弹手枪互射，赌谁先喊疼，输家包揽对方一周的早饭口粮和无花果酒。她很少自己掏钱买酒，代价是军服外套下面常年带着淤青。</Rukaya_RubberDuelVeteran.description>
+
+  <Rukaya_DropFireGambler.title>军械赌徒</Rukaya_DropFireGambler.title>
+  <Rukaya_DropFireGambler.titleFemale>军械赌徒</Rukaya_DropFireGambler.titleFemale>
+  <Rukaya_DropFireGambler.titleShort>赌徒</Rukaya_DropFireGambler.titleShort>
+  <Rukaya_DropFireGambler.titleShortFemale>赌徒</Rukaya_DropFireGambler.titleShortFemale>
+  <Rukaya_DropFireGambler.description>在同盟军械库清点翻修过多手的淘汰手枪时，[PAWN_nameDef]发明了一种赌局：装上减装药橡皮弹往水泥地上摔，猜摔几下会走火。军需官没收了赌注，但她从此对阻铁磨损的毛病一摸一个准。</Rukaya_DropFireGambler.description>
+
+  <Rukaya_BlankShellDriver.title>装甲驱兽手</Rukaya_BlankShellDriver.title>
+  <Rukaya_BlankShellDriver.titleFemale>装甲驱兽手</Rukaya_BlankShellDriver.titleFemale>
+  <Rukaya_BlankShellDriver.titleShort>车手</Rukaya_BlankShellDriver.titleShort>
+  <Rukaya_BlankShellDriver.titleShortFemale>车手</Rukaya_BlankShellDriver.titleShortFemale>
+  <Rukaya_BlankShellDriver.description>[PAWN_nameDef]曾在偏远哨站负责维护一辆老式履带装甲车，既用空包弹轰走过翻粮堆的大熊，也在试图撞飞一头野猪时一头栽进排水沟。她后来练出一手精湛的野外抢修本事，多半是给自己擦屁股练出来的。</Rukaya_BlankShellDriver.description>
+
+  <Rukaya_DrunkOldGuard.title>醉酒怀旧者</Rukaya_DrunkOldGuard.title>
+  <Rukaya_DrunkOldGuard.titleFemale>醉酒怀旧者</Rukaya_DrunkOldGuard.titleFemale>
+  <Rukaya_DrunkOldGuard.titleShort>怀旧者</Rukaya_DrunkOldGuard.titleShort>
+  <Rukaya_DrunkOldGuard.titleShortFemale>怀旧者</Rukaya_DrunkOldGuard.titleShortFemale>
+  <Rukaya_DrunkOldGuard.description>清醒时的[PAWN_nameDef]是漂泊者同盟里彬彬有礼、严守纪律的文书。可只要灌下两瓶无花果酒，她就会去和路边的大树干架，还在半夜挨个敲营房门，一本正经地打听旧帝国安全局搬去哪儿了。</Rukaya_DrunkOldGuard.description>
+
+  <Rukaya_BlastAngler.title>爆破渔夫</Rukaya_BlastAngler.title>
+  <Rukaya_BlastAngler.titleFemale>爆破渔夫</Rukaya_BlastAngler.titleFemale>
+  <Rukaya_BlastAngler.titleShort>渔夫</Rukaya_BlastAngler.titleShort>
+  <Rukaya_BlastAngler.titleShortFemale>渔夫</Rukaya_BlastAngler.titleShortFemale>
+  <Rukaya_BlastAngler.description>[PAWN_nameDef]原本想在巡逻休假时靠钓鱼平复心绪。苦等一下午颗粒无收后，她彻底急了眼，直接把工兵炸药丢进河湾——结果全营连喝了一周焦味鱼汤，她自己领了三天禁闭。</Rukaya_BlastAngler.description>
+
+  <Rukaya_ScrapGunHunter.title>土枪猎手</Rukaya_ScrapGunHunter.title>
+  <Rukaya_ScrapGunHunter.titleFemale>土枪猎手</Rukaya_ScrapGunHunter.titleFemale>
+  <Rukaya_ScrapGunHunter.titleShort>猎手</Rukaya_ScrapGunHunter.titleShort>
+  <Rukaya_ScrapGunHunter.titleShortFemale>猎手</Rukaya_ScrapGunHunter.titleShortFemale>
+  <Rukaya_ScrapGunHunter.description>[PAWN_nameDef]用废铁管和拆下来的零件手搓了一把土制猎枪进林子打猎。第一枪就卡了壳，大熊顺势把她撵上了松树——可她反手抡起沉甸甸的废铁枪身当棍子砸，硬是把熊反杀了。</Rukaya_ScrapGunHunter.description>
+
+  <Rukaya_SledDogVictim.title>寒站传令童</Rukaya_SledDogVictim.title>
+  <Rukaya_SledDogVictim.titleFemale>寒站传令童</Rukaya_SledDogVictim.titleFemale>
+  <Rukaya_SledDogVictim.titleShort>传令童</Rukaya_SledDogVictim.titleShort>
+  <Rukaya_SledDogVictim.titleShortFemale>传令童</Rukaya_SledDogVictim.titleShortFemale>
+  <Rukaya_SledDogVictim.description>[PAWN_nameDef]在终年积雪的中继哨站长大，有一次偷喝了一杯温过的无花果酒就晃晃悠悠走上补给道，当场被满编的雪橇犬队迎面创晕过去。犬群淡定地把她拖到了医务室门口，从此她再也不敢轻视任何役用动物。</Rukaya_SledDogVictim.description>
+
+</LanguageData>

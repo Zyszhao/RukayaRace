@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_PistolDuelBehavior.roles.0.label>对射选手</Rukaya_PistolDuelBehavior.roles.0.label>
+  <Rukaya_PistolDuelBehavior.roles.0.categoryLabel>对射选手</Rukaya_PistolDuelBehavior.roles.0.categoryLabel>
+  <Rukaya_PistolDuelBehavior.roles.0.missingDesc>未倒地且具备射击能力的殖民者</Rukaya_PistolDuelBehavior.roles.0.missingDesc>
+  <Rukaya_PistolDuelBehavior.roles.1.label>对射选手</Rukaya_PistolDuelBehavior.roles.1.label>
+  <Rukaya_PistolDuelBehavior.roles.1.categoryLabel>对射选手</Rukaya_PistolDuelBehavior.roles.1.categoryLabel>
+  <Rukaya_PistolDuelBehavior.roles.1.missingDesc>未倒地且具备射击能力的殖民者</Rukaya_PistolDuelBehavior.roles.1.missingDesc>
+  <Rukaya_PistolDuelBehavior.spectatorsLabel>观众</Rukaya_PistolDuelBehavior.spectatorsLabel>
+  <Rukaya_PistolDuelBehavior.spectatorGerund>观看</Rukaya_PistolDuelBehavior.spectatorGerund>
+</LanguageData>

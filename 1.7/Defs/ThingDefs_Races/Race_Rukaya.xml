@@ -35,7 +35,7 @@
       <AimingDelayFactor>1.0</AimingDelayFactor>
       <ShootingAccuracyPawn>1.0</ShootingAccuracyPawn>
       <MeleeHitChance>1.0</MeleeHitChance>
-      <MeleeDodgeChance>1.0</MeleeDodgeChance>
+      <MeleeDodgeChance>10.0</MeleeDodgeChance>
       <ArmorRating_Blunt>0</ArmorRating_Blunt>
       <ArmorRating_Heat>0</ArmorRating_Heat>
 

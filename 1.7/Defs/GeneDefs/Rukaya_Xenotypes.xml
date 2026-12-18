@@ -4,8 +4,8 @@
     <defName>Rukaya_Xenotype</defName>
     <label>Fruit-bat Rukaya</label>
     <!-- 中文：果蝠种 -->
-    <description>Fruit-bat Rukaya are nocturnal, heat-adapted near-humans with very strong immunity and a preference for plant-based food. They have a natural aptitude for medicine, plants, research and shooting, but struggle with mining, social interaction and close combat. Their eyes see well in darkness, while sunlight slows them down and hanging sleep frames help them rest faster.</description>
-    <!-- 中文翻译：果蝠种是适应夜行与炎热环境、免疫力极强且偏好素食的卢卡娅亚种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿、社交与近战。她们的双眼能够看清黑暗，阳光会让她们行动迟缓，使用倒挂睡眠架能大幅提高休息效率。 -->
+    <description>Fruit-bat Rukaya are nocturnal, heat-adapted near-humans with very strong immunity, alcohol resistance, and a preference for plant-based food. They have a natural aptitude for medicine, plants, research and shooting, but struggle with mining and are poorly suited for close combat. Their eyes see well in darkness, while sunlight slows them down and hanging sleep frames help them rest faster.</description>
+    <!-- 中文翻译：果蝠种是适应夜行与炎热环境、免疫力极强、具备酒精耐受且偏好素食的卢卡娅亚种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿且极不适合近身格斗。她们的双眼能够看清黑暗，阳光会让她们行动迟缓，使用倒挂睡眠架能大幅提高休息效率。 -->
     <descriptionShort>Nocturnal, vegetarian-leaning Rukaya with strong immunity, medical and intellectual aptitudes, and sensitivities to sunlight and harsh weather.</descriptionShort>
     <!-- 中文翻译：免疫力极强、偏好素食、擅长医疗与学术的夜行果蝠卢卡娅，对阳光和恶劣天气较为敏感。 -->
     <iconPath>Rukaya/Genetics/Rukaya_Xenotype</iconPath>
@@ -14,10 +14,11 @@
     <combatPowerFactor>1</combatPowerFactor>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
-    <!-- 代谢合计：-4（生理）-4（资质优势）+3（资质弱项）+4（日照/心灵）+1（天气敏感）-1（倒挂睡眠）+1（素食）= 0。 -->
+    <!-- 代谢合计：-4（生理）-1（酒精耐受）-4（资质优势）+3（资质弱项：采矿才疏+1/格斗无能+2）+1（不擅近战）+4（日照/心灵）+1（天气敏感）-1（倒挂睡眠）+1（素食）= 0。 -->
     <genes>
       <li>DarkVision</li>
       <li>Immunity_SuperStrong</li>
+      <li>AddictionResistant_Alcohol</li>
       <li>MinTemp_SmallIncrease</li>
       <li>MaxTemp_LargeIncrease</li>
       <li>AptitudeStrong_Medicine</li>
@@ -25,8 +26,8 @@
       <li>AptitudeStrong_Intellectual</li>
       <li>AptitudeStrong_Shooting</li>
       <li>AptitudePoor_Mining</li>
-      <li>AptitudePoor_Social</li>
-      <li>AptitudePoor_Melee</li>
+      <li>AptitudeTerrible_Melee</li>
+      <li>MeleeDamage_Weak</li>
       <li>UVSensitivity_Mild</li>
       <li>PsychicAbility_Dull</li>
       <li>Rukaya_WeatherSensitive</li>

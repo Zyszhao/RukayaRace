@@ -62,16 +62,17 @@
       <li>Rukaya_FormalDress</li>
       <li>Rukaya_WideBrimHat</li>
     </apparelRequired>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.5</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
   </PawnKindDef>
 
   <!-- 军事层公共基线：战斗单位、非领袖、制式品质 -->
@@ -114,16 +115,17 @@
         <requiredTag>Rukaya_PowerArmor</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>2.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
   </PawnKindDef>
 
   <!-- ==================== 民兵（Militia）· T1 ==================== -->
@@ -161,16 +163,6 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
-      <li>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFiltersOverride>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -217,16 +209,6 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
-      <li>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFiltersOverride>
     <skills>
       <li>
         <skill>Melee</skill>
@@ -273,16 +255,6 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
-      <li>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFiltersOverride>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -330,16 +302,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -389,16 +362,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -444,16 +418,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -499,16 +474,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -555,16 +531,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -615,16 +592,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Melee</skill>
@@ -679,16 +657,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Construction</skill>
@@ -743,16 +722,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -792,16 +772,17 @@
         <requiredTag>Rukaya_Dress_Service</requiredTag>
       </li>
     </specificApparelRequirements>
-    <backstoryFiltersOverride>
+    <backstoryFilters>
       <li>
+        <commonality>1.0</commonality>
         <categoriesChildhood>
           <li>Rukaya_ChildGeneral</li>
         </categoriesChildhood>
         <categoriesAdulthood>
-          <li>Rukaya_AdultGeneral</li>
+          <li>Rukaya_AdultMilitary</li>
         </categoriesAdulthood>
       </li>
-    </backstoryFiltersOverride>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -821,6 +802,27 @@
     <!-- 中文：卢卡娅政委 -->
     <combatPower>140</combatPower>
     <factionLeader>true</factionLeader>
+    <backstoryFiltersOverride>
+      <li>
+        <commonality>1.5</commonality>
+        <categoriesChildhood>
+          <li>Rukaya_ChildAlliance</li>
+          <li>Rukaya_ChildGeneral</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultMilitary</li>
+        </categoriesAdulthood>
+      </li>
+      <li>
+        <commonality>1.0</commonality>
+        <categoriesChildhood>
+          <li>Rukaya_ChildAlliance</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultAlliance</li>
+        </categoriesAdulthood>
+      </li>
+    </backstoryFiltersOverride>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -847,6 +849,27 @@
     <!-- 中文：卢卡娅司令官 -->
     <combatPower>160</combatPower>
     <factionLeader>true</factionLeader>
+    <backstoryFiltersOverride>
+      <li>
+        <commonality>1.5</commonality>
+        <categoriesChildhood>
+          <li>Rukaya_ChildBrokenStar</li>
+          <li>Rukaya_ChildGeneral</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultMilitary</li>
+        </categoriesAdulthood>
+      </li>
+      <li>
+        <commonality>1.0</commonality>
+        <categoriesChildhood>
+          <li>Rukaya_ChildBrokenStar</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultBrokenStar</li>
+        </categoriesAdulthood>
+      </li>
+    </backstoryFiltersOverride>
     <skills>
       <li>
         <skill>Shooting</skill>

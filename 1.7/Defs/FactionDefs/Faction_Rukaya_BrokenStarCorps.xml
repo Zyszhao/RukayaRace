@@ -23,6 +23,26 @@
     <disallowedMemes MayRequire="Ludeon.RimWorld.Ideology">
       <li MayRequire="Ludeon.RimWorld.Ideology">Cannibal</li>
     </disallowedMemes>
+    <backstoryFilters Inherit="False">
+      <li>
+        <commonality>1.4</commonality>
+        <categoriesChildhood>
+          <li>Rukaya_ChildBrokenStar</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultBrokenStar</li>
+        </categoriesAdulthood>
+      </li>
+      <li>
+        <commonality>0.8</commonality>
+        <categoriesChildhood>
+          <li>Rukaya_ChildGeneral</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultGeneral</li>
+        </categoriesAdulthood>
+      </li>
+    </backstoryFilters>
     <naturalEnemy>true</naturalEnemy>
     <permanentEnemy>false</permanentEnemy>
     <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>

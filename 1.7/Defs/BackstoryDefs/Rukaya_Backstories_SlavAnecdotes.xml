@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <BackstoryDef>
+    <defName>Rukaya_RubberDuelVeteran</defName>
+    <identifier>Rukaya_RubberDuelVeteran</identifier>
+    <slot>Adulthood</slot>
+    <title>rubber-round duelist</title>
+    <!-- 中文翻译：橡皮弹对射手 -->
+    <titleFemale>rubber-round duelist</titleFemale>
+    <!-- 中文翻译：橡皮弹对射手 -->
+    <titleShort>duelist</titleShort>
+    <!-- 中文：对射手 -->
+    <titleShortFemale>duelist</titleShortFemale>
+    <!-- 中文翻译：对射手 -->
+    <description>[PAWN_nameDef] spent winter garrison nights trading reduced-charge rubber pistol rounds with fellow guards, wagering a week of breakfast rations and fig wine on who would flinch first. [PAWN_pronoun] rarely paid for [PAWN_possessive] own drinks, though [PAWN_possessive] uniform jacket was always covered in bruises.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾在冬季驻防的夜里和同袍用减装药橡皮弹手枪互射，赌谁先喊疼，输家包揽对方一周的早饭口粮和无花果酒。她很少自己掏钱买酒，代价是军服外套下面常年带着淤青。 -->
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Social>2</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_DropFireGambler</defName>
+    <identifier>Rukaya_DropFireGambler</identifier>
+    <slot>Adulthood</slot>
+    <title>armory gambler</title>
+    <!-- 中文翻译：军械赌徒 -->
+    <titleFemale>armory gambler</titleFemale>
+    <!-- 中文翻译：军械赌徒 -->
+    <titleShort>gambler</titleShort>
+    <!-- 中文：赌徒 -->
+    <titleShortFemale>gambler</titleShortFemale>
+    <!-- 中文翻译：赌徒 -->
+    <description>While sorting worn-out surplus pistols for the alliance armory, [PAWN_nameDef] invented a game of loading reduced-charge rubber rounds and dropping the guns on concrete to bet how many bounces it took to discharge. The quartermaster confiscated the prize pool, but [PAWN_pronoun] developed an uncanny feel for faulty sears.</description>
+    <!-- 中文翻译：在同盟军械库清点翻修过多手的淘汰手枪时，[PAWN_nameDef]发明了一种赌局：装上减装药橡皮弹往水泥地上摔，猜摔几下会走火。军需官没收了赌注，但她从此对阻铁磨损的毛病一摸一个准。 -->
+    <skillGains>
+      <Crafting>3</Crafting>
+      <Shooting>1</Shooting>
+      <Intellectual>-1</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultAlliance</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BlankShellDriver</defName>
+    <identifier>Rukaya_BlankShellDriver</identifier>
+    <slot>Adulthood</slot>
+    <title>armored range driver</title>
+    <!-- 中文翻译：装甲驱兽手 -->
+    <titleFemale>armored range driver</titleFemale>
+    <!-- 中文翻译：装甲驱兽手 -->
+    <titleShort>driver</titleShort>
+    <!-- 中文：车手 -->
+    <titleShortFemale>driver</titleShortFemale>
+    <!-- 中文翻译：车手 -->
+    <description>Assigned to keep an old tracked hull running at a remote outpost, [PAWN_nameDef] once fired blank shells to chase bears out of the ration dump—and later drove the same vehicle straight into a drainage ditch while trying to ram a wild boar. [PAWN_pronoun] became skilled at field recovery mostly from pulling [PAWN_objective]self out of trouble.</description>
+    <!-- 中文翻译：[PAWN_nameDef]曾在偏远哨站负责维护一辆老式履带装甲车，既用空包弹轰走过翻粮堆的大熊，也在试图撞飞一头野猪时一头栽进排水沟。她后来练出一手精湛的野外抢修本事，多半是给自己擦屁股练出来的。 -->
+    <skillGains>
+      <Crafting>3</Crafting>
+      <Construction>2</Construction>
+      <Animals>-2</Animals>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultGeneral</li>
+      <li>Rukaya_AdultMilitary</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_DrunkOldGuard</defName>
+    <identifier>Rukaya_DrunkOldGuard</identifier>
+    <slot>Adulthood</slot>
+    <title>tipsy nostalgist</title>
+    <!-- 中文翻译：醉酒怀旧者 -->
+    <titleFemale>tipsy nostalgist</titleFemale>
+    <!-- 中文翻译：醉酒怀旧者 -->
+    <titleShort>nostalgist</titleShort>
+    <!-- 中文：怀旧者 -->
+    <titleShortFemale>nostalgist</titleShortFemale>
+    <!-- 中文翻译：怀旧者 -->
+    <description>Sober, [PAWN_nameDef] was a polite and disciplined clerk of the Drifter Alliance. After two bottles of fig wine, however, [PAWN_pronoun] would pick fistfights with roadside trees and knock on barracks doors at midnight demanding directions to the old empire's security bureau.</description>
+    <!-- 中文翻译：清醒时的[PAWN_nameDef]是漂泊者同盟里彬彬有礼、严守纪律的文书。可只要灌下两瓶无花果酒，她就会去和路边的大树干架，还在半夜挨个敲营房门，一本正经地打听旧帝国安全局搬去哪儿了。 -->
+    <skillGains>
+      <Melee>3</Melee>
+      <Intellectual>1</Intellectual>
+      <Social>-1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultAlliance</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_BlastAngler</defName>
+    <identifier>Rukaya_BlastAngler</identifier>
+    <slot>Adulthood</slot>
+    <title>explosive angler</title>
+    <!-- 中文翻译：爆破渔夫 -->
+    <titleFemale>explosive angler</titleFemale>
+    <!-- 中文翻译：爆破渔夫 -->
+    <titleShort>angler</titleShort>
+    <!-- 中文：渔夫 -->
+    <titleShortFemale>angler</titleShortFemale>
+    <!-- 中文翻译：渔夫 -->
+    <description>[PAWN_nameDef] went to the river hoping fishing would calm [PAWN_possessive] nerves after patrol duty. When an entire afternoon passed without a bite, [PAWN_pronoun] lost patience and tossed a demolition charge into the bend, earning the camp a week of scorched fish stew and [PAWN_objective]self three days of confinement.</description>
+    <!-- 中文翻译：[PAWN_nameDef]原本想在巡逻休假时靠钓鱼平复心绪。苦等一下午颗粒无收后，她彻底急了眼，直接把工兵炸药丢进河湾——结果全营连喝了一周焦味鱼汤，她自己领了三天禁闭。 -->
+    <skillGains>
+      <Mining>3</Mining>
+      <Cooking>2</Cooking>
+      <Plants>-1</Plants>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultGeneral</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_ScrapGunHunter</defName>
+    <identifier>Rukaya_ScrapGunHunter</identifier>
+    <slot>Adulthood</slot>
+    <title>scrap-gun hunter</title>
+    <!-- 中文翻译：土枪猎手 -->
+    <titleFemale>scrap-gun hunter</titleFemale>
+    <!-- 中文翻译：土枪猎手 -->
+    <titleShort>hunter</titleShort>
+    <!-- 中文：猎手 -->
+    <titleShortFemale>hunter</titleShortFemale>
+    <!-- 中文翻译：猎手 -->
+    <description>[PAWN_nameDef] cobbled together a crude hunting rifle from scrap pipes and took it into the woods. The breech jammed on the first shot and a bear chased [PAWN_objective] up a pine tree, where [PAWN_pronoun] promptly swung the heavy iron contraption like a club and won the fight anyway.</description>
+    <!-- 中文翻译：[PAWN_nameDef]用废铁管和拆下来的零件手搓了一把土制猎枪进林子打猎。第一枪就卡了壳，大熊顺势把她撵上了松树——可她反手抡起沉甸甸的废铁枪身当棍子砸，硬是把熊反杀了。 -->
+    <skillGains>
+      <Melee>3</Melee>
+      <Crafting>2</Crafting>
+      <Shooting>-1</Shooting>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_AdultGeneral</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>Rukaya_SledDogVictim</defName>
+    <identifier>Rukaya_SledDogVictim</identifier>
+    <slot>Childhood</slot>
+    <title>frost-post runner</title>
+    <!-- 中文翻译：寒站传令童 -->
+    <titleFemale>frost-post runner</titleFemale>
+    <!-- 中文翻译：寒站传令童 -->
+    <titleShort>runner</titleShort>
+    <!-- 中文：传令童 -->
+    <titleShortFemale>runner</titleShortFemale>
+    <!-- 中文翻译：传令童 -->
+    <description>Growing up at a snowbound relay post, [PAWN_nameDef] once snuck a mug of warm fig wine before stepping onto the supply lane and was knocked out cold by a full team of sled dogs. The dogs calmly dragged [PAWN_objective] to the infirmary door, and [PAWN_pronoun] never underestimated working animals again.</description>
+    <!-- 中文翻译：[PAWN_nameDef]在终年积雪的中继哨站长大，有一次偷喝了一杯温过的无花果酒就晃晃悠悠走上补给道，当场被满编的雪橇犬队迎面创晕过去。犬群淡定地把她拖到了医务室门口，从此她再也不敢轻视任何役用动物。 -->
+    <skillGains>
+      <Animals>2</Animals>
+      <Medicine>1</Medicine>
+    </skillGains>
+    <spawnCategories>
+      <li>Rukaya_ChildGeneral</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+</Defs>

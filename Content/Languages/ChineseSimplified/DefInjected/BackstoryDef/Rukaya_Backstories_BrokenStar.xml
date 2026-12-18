@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rukaya_BS_WarlordErrandKid.title>军阀营地杂役</Rukaya_BS_WarlordErrandKid.title>
+  <Rukaya_BS_WarlordErrandKid.titleFemale>军阀营地杂役</Rukaya_BS_WarlordErrandKid.titleFemale>
+  <Rukaya_BS_WarlordErrandKid.titleShort>营地杂役</Rukaya_BS_WarlordErrandKid.titleShort>
+  <Rukaya_BS_WarlordErrandKid.titleShortFemale>营地杂役</Rukaya_BS_WarlordErrandKid.titleShortFemale>
+  <Rukaya_BS_WarlordErrandKid.description>[PAWN_nameDef]在残星军阀的营地里扛着弹药箱、擦洗枪机长大。她还没长到成年身高就学会了拆解卡壳的机匣，常靠替军械员分拣弹壳换取额外的口粮。</Rukaya_BS_WarlordErrandKid.description>
+
+  <Rukaya_BS_TollGateRunner.title>关卡跑腿童</Rukaya_BS_TollGateRunner.title>
+  <Rukaya_BS_TollGateRunner.titleFemale>关卡跑腿童</Rukaya_BS_TollGateRunner.titleFemale>
+  <Rukaya_BS_TollGateRunner.titleShort>关卡跑腿</Rukaya_BS_TollGateRunner.titleShort>
+  <Rukaya_BS_TollGateRunner.titleShortFemale>关卡跑腿</Rukaya_BS_TollGateRunner.titleShortFemale>
+  <Rukaya_BS_TollGateRunner.description>[PAWN_nameDef]在残星寡头把控的商路关卡里负责递送货单与通行牌。看着来往车队为过路征税讨价还价，她早早学会了打量旅人的家底，并面不改色地报出高价。</Rukaya_BS_TollGateRunner.description>
+
+  <Rukaya_BS_TunnelListener.title>坑道听音童</Rukaya_BS_TunnelListener.title>
+  <Rukaya_BS_TunnelListener.titleFemale>坑道听音童</Rukaya_BS_TunnelListener.titleFemale>
+  <Rukaya_BS_TunnelListener.titleShort>听音童</Rukaya_BS_TunnelListener.titleShort>
+  <Rukaya_BS_TunnelListener.titleShortFemale>听音童</Rukaya_BS_TunnelListener.titleShortFemale>
+  <Rukaya_BS_TunnelListener.description>[PAWN_nameDef]跟着残星兵团的掘进队钻进漆黑的坑道，只凭弹舌后的回声判断岩顶裂隙与深处动静。她在狭窄矿井里练就了利落的身手，书本却没翻过几页。</Rukaya_BS_TunnelListener.description>
+
+  <Rukaya_BS_TrapNetTender.title>捕虫网看护童</Rukaya_BS_TrapNetTender.title>
+  <Rukaya_BS_TrapNetTender.titleFemale>捕虫网看护童</Rukaya_BS_TrapNetTender.titleFemale>
+  <Rukaya_BS_TrapNetTender.titleShort>看网童</Rukaya_BS_TrapNetTender.titleShort>
+  <Rukaya_BS_TrapNetTender.titleShortFemale>看网童</Rukaya_BS_TrapNetTender.titleShortFemale>
+  <Rukaya_BS_TrapNetTender.description>每天黄昏，[PAWN_nameDef]都会沿着残星营地外围清空捕虫网，把虫肉和粘稠的虫胶分拣进营桶。她学会了赶走偷食的野兽，也摸熟了怎么把虫肉烤得不腥不柴。</Rukaya_BS_TrapNetTender.description>
+
+  <Rukaya_BS_SalvageYardKid.title>废场拆解童</Rukaya_BS_SalvageYardKid.title>
+  <Rukaya_BS_SalvageYardKid.titleFemale>废场拆解童</Rukaya_BS_SalvageYardKid.titleFemale>
+  <Rukaya_BS_SalvageYardKid.titleShort>拆解童</Rukaya_BS_SalvageYardKid.titleShort>
+  <Rukaya_BS_SalvageYardKid.titleShortFemale>拆解童</Rukaya_BS_SalvageYardKid.titleShortFemale>
+  <Rukaya_BS_SalvageYardKid.description>[PAWN_nameDef]整个童年都在兵团的战利品堆场里度过，负责敲下报废机械底盘与缴获护甲上还算完好的伺服机构和衬板。她练出了一双在煤灰与铁锈里挑出好零件的眼睛。</Rukaya_BS_SalvageYardKid.description>
+
+  <Rukaya_BS_AirstripKid.title>机坪驱鸟童</Rukaya_BS_AirstripKid.title>
+  <Rukaya_BS_AirstripKid.titleFemale>机坪驱鸟童</Rukaya_BS_AirstripKid.titleFemale>
+  <Rukaya_BS_AirstripKid.titleShort>机坪童</Rukaya_BS_AirstripKid.titleShort>
+  <Rukaya_BS_AirstripKid.titleShortFemale>机坪童</Rukaya_BS_AirstripKid.titleShortFemale>
+  <Rukaya_BS_AirstripKid.description>[PAWN_nameDef]在残星兵团的简易碎石跑道旁长大，战机起飞前负责清走碎石、鸣枪驱赶闯入跑道的野兽，起降间隙还要帮地勤填平压塌的车辙。</Rukaya_BS_AirstripKid.description>
+
+  <Rukaya_BS_ColdVaultWatcher.title>暗仓守夜童</Rukaya_BS_ColdVaultWatcher.title>
+  <Rukaya_BS_ColdVaultWatcher.titleFemale>暗仓守夜童</Rukaya_BS_ColdVaultWatcher.titleFemale>
+  <Rukaya_BS_ColdVaultWatcher.titleShort>暗仓童</Rukaya_BS_ColdVaultWatcher.titleShort>
+  <Rukaya_BS_ColdVaultWatcher.titleShortFemale>暗仓童</Rukaya_BS_ColdVaultWatcher.titleShortFemale>
+  <Rukaya_BS_ColdVaultWatcher.description>[PAWN_nameDef]在残星堡垒的避光暗仓里看管冷链血原包和急救敷料，趁着白天守军休整时轮换库存。长期在阴冷暗处独处让她养成了严谨的看护习惯，却不太懂得和热闹人群打交道。</Rukaya_BS_ColdVaultWatcher.description>
+
+  <Rukaya_BS_OldRegimentBugler.title>旧番号号手</Rukaya_BS_OldRegimentBugler.title>
+  <Rukaya_BS_OldRegimentBugler.titleFemale>旧番号号手</Rukaya_BS_OldRegimentBugler.titleFemale>
+  <Rukaya_BS_OldRegimentBugler.titleShort>小号手</Rukaya_BS_OldRegimentBugler.titleShort>
+  <Rukaya_BS_OldRegimentBugler.titleShortFemale>小号手</Rukaya_BS_OldRegimentBugler.titleShortFemale>
+  <Rukaya_BS_OldRegimentBugler.description>[PAWN_nameDef]跟着残星兵团的老兵背熟了那些残缺的旧师团番号，每日在营地里吹响集结铜号。操练之余，老兵们还会教她几手格挡与短刀防身，好让最小的传令兵不至于在营地争斗里吃亏。</Rukaya_BS_OldRegimentBugler.description>
+
+  <Rukaya_BS_SmugglerHoldKid.title>走私船舱童</Rukaya_BS_SmugglerHoldKid.title>
+  <Rukaya_BS_SmugglerHoldKid.titleFemale>走私船舱童</Rukaya_BS_SmugglerHoldKid.titleFemale>
+  <Rukaya_BS_SmugglerHoldKid.titleShort>舱底童</Rukaya_BS_SmugglerHoldKid.titleShort>
+  <Rukaya_BS_SmugglerHoldKid.titleShortFemale>舱底童</Rukaya_BS_SmugglerHoldKid.titleShortFemale>
+  <Rukaya_BS_SmugglerHoldKid.description>[PAWN_nameDef]曾躲在寡头货运车厢的夹层里，趁着盘查间隙默记封装活性物质铅罐的数目。她借此练出了飞快的心算能力，也学会了在外人面前什么时候必须彻底闭嘴。</Rukaya_BS_SmugglerHoldKid.description>
+
+  <Rukaya_BS_SlagSmelterKid.title>矿渣冶炼童</Rukaya_BS_SlagSmelterKid.title>
+  <Rukaya_BS_SlagSmelterKid.titleFemale>矿渣冶炼童</Rukaya_BS_SlagSmelterKid.titleFemale>
+  <Rukaya_BS_SlagSmelterKid.titleShort>炼炉童</Rukaya_BS_SlagSmelterKid.titleShort>
+  <Rukaya_BS_SlagSmelterKid.titleShortFemale>炼炉童</Rukaya_BS_SlagSmelterKid.titleShortFemale>
+  <Rukaya_BS_SlagSmelterKid.description>[PAWN_nameDef]在残星兵团的野战炼炉旁拉风箱、筛矿渣，把废铁和粗矿熔成枪管毛坯。终日在煤灰与炉渣里打转练出了一身力气，庄稼长什么样她却几乎没见过。</Rukaya_BS_SlagSmelterKid.description>
+
+  <Rukaya_BS_LevyCollector.title>残星征税官</Rukaya_BS_LevyCollector.title>
+  <Rukaya_BS_LevyCollector.titleFemale>残星征税官</Rukaya_BS_LevyCollector.titleFemale>
+  <Rukaya_BS_LevyCollector.titleShort>征税官</Rukaya_BS_LevyCollector.titleShort>
+  <Rukaya_BS_LevyCollector.titleShortFemale>征税官</Rukaya_BS_LevyCollector.titleShortFemale>
+  <Rukaya_BS_LevyCollector.description>[PAWN_nameDef]曾随残星兵团的武装车队巡行，向沿线聚居地摊派粮食、钢铁与活性物质配额。她习惯用不容置疑的口吻搭配挂在胸前的步枪谈条件——只要账本合得上，双方都省得开火。</Rukaya_BS_LevyCollector.description>
+
+  <Rukaya_BS_OligarchEnforcer.title>寡头护航打手</Rukaya_BS_OligarchEnforcer.title>
+  <Rukaya_BS_OligarchEnforcer.titleFemale>寡头护航打手</Rukaya_BS_OligarchEnforcer.titleFemale>
+  <Rukaya_BS_OligarchEnforcer.titleShort>护航打手</Rukaya_BS_OligarchEnforcer.titleShort>
+  <Rukaya_BS_OligarchEnforcer.titleShortFemale>护航打手</Rukaya_BS_OligarchEnforcer.titleShortFemale>
+  <Rukaya_BS_OligarchEnforcer.description>[PAWN_nameDef]受雇于把控物资通路的残星寡头，专门清理闯卡走私客和抢路的同行。只要路上的交涉谈崩，她便拎着重型短刀与短管枪贴脸冲上去清场。</Rukaya_BS_OligarchEnforcer.description>
+
+  <Rukaya_BS_RemnantArmorer.title>旧番号整备兵</Rukaya_BS_RemnantArmorer.title>
+  <Rukaya_BS_RemnantArmorer.titleFemale>旧番号整备兵</Rukaya_BS_RemnantArmorer.titleFemale>
+  <Rukaya_BS_RemnantArmorer.titleShort>整备兵</Rukaya_BS_RemnantArmorer.titleShort>
+  <Rukaya_BS_RemnantArmorer.titleShortFemale>整备兵</Rukaya_BS_RemnantArmorer.titleShortFemale>
+  <Rukaya_BS_RemnantArmorer.description>[PAWN_nameDef]在残星兵团一支沿用旧番号的拼凑步兵连里担任整备兵。尽管连里的枪械来自七拼八凑的库存与缴获，她仍坚持逐支校零并打磨机件，把杂牌军械收拾得像制式装备一样可靠。</Rukaya_BS_RemnantArmorer.description>
+
+  <Rukaya_BS_CavernBreacher.title>洞穴破门手</Rukaya_BS_CavernBreacher.title>
+  <Rukaya_BS_CavernBreacher.titleFemale>洞穴破门手</Rukaya_BS_CavernBreacher.titleFemale>
+  <Rukaya_BS_CavernBreacher.titleShort>破门手</Rukaya_BS_CavernBreacher.titleShort>
+  <Rukaya_BS_CavernBreacher.titleShortFemale>破门手</Rukaya_BS_CavernBreacher.titleShortFemale>
+  <Rukaya_BS_CavernBreacher.description>[PAWN_nameDef]曾带领残星兵团突击队强攻漆黑矿洞与地下掩体，靠敏锐的回声定位摸清拐角后的敌情，再抡起破门镐凿开封门。地下搏杀的经历让她近战凶悍，却极没耐心应付文书工作。</Rukaya_BS_CavernBreacher.description>
+
+  <Rukaya_BS_HemogenRaider.title>血原突击斥候</Rukaya_BS_HemogenRaider.title>
+  <Rukaya_BS_HemogenRaider.titleFemale>血原突击斥候</Rukaya_BS_HemogenRaider.titleFemale>
+  <Rukaya_BS_HemogenRaider.titleShort>暗夜斥候</Rukaya_BS_HemogenRaider.titleShort>
+  <Rukaya_BS_HemogenRaider.titleShortFemale>暗夜斥候</Rukaya_BS_HemogenRaider.titleShortFemale>
+  <Rukaya_BS_HemogenRaider.description>作为残星兵团突击队里极少数血原化卢卡娅，[PAWN_nameDef]只在日落之后出动，借夜色潜行突袭，并在黑夜里迅速替同伴凝血止伤，天亮前便撤回暗仓补血。日照下的农活与她向来无缘。</Rukaya_BS_HemogenRaider.description>
+
+  <Rukaya_BS_BreachSapper.title>劫掠工兵</Rukaya_BS_BreachSapper.title>
+  <Rukaya_BS_BreachSapper.titleFemale>劫掠工兵</Rukaya_BS_BreachSapper.titleFemale>
+  <Rukaya_BS_BreachSapper.titleShort>劫掠工兵</Rukaya_BS_BreachSapper.titleShort>
+  <Rukaya_BS_BreachSapper.titleShortFemale>劫掠工兵</Rukaya_BS_BreachSapper.titleShortFemale>
+  <Rukaya_BS_BreachSapper.description>[PAWN_nameDef]在残星兵团的爆破工兵队服役，专门针对拒不纳贡的据点掘进掩体、用定向装药炸塌外墙。袭击陷入僵局时，她一眼就能挑出哪根承重墙柱一敲就会整片垮塌。</Rukaya_BS_BreachSapper.description>
+
+  <Rukaya_BS_SpoilsStripper.title>战利品拆解匠</Rukaya_BS_SpoilsStripper.title>
+  <Rukaya_BS_SpoilsStripper.titleFemale>战利品拆解匠</Rukaya_BS_SpoilsStripper.titleFemale>
+  <Rukaya_BS_SpoilsStripper.titleShort>拆解匠</Rukaya_BS_SpoilsStripper.titleShort>
+  <Rukaya_BS_SpoilsStripper.titleShortFemale>拆解匠</Rukaya_BS_SpoilsStripper.titleShortFemale>
+  <Rukaya_BS_SpoilsStripper.description>每次残星兵团劫掠归来，[PAWN_nameDef]都在拆解工位前坐镇，把缴获的步枪、残破护甲和打坏的机械体残骸拆成零件。下一次出兵前，她总能拿三堆废铁拼出两套能打响的装备。</Rukaya_BS_SpoilsStripper.description>
+
+  <Rukaya_BS_ActiveMatterBroker.title>黑市活性物质掮客</Rukaya_BS_ActiveMatterBroker.title>
+  <Rukaya_BS_ActiveMatterBroker.titleFemale>黑市活性物质掮客</Rukaya_BS_ActiveMatterBroker.titleFemale>
+  <Rukaya_BS_ActiveMatterBroker.titleShort>黑市掮客</Rukaya_BS_ActiveMatterBroker.titleShort>
+  <Rukaya_BS_ActiveMatterBroker.titleShortFemale>黑市掮客</Rukaya_BS_ActiveMatterBroker.titleShortFemale>
+  <Rukaya_BS_ActiveMatterBroker.description>[PAWN_nameDef]在残星武装头目与边缘黑市之间倒腾提炼不完全的活性物质和无编号弹药。摸清货色成色与各位军阀急需的缺口，让她在最危险的交易桌上也能全身而退。</Rukaya_BS_ActiveMatterBroker.description>
+
+  <Rukaya_BS_CorpsFighterPilot.title>兵团战机飞行员</Rukaya_BS_CorpsFighterPilot.title>
+  <Rukaya_BS_CorpsFighterPilot.titleFemale>兵团战机飞行员</Rukaya_BS_CorpsFighterPilot.titleFemale>
+  <Rukaya_BS_CorpsFighterPilot.titleShort>战机飞行员</Rukaya_BS_CorpsFighterPilot.titleShort>
+  <Rukaya_BS_CorpsFighterPilot.titleShortFemale>战机飞行员</Rukaya_BS_CorpsFighterPilot.titleShortFemale>
+  <Rukaya_BS_CorpsFighterPilot.description>[PAWN_nameDef]曾驾驶残星兵团拼装翻修的轻型战机，贴着山脊掠袭目标，替地面劫掠部队投下炸弹与火箭巢。驾驶靠拆东墙补西墙维持适航的飞机，把她逼出了精确到秒的航算本领。</Rukaya_BS_CorpsFighterPilot.description>
+
+  <Rukaya_BS_FieldAirMechanic.title>前线机务地勤</Rukaya_BS_FieldAirMechanic.title>
+  <Rukaya_BS_FieldAirMechanic.titleFemale>前线机务地勤</Rukaya_BS_FieldAirMechanic.titleFemale>
+  <Rukaya_BS_FieldAirMechanic.titleShort>机务地勤</Rukaya_BS_FieldAirMechanic.titleShort>
+  <Rukaya_BS_FieldAirMechanic.titleShortFemale>机务地勤</Rukaya_BS_FieldAirMechanic.titleShortFemale>
+  <Rukaya_BS_FieldAirMechanic.description>[PAWN_nameDef]常年在残星兵团泥泞的前线土跑道上抢修战机，趁着天亮前铆补防空炮留下的弹孔、平整机坪并挂装火箭巢。只要机身还能起飞，她绝不让跑道或零件耽误出击。</Rukaya_BS_FieldAirMechanic.description>
+
+  <Rukaya_BS_SAMOperator.title>防空阵地炮手</Rukaya_BS_SAMOperator.title>
+  <Rukaya_BS_SAMOperator.titleFemale>防空阵地炮手</Rukaya_BS_SAMOperator.titleFemale>
+  <Rukaya_BS_SAMOperator.titleShort>防空炮手</Rukaya_BS_SAMOperator.titleShort>
+  <Rukaya_BS_SAMOperator.titleShortFemale>防空炮手</Rukaya_BS_SAMOperator.titleShortFemale>
+  <Rukaya_BS_SAMOperator.description>[PAWN_nameDef]曾值守残星据点的地对空导弹发射架，在老旧雷达屏幕上紧盯来袭空投仓与敌机轨迹。她熟知如何判断拦截弹道、在高压下补弹，并稳住手指直到目标飞进必杀区。</Rukaya_BS_SAMOperator.description>
+
+  <Rukaya_BS_ChassisMechanic.title>机械底盘整备师</Rukaya_BS_ChassisMechanic.title>
+  <Rukaya_BS_ChassisMechanic.titleFemale>机械底盘整备师</Rukaya_BS_ChassisMechanic.titleFemale>
+  <Rukaya_BS_ChassisMechanic.titleShort>底盘技师</Rukaya_BS_ChassisMechanic.titleShort>
+  <Rukaya_BS_ChassisMechanic.titleShortFemale>底盘技师</Rukaya_BS_ChassisMechanic.titleShortFemale>
+  <Rukaya_BS_ChassisMechanic.description>[PAWN_nameDef]负责维护残星武装用来正面强攻的激光与机炮机械体底盘。相比起和活人同袍周旋，她对控制继电器和活性物质冷却回路的脾气摸得透彻得多。</Rukaya_BS_ChassisMechanic.description>
+
+  <Rukaya_BS_CoreMemoryCracker.title>磁芯破解员</Rukaya_BS_CoreMemoryCracker.title>
+  <Rukaya_BS_CoreMemoryCracker.titleFemale>磁芯破解员</Rukaya_BS_CoreMemoryCracker.titleFemale>
+  <Rukaya_BS_CoreMemoryCracker.titleShort>磁芯破解员</Rukaya_BS_CoreMemoryCracker.titleShort>
+  <Rukaya_BS_CoreMemoryCracker.titleShortFemale>磁芯破解员</Rukaya_BS_CoreMemoryCracker.titleShortFemale>
+  <Rukaya_BS_CoreMemoryCracker.description>[PAWN_nameDef]专门从废弃导弹阵地和遭劫商队里搜罗旧时代的磁芯存储器，拼凑简易读卡架抢救军工图纸，赶在脆弱的磁芯烧毁前榨出技术记录。在她眼里，一座落灰的资料库远比一车白银值钱。</Rukaya_BS_CoreMemoryCracker.description>
+
+  <Rukaya_BS_InsectTrapper.title>捕虫场主</Rukaya_BS_InsectTrapper.title>
+  <Rukaya_BS_InsectTrapper.titleFemale>捕虫场主</Rukaya_BS_InsectTrapper.titleFemale>
+  <Rukaya_BS_InsectTrapper.titleShort>捕虫场主</Rukaya_BS_InsectTrapper.titleShort>
+  <Rukaya_BS_InsectTrapper.titleShortFemale>捕虫场主</Rukaya_BS_InsectTrapper.titleShortFemale>
+  <Rukaya_BS_InsectTrapper.description>为了养活残星兵团里占大多数的虫蝠种战士，[PAWN_nameDef]在营地外圈布下成排捕虫网并搭设诱虫器。她把源源不断收获的虫肉与虫胶烹制成重味炖菜，让整支坑道部队在漫长围困中不缺口粮。</Rukaya_BS_InsectTrapper.description>
+
+  <Rukaya_BS_BloodBankMedic.title>血库冷链医官</Rukaya_BS_BloodBankMedic.title>
+  <Rukaya_BS_BloodBankMedic.titleFemale>血库冷链医官</Rukaya_BS_BloodBankMedic.titleFemale>
+  <Rukaya_BS_BloodBankMedic.titleShort>冷链医官</Rukaya_BS_BloodBankMedic.titleShort>
+  <Rukaya_BS_BloodBankMedic.titleShortFemale>冷链医官</Rukaya_BS_BloodBankMedic.titleShortFemale>
+  <Rukaya_BS_BloodBankMedic.description>[PAWN_nameDef]管理着残星兵团的战伤急救台与血原包冷库，一边抢救劫掠归来的伤兵，一边精打细算地配给血蝠种突击队员的血原库存。多年的战地检伤让她冷静麻木，对血肉模糊的场面早已司空见惯。</Rukaya_BS_BloodBankMedic.description>
+
+  <Rukaya_BS_AllianceDefector.title>叛离同盟的巡防员</Rukaya_BS_AllianceDefector.title>
+  <Rukaya_BS_AllianceDefector.titleFemale>叛离同盟的巡防员</Rukaya_BS_AllianceDefector.titleFemale>
+  <Rukaya_BS_AllianceDefector.titleShort>叛离巡防员</Rukaya_BS_AllianceDefector.titleShort>
+  <Rukaya_BS_AllianceDefector.titleShortFemale>叛离巡防员</Rukaya_BS_AllianceDefector.titleShortFemale>
+  <Rukaya_BS_AllianceDefector.description>[PAWN_nameDef]曾是漂泊者同盟的边防巡逻队骨干，却因不满高层处处忍让的指令，带着半个班的制式武器投奔了残星兵团。她打起仗来毫不手软，最反感穿戴体面的文官说教。</Rukaya_BS_AllianceDefector.description>
+
+  <Rukaya_BS_CorpsStaffPlanner.title>兵团前线参谋</Rukaya_BS_CorpsStaffPlanner.title>
+  <Rukaya_BS_CorpsStaffPlanner.titleFemale>兵团前线参谋</Rukaya_BS_CorpsStaffPlanner.titleFemale>
+  <Rukaya_BS_CorpsStaffPlanner.titleShort>前线参谋</Rukaya_BS_CorpsStaffPlanner.titleShort>
+  <Rukaya_BS_CorpsStaffPlanner.titleShortFemale>前线参谋</Rukaya_BS_CorpsStaffPlanner.titleShortFemale>
+  <Rukaya_BS_CorpsStaffPlanner.description>[PAWN_nameDef]替残星司令官核算弹药损耗与预期缴获，既拟定袭扰计划，也起草停战赔款条款。只要账面算得过来才主张开火，算不过来时她也能靠谈判让对手掏钱买平安。</Rukaya_BS_CorpsStaffPlanner.description>
+
+  <Rukaya_BS_PowerArmorReaper.title>动力甲收割者</Rukaya_BS_PowerArmorReaper.title>
+  <Rukaya_BS_PowerArmorReaper.titleFemale>动力甲收割者</Rukaya_BS_PowerArmorReaper.titleFemale>
+  <Rukaya_BS_PowerArmorReaper.titleShort>收割者</Rukaya_BS_PowerArmorReaper.titleShort>
+  <Rukaya_BS_PowerArmorReaper.titleShortFemale>收割者</Rukaya_BS_PowerArmorReaper.titleShortFemale>
+  <Rukaya_BS_PowerArmorReaper.description>[PAWN_nameDef]穿着从多处战场残骸拼凑起来的动力装甲，是残星兵团特战分队冲在最前线的突击手。简报之外她极少开口，习惯用激光点射和近战斩击解决所有争执。</Rukaya_BS_PowerArmorReaper.description>
+
+  <Rukaya_BS_PitOverseer.title>矿道监工</Rukaya_BS_PitOverseer.title>
+  <Rukaya_BS_PitOverseer.titleFemale>矿道监工</Rukaya_BS_PitOverseer.titleFemale>
+  <Rukaya_BS_PitOverseer.titleShort>矿道监工</Rukaya_BS_PitOverseer.titleShort>
+  <Rukaya_BS_PitOverseer.titleShortFemale>矿道监工</Rukaya_BS_PitOverseer.titleShortFemale>
+  <Rukaya_BS_PitOverseer.description>[PAWN_nameDef]在残星兵团的危险矿脉里督促矿工与俘虏抢挖钢铁，以凑足每周的军工指标。每当矿道进度慢下来，她就会一手拎镐、一手拿着记工板亲自下井。</Rukaya_BS_PitOverseer.description>
+
+  <Rukaya_BS_WarlordCampCook.title>军阀营地大厨</Rukaya_BS_WarlordCampCook.title>
+  <Rukaya_BS_WarlordCampCook.titleFemale>军阀营地大厨</Rukaya_BS_WarlordCampCook.titleFemale>
+  <Rukaya_BS_WarlordCampCook.titleShort>营地大厨</Rukaya_BS_WarlordCampCook.titleShort>
+  <Rukaya_BS_WarlordCampCook.titleShortFemale>营地大厨</Rukaya_BS_WarlordCampCook.titleShortFemale>
+  <Rukaya_BS_WarlordCampCook.description>[PAWN_nameDef]掌管着一支残星武装的大灶铁锅，把劫掠来的口粮、硬肉和捕虫网收获煮成热饭，保证出击前每人吃饱。曾有人试图偷拿她的存粮，很快便领教了她抡起砍肉刀的分量。</Rukaya_BS_WarlordCampCook.description>
+
+  <Rukaya_BS_RouteInformant.title>商路情报贩子</Rukaya_BS_RouteInformant.title>
+  <Rukaya_BS_RouteInformant.titleFemale>商路情报贩子</Rukaya_BS_RouteInformant.titleFemale>
+  <Rukaya_BS_RouteInformant.titleShort>情报贩子</Rukaya_BS_RouteInformant.titleShort>
+  <Rukaya_BS_RouteInformant.titleShortFemale>情报贩子</Rukaya_BS_RouteInformant.titleShortFemale>
+  <Rukaya_BS_RouteInformant.description>[PAWN_nameDef]常年混迹在中立驿站与边疆酒馆打听商队行期，把路线消息卖给出价最高的残星头目。大衣底下藏着的那把防身手枪，总能让后悔的买家保持礼貌。</Rukaya_BS_RouteInformant.description>
+
+  <Rukaya_BS_HullPainter.title>战地纹章画师</Rukaya_BS_HullPainter.title>
+  <Rukaya_BS_HullPainter.titleFemale>战地纹章画师</Rukaya_BS_HullPainter.titleFemale>
+  <Rukaya_BS_HullPainter.titleShort>纹章画师</Rukaya_BS_HullPainter.titleShort>
+  <Rukaya_BS_HullPainter.titleShortFemale>纹章画师</Rukaya_BS_HullPainter.titleShortFemale>
+  <Rukaya_BS_HullPainter.description>[PAWN_nameDef]替各支残星武装在装甲板、战机机鼻与旗帜上重新喷涂旧番号、战果标记和暗红警戒纹。她还自己研配耐晒耐磨的矿物漆，让每支队伍都有一套令外人望而生畏的徽记。</Rukaya_BS_HullPainter.description>
+
+</LanguageData>
