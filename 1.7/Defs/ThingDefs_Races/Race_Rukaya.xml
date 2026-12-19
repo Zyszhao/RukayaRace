@@ -103,32 +103,18 @@
           </headTypes>
 
           <headOffset>(0, 0)</headOffset>
-          <headOffsetDirectional><!-- 等待实测-->
+          <headOffsetDirectional><!-- 全局成年头型偏移；婴儿/儿童/青春期在各自 lifeStageAges 中显式归零，避免叠加 -->
             <north>
               <offset>(0, 0.02)</offset>
-              <bodyTypes MayRequire="Ludeon.RimWorld.Biotech">
-                <Child MayRequire="Ludeon.RimWorld.Biotech">(0,0)</Child>
-              </bodyTypes>
             </north>
             <south>
               <offset>(0, 0.02)</offset>
-              <bodyTypes MayRequire="Ludeon.RimWorld.Biotech">
-                <Child MayRequire="Ludeon.RimWorld.Biotech">(0,0)</Child>
-              </bodyTypes>
             </south>
             <east>
               <offset>(-0.1, 0.02)</offset>
-              <bodyTypes MayRequire="Ludeon.RimWorld.Biotech">
-                <Baby MayRequire="Ludeon.RimWorld.Biotech">(0.07,-0.01)</Baby>
-                <Child MayRequire="Ludeon.RimWorld.Biotech">(0.05,0.02)</Child>
-              </bodyTypes>
             </east>
             <west>
               <offset>(0.1, 0.02)</offset>
-              <bodyTypes MayRequire="Ludeon.RimWorld.Biotech">
-                <Baby MayRequire="Ludeon.RimWorld.Biotech">(-0.07,-0.04)</Baby>
-                <Child MayRequire="Ludeon.RimWorld.Biotech">(-0.05,0.02)</Child>
-              </bodyTypes>
             </west>
           </headOffsetDirectional>
           <customDrawSize>(1.0, 1.0)</customDrawSize>
@@ -857,33 +843,71 @@
         <li Class="AlienRace.LifeStageAgeAlien">
           <def>HumanlikeChild</def>
           <minAge>3</minAge>
-          <headOffset>(0.11,-0.01)</headOffset>
-          <headFemaleOffset>(0.11,-0.01)</headFemaleOffset>
+          <!-- 与成年体型保持一致的头身比与颈部对齐，并显式归零方向偏移，避免叠加全局成年偏移。 -->
+          <headOffset>(-0.04,0.048)</headOffset>
+          <headFemaleOffset>(-0.04,0.048)</headFemaleOffset>
+          <headOffsetDirectional>
+            <north><offset>(0,0)</offset></north>
+            <south><offset>(0,0)</offset></south>
+            <east><offset>(0,0)</offset></east>
+            <west><offset>(0,0)</offset></west>
+          </headOffsetDirectional>
+          <headFemaleOffsetDirectional>
+            <north><offset>(0,0)</offset></north>
+            <south><offset>(0,0)</offset></south>
+            <east><offset>(0,0)</offset></east>
+            <west><offset>(0,0)</offset></west>
+          </headFemaleOffsetDirectional>
           <customDrawSize>(0.85,0.85)</customDrawSize>
           <customPortraitDrawSize>(0.85,0.85)</customPortraitDrawSize>
-          <customHeadDrawSize>(0.6,0.6)</customHeadDrawSize>
-          <customPortraitHeadDrawSize>(0.6,0.6)</customPortraitHeadDrawSize>
+          <customHeadDrawSize>(0.85,0.85)</customHeadDrawSize>
+          <customPortraitHeadDrawSize>(0.85,0.85)</customPortraitHeadDrawSize>
         </li>
         <li Class="AlienRace.LifeStageAgeAlien" MayRequire="Ludeon.RimWorld.Biotech">
           <def>HumanlikePreTeenager</def>
           <minAge>8</minAge>
-          <headOffset>(0.04,-0.01)</headOffset>
-          <headFemaleOffset>(0.1,-0.01)</headFemaleOffset>
-          <!-- 延续儿童阶段的额外缩放；HAR 未填写时会回退全局值，不继承上一生命阶段。 -->
+          <!-- 延续儿童阶段的等比头身缩放，按青春前期 bodySizeFactor (0.58) 独立对齐颈部并归零方向偏移。 -->
+          <headOffset>(-0.04,-0.039)</headOffset>
+          <headFemaleOffset>(-0.04,-0.039)</headFemaleOffset>
+          <headOffsetDirectional>
+            <north><offset>(0,0)</offset></north>
+            <south><offset>(0,0)</offset></south>
+            <east><offset>(0,0)</offset></east>
+            <west><offset>(0,0)</offset></west>
+          </headOffsetDirectional>
+          <headFemaleOffsetDirectional>
+            <north><offset>(0,0)</offset></north>
+            <south><offset>(0,0)</offset></south>
+            <east><offset>(0,0)</offset></east>
+            <west><offset>(0,0)</offset></west>
+          </headFemaleOffsetDirectional>
           <customDrawSize>(0.85,0.85)</customDrawSize>
           <customPortraitDrawSize>(0.85,0.85)</customPortraitDrawSize>
-          <customHeadDrawSize>(0.6,0.6)</customHeadDrawSize>
-          <customPortraitHeadDrawSize>(0.6,0.6)</customPortraitHeadDrawSize>
+          <customHeadDrawSize>(0.85,0.85)</customHeadDrawSize>
+          <customPortraitHeadDrawSize>(0.85,0.85)</customPortraitHeadDrawSize>
         </li>
         <li Class="AlienRace.LifeStageAgeAlien">
           <def>HumanlikeTeenager</def>
           <minAge>13</minAge>
-          <headOffset>(0.0,0.0)</headOffset>
-          <headFemaleOffset>(0,0)</headFemaleOffset>
+          <!-- 与成年体型保持一致的头身比与颈部对齐，并显式归零方向偏移，避免东/西向水平偏移。 -->
+          <headOffset>(-0.1,0.022)</headOffset>
+          <headFemaleOffset>(-0.1,0.022)</headFemaleOffset>
+          <headOffsetDirectional>
+            <north><offset>(0,0)</offset></north>
+            <south><offset>(0,0)</offset></south>
+            <east><offset>(0,0)</offset></east>
+            <west><offset>(0,0)</offset></west>
+          </headOffsetDirectional>
+          <headFemaleOffsetDirectional>
+            <north><offset>(0,0)</offset></north>
+            <south><offset>(0,0)</offset></south>
+            <east><offset>(0,0)</offset></east>
+            <west><offset>(0,0)</offset></west>
+          </headFemaleOffsetDirectional>
           <customDrawSize>(0.9,0.9)</customDrawSize>
           <customPortraitDrawSize>(0.9,0.9)</customPortraitDrawSize>
-          <customHeadDrawSize>(0.64,0.64)</customHeadDrawSize>
-          <customPortraitHeadDrawSize>(0.64,0.64)</customPortraitHeadDrawSize>
+          <customHeadDrawSize>(0.9,0.9)</customHeadDrawSize>
+          <customPortraitHeadDrawSize>(0.9,0.9)</customPortraitHeadDrawSize>
         </li>
         <li Class="AlienRace.LifeStageAgeAlien">
           <def>HumanlikeAdult</def>

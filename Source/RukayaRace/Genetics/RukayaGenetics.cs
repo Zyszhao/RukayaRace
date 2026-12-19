@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
@@ -62,7 +63,9 @@ namespace RukayaRace.Genetics
                 return false;
             }
 
-            if (request.Faction?.def?.xenotypeSet != null && request.KindDef?.useFactionXenotypes != false)
+            if (request.Faction?.def?.xenotypeSet != null
+                && request.KindDef?.useFactionXenotypes != false
+                && HasRukayaXenotype(request.Faction.def.xenotypeSet))
                 return true;
 
             XenotypeSet fallbackSet = request.KindDef?.defaultFactionDef?.xenotypeSet;
@@ -80,6 +83,86 @@ namespace RukayaRace.Genetics
 
             __result = DefDatabase<XenotypeDef>.GetNamed(RukayaGenetics.XenotypeName);
             return false;
+        }
+
+        private static bool HasRukayaXenotype(XenotypeSet set)
+        {
+            for (int i = 0; i < set.Count; i++)
+            {
+                if (RukayaGenetics.IsRukayaXenotype(set[i].xenotype))
+                    return true;
+            }
+            return false;
+        }
+    }
+
+    // Prevents factionless or non-Rukaya-faction spawns from pulling foreign faction
+    // backstoryFilters (e.g. Kiiro or vanilla human) onto adult Rukaya pawns while
+    // preserving faction-specific backstory weighting across all Rukaya factions.
+    [HarmonyPatch(typeof(PawnBioAndNameGenerator), "GetBackstoryCategoryFiltersFor")]
+    public static class Patch_RukayaBackstoryFactionFilter
+    {
+        [HarmonyPrefix]
+        public static void Prefix(Pawn pawn, ref FactionDef faction)
+        {
+            if (!RukayaGenetics.IsRukaya(pawn) || pawn.DevelopmentalStage.Juvenile())
+                return;
+
+            if (IsRukayaBackstoryFaction(faction))
+                return;
+
+            FactionDef fallback = pawn.kindDef?.defaultFactionDef;
+            if (IsRukayaBackstoryFaction(fallback))
+            {
+                faction = fallback;
+                return;
+            }
+
+            faction = DefDatabase<FactionDef>.GetNamedSilentFail("Rukaya_PlayerFaction") ?? fallback ?? faction;
+        }
+
+        private static bool IsRukayaBackstoryFaction(FactionDef faction)
+        {
+            if (faction == null)
+                return false;
+
+            if (faction.defName == "Rukaya_PlayerFaction"
+                || faction.defName == "Rukaya_DrifterAlliance"
+                || faction.defName == "Rukaya_BrokenStarCorps")
+                return true;
+
+            if (faction.backstoryFilters.NullOrEmpty())
+                return false;
+
+            foreach (BackstoryCategoryFilter filter in faction.backstoryFilters)
+            {
+                if (filter == null)
+                    return false;
+
+                bool hasAny = false;
+                if (!AllRukayaCategories(filter.categories, ref hasAny)
+                    || !AllRukayaCategories(filter.categoriesChildhood, ref hasAny)
+                    || !AllRukayaCategories(filter.categoriesAdulthood, ref hasAny)
+                    || !hasAny)
+                    return false;
+            }
+
+            return true;
+        }
+
+        private static bool AllRukayaCategories(List<string> categories, ref bool hasAny)
+        {
+            if (categories.NullOrEmpty())
+                return true;
+
+            foreach (string category in categories)
+            {
+                hasAny = true;
+                if (string.IsNullOrEmpty(category) || !category.StartsWith("Rukaya_", StringComparison.Ordinal))
+                    return false;
+            }
+
+            return true;
         }
     }
 

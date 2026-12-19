@@ -62,17 +62,6 @@
       <li>Rukaya_FormalDress</li>
       <li>Rukaya_WideBrimHat</li>
     </apparelRequired>
-    <backstoryFilters>
-      <li>
-        <commonality>1.5</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
   </PawnKindDef>
 
   <!-- 军事层公共基线：战斗单位、非领袖、制式品质 -->
@@ -897,6 +886,17 @@
     <!-- 中文：卢卡娅军官 -->
     <combatPower>120</combatPower>
     <factionLeader>false</factionLeader>
+    <backstoryFilters>
+      <li>
+        <commonality>1.5</commonality>
+        <categoriesChildhood>
+          <li>Rukaya_ChildGeneral</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>Rukaya_AdultMilitary</li>
+        </categoriesAdulthood>
+      </li>
+    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
