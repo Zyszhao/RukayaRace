@@ -27,8 +27,8 @@ namespace RukayaRace.AirDefense
                 return true;
 
             float reducedPoints = RukayaSAMSalvoUtility.SimulateSalvo(
-                parms.points, RukayaSAMMode.AntiAir, launchers.Count, out int missilesNeeded);
-            if (missilesNeeded <= 0)
+                parms.points, RukayaSAMMode.AntiAir, launchers, out List<CompRukayaSAMLauncher> selectedLaunchers);
+            if (selectedLaunchers.Count == 0)
                 return true;
 
             MechClusterSketch sketch = MechClusterGenerator.GenerateClusterSketch(
@@ -38,13 +38,16 @@ namespace RukayaRace.AirDefense
                 return true;
 
             int launchedCount = 0;
+            List<RukayaSAMSalvoShot> firedShots = new List<RukayaSAMSalvoShot>(selectedLaunchers.Count);
             TargetInfo firstTarget = TargetInfo.Invalid;
-            for (int i = 0; i < missilesNeeded; i++)
+            for (int i = 0; i < selectedLaunchers.Count; i++)
             {
-                CompRukayaSAMLauncher launcher = launchers[i];
-                if (!launcher.TryLaunch())
+                CompRukayaSAMLauncher launcher = selectedLaunchers[i];
+                launcher.GetInterceptStats(RukayaSAMMode.AntiAir, out float rate, out float cap);
+                if (!launcher.TryLaunch(out int _))
                     continue;
                 launchedCount++;
+                firedShots.Add(new RukayaSAMSalvoShot(rate, cap));
                 if (!firstTarget.IsValid)
                     firstTarget = new TargetInfo(launcher.parent.Position, launcher.parent.Map);
             }
@@ -52,10 +55,9 @@ namespace RukayaRace.AirDefense
             if (launchedCount <= 0)
                 return true;
 
-            if (launchedCount != missilesNeeded)
+            if (launchedCount != selectedLaunchers.Count)
             {
-                float actualPoints = RukayaSAMSalvoUtility.ApplySalvoReduction(
-                    parms.points, RukayaSAMMode.AntiAir, launchedCount);
+                float actualPoints = RukayaSAMSalvoUtility.ApplySalvoReduction(parms.points, firedShots);
                 sketch = MechClusterGenerator.GenerateClusterSketch(
                     actualPoints, map, startDormant: false);
             }

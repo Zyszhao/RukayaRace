@@ -6,4 +6,6 @@
   <Rukaya_InterceptedAirborneDebris.label>卢卡娅拦截残骸</Rukaya_InterceptedAirborneDebris.label>
   <Rukaya_InterceptedFallingFlyer.label>卢卡娅击落的飞行物</Rukaya_InterceptedFallingFlyer.label>
   <Rukaya_SAMLaunchMissile.label>卢卡娅防空拦截弹</Rukaya_SAMLaunchMissile.label>
+  <Rukaya_IskandarLaunchMissile.label>卢卡娅战术弹道导弹</Rukaya_IskandarLaunchMissile.label>
+  <Rukaya_InMapStrikeMissile.label>卢卡娅来袭打击导弹</Rukaya_InMapStrikeMissile.label>
 </LanguageData>

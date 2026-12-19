@@ -194,6 +194,19 @@ This technology requires magnetic-core memory analysis to unlock. Memory-site qu
   </ResearchProjectDef>
 
   <ResearchProjectDef>
+    <defName>Rukaya_TacticalMissiles</defName>
+    <label>Tactical ballistic missiles</label>
+    <!-- 中文：战术弹道导弹 -->
+    <description>Hardened underground silo engineering and inertial terminal guidance allow the construction of fixed tactical ballistic missile silos capable of deep surface strikes.</description>
+    <!-- 中文翻译：加固地下发射井工程与惯性末段制导技术，使建造能够实施纵深对地打击的固定式战术弹道导弹发射井成为可能。 -->
+    <baseCost>2400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>Rukaya_ResearchTab</tab>
+    <researchViewX>3</researchViewX>
+    <researchViewY>6.4</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
     <defName>Rukaya_EquipmentTemplateScanning</defName>
     <label>Equipment Template Scanning</label>
     <!-- 中文：装备模板扫描 -->

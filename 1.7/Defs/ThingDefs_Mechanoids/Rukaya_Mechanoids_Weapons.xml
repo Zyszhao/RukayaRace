@@ -397,6 +397,17 @@
         <guidanceGlowIntervalTicks>3</guidanceGlowIntervalTicks>
         <guidanceSparkIntervalTicks>6</guidanceSparkIntervalTicks>
       </li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.303</nozzleOffsetFraction>
+        <plumeLength>1.50</plumeLength>
+        <plumeWidth>0.52</plumeWidth>
+        <outerColor>(1,0.44,0.08,0.92)</outerColor>
+        <coreColor>(1,0.96,0.78,1)</coreColor>
+        <glowColor>(1,0.52,0.14,0.50)</glowColor>
+        <glowScale>1.05</glowScale>
+        <smokeSize>0.65</smokeSize>
+        <smokeIntervalTicks>2</smokeIntervalTicks>
+      </li>
     </modExtensions>
     <projectile>
       <arcHeightFactor>0</arcHeightFactor>
@@ -422,6 +433,15 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.406</nozzleOffsetFraction>
+        <plumeLength>0.92</plumeLength>
+        <plumeWidth>0.32</plumeWidth>
+        <smokeSize>0.42</smokeSize>
+        <smokeIntervalTicks>2</smokeIntervalTicks>
+      </li>
+    </modExtensions>
     <projectile>
       <damageDef>Bomb</damageDef>
       <damageAmountBase>45</damageAmountBase>
@@ -538,6 +558,13 @@
         <minChargeIntervalTicks>3</minChargeIntervalTicks>
         <detonationIntervalTicks>3</detonationIntervalTicks>
         <tailTicks>2</tailTicks>
+      </li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.406</nozzleOffsetFraction>
+        <plumeLength>1.18</plumeLength>
+        <plumeWidth>0.38</plumeWidth>
+        <smokeSize>0.52</smokeSize>
+        <smokeIntervalTicks>2</smokeIntervalTicks>
       </li>
     </modExtensions>
     <projectile>
@@ -753,6 +780,15 @@
         <guidanceGlowColor>(1,0.62,0.24,0.4)</guidanceGlowColor>
         <guidanceGlowIntervalTicks>2</guidanceGlowIntervalTicks>
         <guidanceSparkIntervalTicks>4</guidanceSparkIntervalTicks>
+      </li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.303</nozzleOffsetFraction>
+        <plumeLength>1.60</plumeLength>
+        <plumeWidth>0.54</plumeWidth>
+        <outerColor>(1,0.44,0.08,0.92)</outerColor>
+        <coreColor>(1,0.96,0.78,1)</coreColor>
+        <glowColor>(1,0.52,0.14,0.50)</glowColor>
+        <glowScale>1.05</glowScale>
       </li>
     </modExtensions>
     <projectile>

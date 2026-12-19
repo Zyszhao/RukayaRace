@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Rukaya_MissileTurret</defName>
+    <label>Rukaya missile turret</label>
+    <!-- 中文：卢卡娅导弹炮塔 -->
+    <description>An unmanned anti-armor missile turret fitted with a guided air-to-ground missile rail. When powered, it automatically acquires armored enemies in sight and fires precision guided missiles from an internal magazine. The rail remains visibly empty while reloading or out of ammunition. It must be resupplied with chemfuel and may explode when damaged.</description>
+    <!-- 中文翻译：一座配备制导空地导弹挂架的无人反重甲导弹炮塔。通电后会自动锁定视线内的敌方单位，从弹仓内发射高精度制导导弹。冷却装填或弹药耗尽期间挂架保持空置。需要补充化合燃料，受损时可能殉爆。 -->
+    <thingClass>RukayaRace.Buildings.Building_RukayaMissileTurret</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_NavalArtillery/Rukaya_NavalArtillery_base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(5.07,5.07)</drawSize>
+      <drawOffset>(0.0063,0,-0.0581)</drawOffset>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(1.8,0.4,2.0)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Rukaya/Building/Rukaya_MissileTurret/Rukaya_MissileTurret_icon</uiIconPath>
+    <uiIconScale>1</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stealable>false</stealable>
+    <size>(2,2)</size>
+    <drawHighlight>true</drawHighlight>
+    <drawHighlightOnlyForHostile>true</drawHighlightOnlyForHostile>
+    <castEdgeShadows>true</castEdgeShadows>
+    <filthLeaving>Filth_RubbleBuilding</filthLeaving>
+    <constructEffect>ConstructMetal</constructEffect>
+    <repairEffect>Repair</repairEffect>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>65</Mass>
+      <Flammability>0.6</Flammability>
+      <Beauty>-20</Beauty>
+      <ShootingAccuracyTurret>0.98</ShootingAccuracyTurret>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>6.5</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Missiles</fuelLabel>
+        <!-- 中文：导弹 -->
+        <fuelGizmoLabel>Missiles</fuelGizmoLabel>
+        <!-- 中文：导弹 -->
+        <outOfFuelMessage>Needs missiles</outOfFuelMessage>
+        <!-- 中文：需要装填导弹 -->
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>6</fuelCapacity>
+        <fuelMultiplier>0.0625</fuelMultiplier>
+        <initialFuelPercent>0.5</initialFuelPercent>
+        <autoRefuelPercent>0.75</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>false</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>Things/Item/Resource/Chemfuel</fuelIconPath>
+      </li>
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+    <costList>
+      <Steel>240</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Chemfuel>48</Chemfuel>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <modExtensions>
+      <li Class="RukayaRace.Buildings.RukayaMissileTurretExtension">
+        <missileTexPath>Rukaya/Aviation/Stores/GroundMissile</missileTexPath>
+        <pylonTexPath>Rukaya/Building/Rukaya_MissileTurret/Rukaya_MissileTurretPylon</pylonTexPath>
+        <missileAltitudeSteps>1.35</missileAltitudeSteps>
+        <pylonAltitudeSteps>1.70</pylonAltitudeSteps>
+        <overlayArtworkRotation>0</overlayArtworkRotation>
+      </li>
+    </modExtensions>
+    <building>
+      <combatPower>150</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Rukaya_Gun_MissileTurret</turretGunDef>
+      <turretTopDrawSize>2.48</turretTopDrawSize>
+      <turretBurstCooldownTime>8.5</turretBurstCooldownTime>
+      <turretBurstWarmupTime>2.2</turretBurstWarmupTime>
+      <playTargetAcquiredSound>false</playTargetAcquiredSound>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>RukayaRace.Buildings.PlaceWorker_RukayaMissileTurret</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>Rukaya_Weapon_III</li>
+    </researchPrerequisites>
+    <uiOrder>2529.3</uiOrder>
+  </ThingDef>
+</Defs>

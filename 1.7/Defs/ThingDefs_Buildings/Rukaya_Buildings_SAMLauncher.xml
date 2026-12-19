@@ -87,8 +87,8 @@
     <defName>Rukaya_SAMLauncher</defName>
     <label>Rukaya surface-to-air missile launcher</label>
     <!-- 中文：卢卡娅地对空导弹发射架 -->
-    <description>A fixed Rukaya surface-to-air missile launcher emplacement. Its sealed launch rails hold active-matter interceptors at instant readiness, and the whole mount can be levelled on its outriggers and swung to bear on any approach.</description>
-    <!-- 中文翻译：一座固定式卢卡娅地对空导弹发射架。其密封发射导轨内始终备有可立即起竖的活性物质拦截弹；整套架体可用驻锄找平，并向任意方向回转以指向各条接近路线。 -->
+    <description>A fixed Rukaya surface-to-air missile launcher emplacement. Its sealed launch rails hold active-matter interceptors at instant readiness, and the whole mount can be levelled on its outriggers and swung to bear on any approach. Specialized for high-altitude interception, it can also fire airburst fragmentation cluster warheads against soft surface targets. Reloading requires first assembling a missile with components, then fueling it with active propellant.</description>
+    <!-- 中文翻译：一座固定式卢卡娅地对空导弹发射架。其密封发射导轨内始终备有可立即起竖的活性物质拦截弹；整套架体可用驻锄找平，并向任意方向回转以指向各条接近路线。该系统专精高空拦截，也可切换空爆破片集束弹头有限打击地面软目标。重新装填须先使用零部件组装导弹，再加注活性推进剂。 -->
     <thingClass>Building</thingClass>
     <uiIconPath>Rukaya/Building/Rukaya_SAMLauncher/Rukaya_SAMLauncher_icon</uiIconPath>
     <uiIconScale>0.954</uiIconScale>
@@ -163,12 +163,12 @@
     </placeWorkers>
     <comps>
       <li Class="CompProperties_Refuelable">
-        <fuelLabel>Active matter until reload</fuelLabel>
-        <!-- 中文：活性物质（直至重新装填） -->
-        <fuelGizmoLabel>Active matter</fuelGizmoLabel>
-        <!-- 中文：活性物质 -->
-        <outOfFuelMessage>Needs active matter</outOfFuelMessage>
-        <!-- 中文：需要装填活性物质 -->
+        <fuelLabel>Active propellant</fuelLabel>
+        <!-- 中文：活性推进剂 -->
+        <fuelGizmoLabel>Active propellant</fuelGizmoLabel>
+        <!-- 中文：活性推进剂 -->
+        <outOfFuelMessage>Needs active propellant</outOfFuelMessage>
+        <!-- 中文：需要加注活性推进剂 -->
         <fuelFilter>
           <thingDefs>
             <li>Rukaya_ActiveMatterContainer</li>
@@ -188,6 +188,8 @@
         <!-- 只要未满（0~44/45）即自动申请补满至 45 点，避免搬运单位单次携带不足 45 个容器时卡在半管无法发射也无法继续装填。
              满管（45/45）时 IsFull 为 true 不会重复触发；与「满管才渲染、满管才可发射」的口径一致。 -->
         <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <!-- 缺燃料图标仅在导弹组装完毕且尚未加满时由 CompRukayaSAMLauncher.PostDraw 绘制。 -->
         <minimumFueledThreshold>45</minimumFueledThreshold>
         <!-- 低于一枚导弹的量就直接报缺料，避免"有燃料但打不出去"。 -->
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
@@ -198,6 +200,23 @@
       <li Class="RukayaRace.AirDefense.CompProperties_RukayaSAMLauncher">
         <missileDef>Rukaya_SAMLaunchMissile</missileDef>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <assemblyIngredientDef>ComponentIndustrial</assemblyIngredientDef>
+        <assemblyIngredientCount>4</assemblyIngredientCount>
+        <assemblyWorkTicks>240</assemblyWorkTicks>
+        <supportsAntiAir>true</supportsAntiAir>
+        <supportsAntiSurface>true</supportsAntiSurface>
+        <supportsInMapStrike>true</supportsInMapStrike>
+        <defaultMode>AntiAir</defaultMode>
+        <antiAirReductionPercent>0.40</antiAirReductionPercent>
+        <antiAirMaxPoints>1600</antiAirMaxPoints>
+        <antiSurfaceReductionPercent>0.12</antiSurfaceReductionPercent>
+        <antiSurfaceMaxPoints>400</antiSurfaceMaxPoints>
+        <antiAirIconPath>Rukaya/UI/Rukaya_SAM_AntiAir</antiAirIconPath>
+        <antiSurfaceIconPath>Rukaya/UI/Rukaya_SAM_AntiSurface</antiSurfaceIconPath>
+        <inMapStrikeIconPath>Rukaya/UI/Rukaya_SAM_AntiMap</inMapStrikeIconPath>
+        <inMapStrikeKind>SAMCluster</inMapStrikeKind>
+        <inMapPreviewRadius>8.5</inMapPreviewRadius>
+        <inMapDescentDelayTicks>90</inMapDescentDelayTicks>
         <missileOffsetNorth>(0,0,1.263)</missileOffsetNorth>
         <missileOffsetWest>(-0.398,0,1.693)</missileOffsetWest>
         <missileOffsetEast>(0.398,0,1.693)</missileOffsetEast>

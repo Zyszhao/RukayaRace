@@ -888,6 +888,13 @@
         <guidanceGlowIntervalTicks>3</guidanceGlowIntervalTicks>
         <guidanceSparkIntervalTicks>8</guidanceSparkIntervalTicks>
       </li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.354</nozzleOffsetFraction>
+        <plumeLength>0.92</plumeLength>
+        <plumeWidth>0.32</plumeWidth>
+        <smokeSize>0.40</smokeSize>
+        <smokeIntervalTicks>2</smokeIntervalTicks>
+      </li>
     </modExtensions>
     <projectile>
       <damageDef>Bomb</damageDef>
@@ -935,6 +942,17 @@
         <tandemRadarLockArmorPenetration>1.75</tandemRadarLockArmorPenetration>
         <tandemDamageDef>Rukaya_TandemHEAT</tandemDamageDef>
         <shieldPierceSearchRadius>6</shieldPierceSearchRadius>
+      </li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.354</nozzleOffsetFraction>
+        <plumeLength>1.22</plumeLength>
+        <plumeWidth>0.40</plumeWidth>
+        <outerColor>(1,0.68,0.16,0.95)</outerColor>
+        <coreColor>(1,0.98,0.85,1)</coreColor>
+        <glowColor>(1,0.78,0.28,0.58)</glowColor>
+        <glowScale>1.1</glowScale>
+        <smokeSize>0.48</smokeSize>
+        <smokeIntervalTicks>2</smokeIntervalTicks>
       </li>
     </modExtensions>
     <projectile>
@@ -996,6 +1014,13 @@
         <fragmentVisualSegments>3</fragmentVisualSegments>
         <fragmentVisualArcHeight>0.22</fragmentVisualArcHeight>
         <fragmentLaunchDelayMaxSeconds>0.3</fragmentLaunchDelayMaxSeconds>
+      </li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.182</nozzleOffsetFraction>
+        <plumeLength>0.95</plumeLength>
+        <plumeWidth>0.34</plumeWidth>
+        <smokeSize>0.45</smokeSize>
+        <smokeIntervalTicks>2</smokeIntervalTicks>
       </li>
     </modExtensions>
     <projectile>

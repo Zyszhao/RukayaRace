@@ -50,6 +50,15 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.182</nozzleOffsetFraction>
+        <plumeLength>0.88</plumeLength>
+        <plumeWidth>0.30</plumeWidth>
+        <smokeSize>0.42</smokeSize>
+        <smokeIntervalTicks>2</smokeIntervalTicks>
+      </li>
+    </modExtensions>
     <projectile>
       <damageDef>Bomb</damageDef>
       <damageAmountBase>32</damageAmountBase>

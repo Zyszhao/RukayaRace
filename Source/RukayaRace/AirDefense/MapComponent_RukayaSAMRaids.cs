@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RukayaRace.AirDefense
@@ -12,7 +13,13 @@ namespace RukayaRace.AirDefense
     {
         public const int PostExitDelayTicks = 180;
         private List<PendingSAMRaid> pendingRaids = new List<PendingSAMRaid>();
+        private List<PendingInMapStrike> pendingStrikes = new List<PendingInMapStrike>();
+        private List<PendingFragBurst> pendingFragBursts = new List<PendingFragBurst>();
         [ThreadStatic] private static PendingSAMRaid replayingPending;
+
+        private static ThingDef cachedStrikeMissileDef;
+        private static DamageDef cachedFragDamageDef;
+        private static SoundDef cachedBombSoundDef;
 
         public MapComponent_RukayaSAMRaids(Map map) : base(map) { }
 
@@ -34,6 +41,7 @@ namespace RukayaRace.AirDefense
 
         internal void Enqueue(IncidentWorker_Raid worker, IncidentParms parms, int maxRemainingFlightTicks,
             RukayaSAMMode interceptMode, int missileCount,
+            List<RukayaSAMSalvoShot> salvoShots = null,
             bool airSupportCancelled = false, bool airSupportOnlyIntercept = false, float airSupportReservedPoints = 0f)
         {
             int arrivalTick = Find.TickManager.TicksGame + maxRemainingFlightTicks + PostExitDelayTicks;
@@ -44,6 +52,7 @@ namespace RukayaRace.AirDefense
                 arrivalTick = arrivalTick,
                 interceptMode = interceptMode,
                 missileCount = missileCount,
+                salvoShots = salvoShots,
                 airSupportCancelled = airSupportCancelled,
                 airSupportOnlyIntercept = airSupportOnlyIntercept,
                 airSupportReservedPoints = airSupportReservedPoints
@@ -52,9 +61,65 @@ namespace RukayaRace.AirDefense
                 Log.Message($"[Rukaya SAM] Intercepted raid queued: mode={parms.raidArrivalMode.defName}, samMode={interceptMode}, missiles={missileCount}, airCancelled={airSupportCancelled}, airOnly={airSupportOnlyIntercept}, airPts={airSupportReservedPoints:F0}, arrivalTick={arrivalTick}, postExitDelay={PostExitDelayTicks}.");
         }
 
+        internal void EnqueueInMapStrike(IntVec3 targetCell, Thing launcher, RukayaInMapStrikeKind strikeKind, int delayTicks)
+        {
+            int spawnTick = Find.TickManager.TicksGame + Mathf.Max(1, delayTicks);
+            pendingStrikes.Add(new PendingInMapStrike
+            {
+                targetCell = targetCell,
+                spawnTick = spawnTick,
+                strikeKind = strikeKind,
+                launcher = launcher
+            });
+        }
+
+        internal void ScheduleFragCluster(IntVec3 originCell, Thing launcher, int count, float radius, int maxDelayTicks)
+        {
+            if (map == null || count <= 0)
+                return;
+
+            List<IntVec3> selected = new List<IntVec3>(count);
+            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+            {
+                if (pawn == null || pawn.Destroyed || pawn.Dead)
+                    continue;
+                if (pawn.Position.InHorDistOf(originCell, radius) && pawn.Position.InBounds(map) && !selected.Contains(pawn.Position))
+                    selected.Add(pawn.Position);
+            }
+            selected.Shuffle();
+            if (selected.Count > count)
+                selected.RemoveRange(count, selected.Count - count);
+
+            if (selected.Count < count)
+            {
+                List<IntVec3> candidates = new List<IntVec3>();
+                foreach (IntVec3 cell in GenRadial.RadialCellsAround(originCell, radius, true))
+                {
+                    if (cell.InBounds(map) && !selected.Contains(cell))
+                        candidates.Add(cell);
+                }
+                candidates.Shuffle();
+                for (int i = 0; i < candidates.Count && selected.Count < count; i++)
+                    selected.Add(candidates[i]);
+            }
+
+            int now = Find.TickManager.TicksGame;
+            for (int i = 0; i < selected.Count; i++)
+            {
+                pendingFragBursts.Add(new PendingFragBurst
+                {
+                    originCell = originCell,
+                    targetCell = selected[i],
+                    detonateTick = now + Rand.RangeInclusive(4, Mathf.Max(4, maxDelayTicks)),
+                    launcher = launcher
+                });
+            }
+        }
+
         public override void MapComponentTick()
         {
             int now = Find.TickManager.TicksGame;
+
             for (int i = 0; i < pendingRaids.Count;)
             {
                 PendingSAMRaid pending = pendingRaids[i];
@@ -85,13 +150,150 @@ namespace RukayaRace.AirDefense
                 }
                 finally { replayingPending = previous; }
             }
+
+            for (int i = 0; i < pendingStrikes.Count;)
+            {
+                PendingInMapStrike strike = pendingStrikes[i];
+                if (now < strike.spawnTick)
+                {
+                    i++;
+                    continue;
+                }
+                pendingStrikes.RemoveAt(i);
+                SpawnStrikeMissile(strike);
+            }
+
+            for (int i = 0; i < pendingFragBursts.Count;)
+            {
+                PendingFragBurst burst = pendingFragBursts[i];
+                if (now < burst.detonateTick)
+                {
+                    i++;
+                    continue;
+                }
+                pendingFragBursts.RemoveAt(i);
+                ExecuteFragBurst(burst);
+            }
+        }
+
+        private void SpawnStrikeMissile(PendingInMapStrike strike)
+        {
+            if (map == null || !strike.targetCell.IsValid || !strike.targetCell.InBounds(map))
+                return;
+            ThingDef missileDef = cachedStrikeMissileDef
+                ??= DefDatabase<ThingDef>.GetNamedSilentFail("Rukaya_InMapStrikeMissile");
+            if (missileDef == null)
+            {
+                Log.Error("[Rukaya SAM] Missing ThingDef Rukaya_InMapStrikeMissile.");
+                return;
+            }
+            Thing spawned = GenSpawn.Spawn(missileDef, strike.targetCell, map);
+            if (!(spawned is Thing_RukayaStrikeMissile missile))
+            {
+                Log.Error("[Rukaya SAM] Rukaya_InMapStrikeMissile did not spawn as Thing_RukayaStrikeMissile.");
+                spawned?.Destroy(DestroyMode.Vanish);
+                return;
+            }
+            missile.Initialize(strike.targetCell, strike.launcher, strike.strikeKind, map);
+        }
+
+        private void ExecuteFragBurst(PendingFragBurst burst)
+        {
+            if (map == null || !burst.targetCell.IsValid || !burst.targetCell.InBounds(map))
+                return;
+
+            Vector3 start = burst.originCell.ToVector3Shifted();
+            Vector3 end = burst.targetCell.ToVector3Shifted();
+            for (int s = 1; s <= 3; s++)
+            {
+                float progress = s / 3f;
+                Vector3 pt = Vector3.Lerp(start, end, progress);
+                pt.y = AltitudeLayer.MetaOverlays.AltitudeFor() + GenMath.InverseParabola(progress) * 0.6f;
+                if (pt.InBounds(map))
+                    FleckMaker.ThrowMicroSparks(pt, map);
+            }
+
+            DamageDef fragDef = cachedFragDamageDef
+                ??= DefDatabase<DamageDef>.GetNamedSilentFail("Rukaya_SAMFragBlast") ?? DamageDefOf.Bomb;
+            SoundDef bombSound = cachedBombSoundDef
+                ??= DefDatabase<SoundDef>.GetNamedSilentFail("Explosion_Bomb");
+
+            GenExplosion.DoExplosion(
+                center: burst.targetCell,
+                map: map,
+                radius: 2.2f,
+                damType: fragDef,
+                instigator: burst.launcher,
+                damAmount: 24,
+                armorPenetration: 0.22f,
+                explosionSound: bombSound,
+                screenShakeFactor: 0.35f);
+        }
+
+        public override void MapComponentUpdate()
+        {
+            if (Find.CurrentMap != map || pendingStrikes.Count == 0)
+                return;
+
+            float pulse = 0.55f + 0.35f * Mathf.Sin(Time.realtimeSinceStartup * 6f);
+            Color ringColor = new Color(1f, 0.28f, 0.16f, pulse);
+            for (int i = 0; i < pendingStrikes.Count; i++)
+            {
+                PendingInMapStrike strike = pendingStrikes[i];
+                if (!strike.targetCell.IsValid || !strike.targetCell.InBounds(map))
+                    continue;
+                float radius = strike.strikeKind == RukayaInMapStrikeKind.TacticalAntigrain ? 18f : 8.5f;
+                GenDraw.DrawRadiusRing(strike.targetCell, radius, ringColor);
+                GenDraw.DrawTargetHighlight(new LocalTargetInfo(strike.targetCell));
+            }
         }
 
         public override void ExposeData()
         {
             Scribe_Collections.Look(ref pendingRaids, "rukayaSAMRaids", LookMode.Deep);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && pendingRaids == null)
-                pendingRaids = new List<PendingSAMRaid>();
+            Scribe_Collections.Look(ref pendingStrikes, "rukayaSAMInMapStrikes", LookMode.Deep);
+            Scribe_Collections.Look(ref pendingFragBursts, "rukayaSAMFragBursts", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (pendingRaids == null)
+                    pendingRaids = new List<PendingSAMRaid>();
+                if (pendingStrikes == null)
+                    pendingStrikes = new List<PendingInMapStrike>();
+                if (pendingFragBursts == null)
+                    pendingFragBursts = new List<PendingFragBurst>();
+            }
+        }
+    }
+
+    public sealed class PendingInMapStrike : IExposable
+    {
+        public IntVec3 targetCell = IntVec3.Invalid;
+        public int spawnTick;
+        public RukayaInMapStrikeKind strikeKind;
+        public Thing launcher;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref targetCell, "targetCell", IntVec3.Invalid);
+            Scribe_Values.Look(ref spawnTick, "spawnTick");
+            Scribe_Values.Look(ref strikeKind, "strikeKind", RukayaInMapStrikeKind.SAMCluster);
+            Scribe_References.Look(ref launcher, "launcher");
+        }
+    }
+
+    public sealed class PendingFragBurst : IExposable
+    {
+        public IntVec3 originCell = IntVec3.Invalid;
+        public IntVec3 targetCell = IntVec3.Invalid;
+        public int detonateTick;
+        public Thing launcher;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref originCell, "originCell", IntVec3.Invalid);
+            Scribe_Values.Look(ref targetCell, "targetCell", IntVec3.Invalid);
+            Scribe_Values.Look(ref detonateTick, "detonateTick");
+            Scribe_References.Look(ref launcher, "launcher");
         }
     }
 
@@ -102,6 +304,7 @@ namespace RukayaRace.AirDefense
         public int arrivalTick;
         public RukayaSAMMode interceptMode = RukayaSAMMode.AntiAir;
         public int missileCount = 1;
+        public List<RukayaSAMSalvoShot> salvoShots;
         public bool airSupportCancelled;
         public bool airSupportOnlyIntercept;
         public float airSupportReservedPoints;
@@ -113,6 +316,7 @@ namespace RukayaRace.AirDefense
             Scribe_Values.Look(ref arrivalTick, "arrivalTick");
             Scribe_Values.Look(ref interceptMode, "interceptMode", RukayaSAMMode.AntiAir);
             Scribe_Values.Look(ref missileCount, "missileCount", 1);
+            Scribe_Collections.Look(ref salvoShots, "salvoShots", LookMode.Deep);
             Scribe_Values.Look(ref airSupportCancelled, "airSupportCancelled", false);
             Scribe_Values.Look(ref airSupportOnlyIntercept, "airSupportOnlyIntercept", false);
             Scribe_Values.Look(ref airSupportReservedPoints, "airSupportReservedPoints", 0f);
@@ -164,8 +368,7 @@ namespace RukayaRace.AirDefense
             }
 
             bool hasStandardMode = RukayaSAMSalvoUtility.TryGetInterceptMode(parms.raidArrivalMode, out RukayaSAMMode mode);
-            List<CompRukayaSAMLauncher> launchers = null;
-            int missilesNeeded = 0;
+            List<CompRukayaSAMLauncher> selectedLaunchers = null;
             bool airSupportOnlyIntercept = false;
 
             // For surface raids accompanied by air support, ready AntiAir SAMs prioritize shooting down the air support wing.
@@ -175,21 +378,20 @@ namespace RukayaRace.AirDefense
                 if (antiAirLaunchers.Count > 0)
                 {
                     mode = RukayaSAMMode.AntiAir;
-                    launchers = antiAirLaunchers;
-                    missilesNeeded = 1;
+                    selectedLaunchers = new List<CompRukayaSAMLauncher> { antiAirLaunchers[0] };
                     airSupportOnlyIntercept = true;
                 }
             }
 
-            if (launchers == null)
+            if (selectedLaunchers == null)
             {
                 if (!hasStandardMode)
                     return true;
-                launchers = CompRukayaSAMLauncher.FindAllReady(map, mode);
-                if (launchers.Count == 0)
+                List<CompRukayaSAMLauncher> readyLaunchers = CompRukayaSAMLauncher.FindAllReady(map, mode);
+                if (readyLaunchers.Count == 0)
                     return true;
-                RukayaSAMSalvoUtility.SimulateSalvo(estimatedPoints, mode, launchers.Count, out missilesNeeded);
-                if (missilesNeeded <= 0)
+                RukayaSAMSalvoUtility.SimulateSalvo(estimatedPoints, mode, readyLaunchers, out selectedLaunchers);
+                if (selectedLaunchers.Count == 0)
                     return true;
             }
 
@@ -198,16 +400,22 @@ namespace RukayaRace.AirDefense
                 return true;
 
             int launchedCount = 0;
+            bool usedSilo = false;
             int maxRemainingFlightTicks = 0;
+            List<RukayaSAMSalvoShot> salvoShots = new List<RukayaSAMSalvoShot>(selectedLaunchers.Count);
             TargetInfo firstTarget = TargetInfo.Invalid;
-            for (int i = 0; i < missilesNeeded; i++)
+            for (int i = 0; i < selectedLaunchers.Count; i++)
             {
-                CompRukayaSAMLauncher launcher = launchers[i];
-                if (!launcher.TryLaunch(out Thing_RukayaSAMMissile missile))
+                CompRukayaSAMLauncher launcher = selectedLaunchers[i];
+                launcher.GetInterceptStats(mode, out float rate, out float cap);
+                if (!launcher.TryLaunch(out int flightTicks))
                     continue;
                 launchedCount++;
-                if (missile.RemainingFlightTicks > maxRemainingFlightTicks)
-                    maxRemainingFlightTicks = missile.RemainingFlightTicks;
+                if (launcher.Props.isSilo)
+                    usedSilo = true;
+                salvoShots.Add(new RukayaSAMSalvoShot(rate, cap));
+                if (flightTicks > maxRemainingFlightTicks)
+                    maxRemainingFlightTicks = flightTicks;
                 if (!firstTarget.IsValid)
                     firstTarget = new TargetInfo(launcher.parent.Position, launcher.parent.Map);
             }
@@ -219,14 +427,15 @@ namespace RukayaRace.AirDefense
             {
                 Messages.Message("RAV_AirSupportInterceptedBySAM_Msg".Translate(), firstTarget, MessageTypeDefOf.PositiveEvent);
                 if (!airSupportOnlyIntercept)
-                    RukayaSAMSalvoUtility.NotifyIntercept(mode, firstTarget);
+                    RukayaSAMSalvoUtility.NotifyIntercept(mode, firstTarget, usedSilo);
             }
             else
             {
-                RukayaSAMSalvoUtility.NotifyIntercept(mode, firstTarget);
+                RukayaSAMSalvoUtility.NotifyIntercept(mode, firstTarget, usedSilo);
             }
 
             queue.Enqueue(__instance, parms, maxRemainingFlightTicks, mode, launchedCount,
+                salvoShots: salvoShots,
                 airSupportCancelled: isAirSupport,
                 airSupportOnlyIntercept: airSupportOnlyIntercept,
                 airSupportReservedPoints: reservedAirPoints);

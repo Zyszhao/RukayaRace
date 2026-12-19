@@ -84,7 +84,10 @@ namespace RukayaRace.Projectiles
         /// </summary>
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
-            base.DrawAt(this.DrawPosition, flip);
+            Vector3 visualPos = this.DrawPosition;
+            if (!this.landed)
+                RukayaRocketExhaustUtility.DrawForDef(visualPos, this.ExactRotation, this.def, this.thingIDNumber, requireExtension: true);
+            base.DrawAt(visualPos, flip);
         }
 
         /// <summary>弹体的可见位置（= 逻辑位置 + 高抛高度）。烟迹、火花、光晕都用它，才跟得住弹体。</summary>
@@ -154,6 +157,7 @@ namespace RukayaRace.Projectiles
                 }
 
                 this.ThrowGuidanceVisuals(delta);
+                RukayaRocketExhaustUtility.TryEmitTrailSmoke(this.DrawPosition, this.ExactRotation, this.def, this.Map, this.thingIDNumber, this.flightTicks);
             }
 
             base.TickInterval(delta);

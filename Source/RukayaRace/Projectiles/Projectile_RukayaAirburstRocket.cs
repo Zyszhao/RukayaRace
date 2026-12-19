@@ -10,6 +10,38 @@ namespace RukayaRace.Projectiles
         private static readonly List<IntVec3> CandidateCells = new List<IntVec3>();
         private static readonly List<IntVec3> SelectedCells = new List<IntVec3>();
 
+        private int flightTicks;
+
+        protected override void TickInterval(int delta)
+        {
+            if (this.Spawned && !this.landed && this.Map != null)
+            {
+                this.flightTicks += delta;
+                Vector3 visualPos = Projectile_RukayaRocket.ComputeArcedVisualPosition(
+                    this.DrawPos, this.origin, this.destination, this.def, this.DistanceCoveredFractionArc);
+                RukayaRocketExhaustUtility.TryEmitTrailSmoke(
+                    visualPos, this.ExactRotation, this.def, this.Map, this.thingIDNumber, this.flightTicks);
+            }
+            base.TickInterval(delta);
+        }
+
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            if (!this.landed)
+            {
+                Vector3 visualPos = Projectile_RukayaRocket.ComputeArcedVisualPosition(
+                    drawLoc, this.origin, this.destination, this.def, this.DistanceCoveredFractionArc);
+                RukayaRocketExhaustUtility.DrawForDef(visualPos, this.ExactRotation, this.def, this.thingIDNumber, requireExtension: true);
+            }
+            base.DrawAt(drawLoc, flip);
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref this.flightTicks, "rukayaAirburstFlightTicks", 0);
+        }
+
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
             IntVec3 impactCell = this.Position;

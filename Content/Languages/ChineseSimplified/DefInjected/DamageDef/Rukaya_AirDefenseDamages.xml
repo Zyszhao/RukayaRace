@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_SAMFragBlast.label>空爆破片</Rukaya_SAMFragBlast.label>
+  <Rukaya_SAMFragBlast.deathMessage>{0}被空爆破片撕碎了。</Rukaya_SAMFragBlast.deathMessage>
+</LanguageData>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RukayaRace.Projectiles;
 using UnityEngine;
 using Verse;
 
@@ -183,6 +184,12 @@ public class GuidedOrdnance : Projectile_Explosive
             Aircraft.EmitTrail(Map, "RAV_MissileTrail", start, end, 0.30f, new Color(0.94f, 0.96f, 1, 0.8f)); TrailPuffs++;
         }
         base.TickInterval(delta);
+    }
+    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+    {
+        if (!landed)
+            RukayaRocketExhaustUtility.DrawForDef(drawLoc, ExactRotation, def, thingIDNumber, requireExtension: true);
+        base.DrawAt(drawLoc, flip);
     }
     protected override void Impact(Thing hitThing, bool blockedByShield = false)
     {

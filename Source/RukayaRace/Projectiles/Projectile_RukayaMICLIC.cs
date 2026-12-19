@@ -54,6 +54,7 @@ namespace RukayaRace.Projectiles
             }
 
             flightTicks += delta;
+            RukayaRocketExhaustUtility.TryEmitTrailSmoke(RopePosition, ExactRotation, def, Map, thingIDNumber, flightTicks);
             while (released < releaseCount
                 && flightTicks >= firstRelease + Mathf.RoundToInt(releaseInterval * released))
             {
@@ -98,7 +99,7 @@ namespace RukayaRace.Projectiles
         {
             Vector3 head = RopePosition;
             if (!landed)
-                RukayaRocketExhaustUtility.Draw(head, ExactRotation, def.graphicData.drawSize.y);
+                RukayaRocketExhaustUtility.DrawForDef(head, ExactRotation, def, thingIDNumber);
             for (int i = charges.Count - 1; i >= 0; i--)
             {
                 Projectile_RukayaMICLICCharge charge = charges[i];

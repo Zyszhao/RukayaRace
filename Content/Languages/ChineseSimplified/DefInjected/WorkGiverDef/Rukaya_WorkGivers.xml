@@ -13,4 +13,12 @@
   <Rukaya_RefuelGuestAircraft.verb>加注燃料</Rukaya_RefuelGuestAircraft.verb>
   <Rukaya_RefuelGuestAircraft.gerund>正在加注燃料</Rukaya_RefuelGuestAircraft.gerund>
 
+  <Rukaya_AssembleSAMMissile.label>组装导弹</Rukaya_AssembleSAMMissile.label>
+  <Rukaya_AssembleSAMMissile.verb>在此组装导弹</Rukaya_AssembleSAMMissile.verb>
+  <Rukaya_AssembleSAMMissile.gerund>正在此组装导弹</Rukaya_AssembleSAMMissile.gerund>
+
+  <Rukaya_FuelSAMPropellant.label>加注活性推进剂</Rukaya_FuelSAMPropellant.label>
+  <Rukaya_FuelSAMPropellant.verb>向此处加注活性推进剂</Rukaya_FuelSAMPropellant.verb>
+  <Rukaya_FuelSAMPropellant.gerund>正在向此处加注活性推进剂</Rukaya_FuelSAMPropellant.gerund>
+
 </LanguageData>

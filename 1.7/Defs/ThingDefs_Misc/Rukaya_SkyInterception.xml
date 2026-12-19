@@ -144,4 +144,46 @@
       <drawSize>(8.48,8.48)</drawSize>
     </graphicData>
   </ThingDef>
+
+  <ThingDef>
+    <defName>Rukaya_IskandarLaunchMissile</defName>
+    <label>Rukaya tactical ballistic missile</label>
+    <!-- 中文：卢卡娅战术弹道导弹 -->
+    <thingClass>RukayaRace.AirDefense.Thing_RukayaIskandarMissile</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <seeThroughFog>true</seeThroughFog>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_Iskandar/Rukaya_Iskandar_Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.7,2.7)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>Rukaya_InMapStrikeMissile</defName>
+    <label>Rukaya incoming strike missile</label>
+    <!-- 中文：卢卡娅来袭打击导弹 -->
+    <thingClass>RukayaRace.AirDefense.Thing_RukayaStrikeMissile</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <seeThroughFog>true</seeThroughFog>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_Iskandar/Rukaya_Iskandar_Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.7,2.7)</drawSize>
+    </graphicData>
+  </ThingDef>
 </Defs>

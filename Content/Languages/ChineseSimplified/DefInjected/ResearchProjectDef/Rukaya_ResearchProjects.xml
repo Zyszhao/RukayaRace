@@ -27,6 +27,8 @@
   <Rukaya_AirDefenseMissiles.description>活性物质拦截弹与协同火控系统使建造固定式地对空导弹发射架成为可能。
 
 这个科技需要调查磁芯存储器来解锁，相关遗迹任务可通过远距离扫描仪获取，或随机刷新。</Rukaya_AirDefenseMissiles.description>
+  <Rukaya_TacticalMissiles.label>战术弹道导弹</Rukaya_TacticalMissiles.label>
+  <Rukaya_TacticalMissiles.description>加固地下发射井工程与惯性末段制导技术，使建造能够实施纵深对地打击的固定式战术弹道导弹发射井成为可能。</Rukaya_TacticalMissiles.description>
 
   <Rukaya_NavalArtillery.label>卢卡娅舰炮</Rukaya_NavalArtillery.label>
   <Rukaya_NavalArtillery.description>恢复的舰炮技术记录，使双联活性物质火炮能够改装为自主索敌的陆基炮塔。

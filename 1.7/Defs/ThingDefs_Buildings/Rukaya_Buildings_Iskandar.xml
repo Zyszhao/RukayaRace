@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       Rukaya 战术导弹发射井（3x3 地下发射井）
+       贴图位于 Content/Textures/Rukaya/Building/Rukaya_Iskandar/：
+         Rukaya_Iskandar_Silo.png        底座（512x512）
+         Rukaya_Iskandar_SiloCap.png     底座遮盖（下半分带半圆井口裁切）
+         Rukaya_Iskandar_SiloClosure.png 侧滑装甲发射井盖
+         Rukaya_Iskandar_Missile.png     战术导弹弹体（256x256，发射钻出时经 UV 切片裁切防穿模）
+         Rukaya_Iskandar_icon.png        建造菜单复合图标（256x256）
+       ============================================================ -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Rukaya_Iskandar</defName>
+    <label>Rukaya tactical missile silo</label>
+    <!-- 中文：卢卡娅战术导弹发射井 -->
+    <description>A hardened underground tactical ballistic missile silo equipped with a side-sliding armored hatch and four-way exhaust flame trenches. Specialized exclusively for surface strikes, it intercepts approaching ground raids at long range and can launch precision active-matter warheads onto designated targets within the local sector. Reloading requires installing an antigrain warhead and components before fueling the missile with active propellant.</description>
+    <!-- 中文翻译：一座配有侧滑装甲井盖与四向导流槽排气口的加固地下战术弹道导弹发射井。该设施专精对地打击，可在远距离拦截来袭的敌方陆路部队，也可向当前地图内的指定坐标发射高威力活性物质战术弹头。重新装填须先安装反粒子弹头与零部件组装导弹，再加注活性推进剂。 -->
+    <thingClass>Building</thingClass>
+    <uiIconPath>Rukaya/Building/Rukaya_Iskandar/Rukaya_Iskandar_icon</uiIconPath>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_Iskandar/Rukaya_Iskandar_Silo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(6.56,6.56)</drawSize>
+      <drawOffset>(0,0,-0.122)</drawOffset>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>1</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.25</staticSunShadowHeight>
+    <filthLeaving>Filth_RubbleBuilding</filthLeaving>
+    <passability>Impassable</passability>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <researchPrerequisites>
+      <li>Rukaya_TacticalMissiles</li>
+    </researchPrerequisites>
+    <constructEffect>ConstructMetal</constructEffect>
+    <repairEffect>Repair</repairEffect>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <costList>
+      <Steel>650</Steel>
+      <Plasteel>100</Plasteel>
+      <ComponentIndustrial>16</ComponentIndustrial>
+      <ComponentSpacer>6</ComponentSpacer>
+      <Shell_AntigrainWarhead>1</Shell_AntigrainWarhead>
+      <Rukaya_ActiveMatterContainer>60</Rukaya_ActiveMatterContainer>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Active propellant</fuelLabel>
+        <!-- 中文：活性推进剂 -->
+        <fuelGizmoLabel>Active propellant</fuelGizmoLabel>
+        <!-- 中文：活性推进剂 -->
+        <outOfFuelMessage>Needs active propellant</outOfFuelMessage>
+        <!-- 中文：需要加注活性推进剂 -->
+        <fuelFilter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>60</fuelCapacity>
+        <fuelMultiplier>1</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <minimumFueledThreshold>60</minimumFueledThreshold>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>Rukaya/UI/Rukaya_RequireActiveMatter</fuelIconPath>
+      </li>
+      <li Class="RukayaRace.AirDefense.CompProperties_RukayaSAMLauncher">
+        <isSilo>true</isSilo>
+        <missileDef>Rukaya_IskandarLaunchMissile</missileDef>
+        <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <assemblyIngredients>
+          <li>
+            <thingDef>Shell_AntigrainWarhead</thingDef>
+            <count>1</count>
+          </li>
+          <li>
+            <thingDef>ComponentIndustrial</thingDef>
+            <count>4</count>
+          </li>
+        </assemblyIngredients>
+        <assemblyWorkTicks>360</assemblyWorkTicks>
+        <fuelPerMissile>60</fuelPerMissile>
+        <supportsAntiAir>false</supportsAntiAir>
+        <supportsAntiSurface>true</supportsAntiSurface>
+        <supportsInMapStrike>true</supportsInMapStrike>
+        <defaultMode>AntiSurface</defaultMode>
+        <antiSurfaceReductionPercent>0.40</antiSurfaceReductionPercent>
+        <antiSurfaceMaxPoints>1800</antiSurfaceMaxPoints>
+        <antiSurfaceIconPath>Rukaya/UI/Rukaya_Iskandar_AntiGround</antiSurfaceIconPath>
+        <inMapStrikeIconPath>Rukaya/UI/Rukaya_Iskandar_AntiMap</inMapStrikeIconPath>
+        <inMapStrikeKind>TacticalAntigrain</inMapStrikeKind>
+        <inMapPreviewRadius>18</inMapPreviewRadius>
+        <inMapDescentDelayTicks>110</inMapDescentDelayTicks>
+      </li>
+    </comps>
+    <statBases>
+      <SellPriceFactor>0.7</SellPriceFactor>
+      <MarketValue>5800</MarketValue>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0.1</Flammability>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <uiOrder>2535</uiOrder>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DamageDef ParentName="Bomb">
+    <defName>Rukaya_SAMFragBlast</defName>
+    <label>airburst shrapnel</label>
+    <!-- 中文：空爆破片 -->
+    <defaultDamage>26</defaultDamage>
+    <defaultArmorPenetration>0.22</defaultArmorPenetration>
+    <buildingDamageFactor>0.15</buildingDamageFactor>
+    <buildingDamageFactorPassable>0.25</buildingDamageFactorPassable>
+    <buildingDamageFactorImpassable>0.10</buildingDamageFactorImpassable>
+    <plantDamageFactor>1.5</plantDamageFactor>
+    <deathMessage>{0} was torn apart by airburst shrapnel.</deathMessage>
+    <!-- 中文：{0}被空爆破片撕碎了。 -->
+  </DamageDef>
+</Defs>

@@ -215,6 +215,7 @@ namespace RukayaRace.AirDefense
         {
             if (visualDef?.graphicData == null)
                 return;
+            RukayaRocketExhaustUtility.DrawForDef(position, ExactRotation, visualDef, thingIDNumber, requireExtension: true);
             // Match vanilla projectile rendering: apply the flight rotation directly
             // to the mesh rather than relying on the generic Graphic draw path.
             Graphics.DrawMesh(MeshPool.GridPlane(visualDef.graphicData.drawSize), position,

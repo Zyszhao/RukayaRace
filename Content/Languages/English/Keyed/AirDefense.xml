@@ -8,12 +8,32 @@
   <!-- 中文：重型地对空导弹在敌机发动进攻前将其击落。本次空袭已被阻止。 -->
   <Rukaya_SAMMode_AntiAir_Label>Mode: Anti-air</Rukaya_SAMMode_AntiAir_Label>
   <!-- 中文：模式：对空拦截 -->
-  <Rukaya_SAMMode_AntiAir_Desc>Intercept hostile drop-pod raids, airborne assaults, mechanoid clusters, and enemy aircraft. Each missile reduces raid points by up to 40% (max 1600 points). Click to switch to anti-surface mode.</Rukaya_SAMMode_AntiAir_Desc>
-  <!-- 中文翻译：拦截敌方空投突袭、空降袭击、机械族集群与敌方战机。每枚导弹最多削减 40% 袭击点数（单发上限 1600 点）。点击切换为对地打击模式。 -->
+  <Rukaya_SAMMode_AntiAir_Desc>Intercept hostile drop-pod raids, airborne assaults, mechanoid clusters, and enemy aircraft. Each missile reduces raid points by up to {0}% (max {1} points). Click to switch mode.</Rukaya_SAMMode_AntiAir_Desc>
+  <!-- 中文翻译：拦截敌方空投突袭、空降袭击、机械族集群与敌方战机。每枚导弹最多削减 {0}% 袭击点数（单发上限 {1} 点）。点击切换模式。 -->
   <Rukaya_SAMMode_AntiSurface_Label>Mode: Anti-surface</Rukaya_SAMMode_AntiSurface_Label>
   <!-- 中文：模式：对地打击 -->
-  <Rukaya_SAMMode_AntiSurface_Desc>Strike approaching hostile ground raids before they reach the map. Each missile reduces raid points by up to 20% (max 800 points). Click to switch to anti-air mode.</Rukaya_SAMMode_AntiSurface_Desc>
-  <!-- 中文翻译：对来袭的敌方陆路部队实施远距提前打击。每枚导弹最多削减 20% 袭击点数（单发上限 800 点）。点击切换为对空拦截模式。 -->
+  <Rukaya_SAMMode_AntiSurface_Desc>Strike approaching hostile ground raids before they reach the map. Each missile reduces raid points by up to {0}% (max {1} points). Click to switch mode.</Rukaya_SAMMode_AntiSurface_Desc>
+  <!-- 中文翻译：对来袭的敌方陆路部队实施远距提前打击。每枚导弹最多削减 {0}% 袭击点数（单发上限 {1} 点）。点击切换模式。 -->
+  <Rukaya_SAMMode_InMapStrike_Label>Mode: In-map strike</Rukaya_SAMMode_InMapStrike_Label>
+  <!-- 中文：模式：地图内打击 -->
+  <Rukaya_SAMMode_InMapStrike_Short>In-map strike</Rukaya_SAMMode_InMapStrike_Short>
+  <!-- 中文：地图内打击 -->
+  <Rukaya_SAMMode_InMapStrike_SAM_Desc>Manual targeting mode; does not fire automatically. Launches an airburst fragmentation cluster warhead that scatters low-penetration shrapnel suited for soft targets (weak against armor and structures). Click to switch mode.</Rukaya_SAMMode_InMapStrike_SAM_Desc>
+  <!-- 中文翻译：手动指定目标模式，不会自动发射。发射空爆破片集束弹头，在目标周围散射低穿甲破片，适用于打击软目标（对重甲与建筑效果有限）。点击切换模式。 -->
+  <Rukaya_SAMMode_InMapStrike_Iskandar_Desc>Manual targeting mode; does not fire automatically. Launches a heavy active-matter tactical warhead onto any visible tile on the current map. Click to switch mode.</Rukaya_SAMMode_InMapStrike_Iskandar_Desc>
+  <!-- 中文翻译：手动指定目标模式，不会自动发射。向当前地图内任意可见坐标发射高威力活性物质战术弹头。点击切换模式。 -->
+  <Rukaya_SAMStrike_Launch_Label>Designate strike</Rukaya_SAMStrike_Launch_Label>
+  <!-- 中文：指定打击目标 -->
+  <Rukaya_SAMStrike_Launch_Desc_SAM>Designate a target tile on the current map to fire an airburst fragmentation cluster missile. Low armor penetration; best against soft targets.</Rukaya_SAMStrike_Launch_Desc_SAM>
+  <!-- 中文翻译：在当前地图指定目标格发射空爆破片集束导弹。穿甲较低，适合打击地面软目标。 -->
+  <Rukaya_SAMStrike_Launch_Desc_Iskandar>Designate a target tile on the current map to launch an active-matter tactical warhead. Causes a massive high-explosive blast across an 18-tile radius.</Rukaya_SAMStrike_Launch_Desc_Iskandar>
+  <!-- 中文翻译：在当前地图指定目标格发射活性物质战术弹头，在 18 格半径内引发巨大爆炸。 -->
+  <Rukaya_SAMStrike_Disabled_NotReady>Missile is not assembled or fueled yet.</Rukaya_SAMStrike_Disabled_NotReady>
+  <!-- 中文：导弹尚未完成组装或未加满活性推进剂。 -->
+  <Rukaya_SAMStrike_Disabled_Roofed>Cannot launch while under a roof.</Rukaya_SAMStrike_Disabled_Roofed>
+  <!-- 中文：发射井/发射架位于屋顶下，无法发射。 -->
+  <Rukaya_SAMStrike_Disabled_Launching>Launch sequence already in progress.</Rukaya_SAMStrike_Disabled_Launching>
+  <!-- 中文：正在执行发射程序。 -->
   <Rukaya_SAMMode_Inspect>Targeting mode: {0}</Rukaya_SAMMode_Inspect>
   <!-- 中文：拦截模式：{0} -->
   <Rukaya_SAMMode_AntiAir_Short>Anti-air</Rukaya_SAMMode_AntiAir_Short>
@@ -24,10 +44,30 @@
   <!-- 中文：防空导弹提前击落了部分敌军 -->
   <Rukaya_SAMIntercept_AntiSurface_Msg>Surface-to-air missiles destroyed part of the approaching enemy force.</Rukaya_SAMIntercept_AntiSurface_Msg>
   <!-- 中文：防空导弹摧毁了途中的部分敌军 -->
+  <Rukaya_IskandarIntercept_AntiSurface_Msg>Tactical ballistic missiles struck the approaching enemy force.</Rukaya_IskandarIntercept_AntiSurface_Msg>
+  <!-- 中文：战术弹道导弹重创了途中的敌方部队 -->
   <RAV_AirSupportIncoming>Hostile air support ({0} aircraft) detected approaching the area. Prepare air defenses.</RAV_AirSupportIncoming>
   <!-- 中文：侦测到敌方空中支援编队（{0}架）正在接近，请做好防空准备。 -->
   <RAV_AirSupportInterceptedBySAM_Msg>Surface-to-air missiles intercepted and drove off the enemy's air support aircraft.</RAV_AirSupportInterceptedBySAM_Msg>
   <!-- 中文：防空导弹提前拦截并击退了敌方空中支援编队。 -->
   <RAV_AirSupportInterceptedBySAM_LetterNote>Our surface-to-air missiles intercepted and drove off their air support aircraft before they could enter the airspace.</RAV_AirSupportInterceptedBySAM_LetterNote>
   <!-- 中文翻译：我方防空导弹已提前拦截并击退了敌方空中支援编队，使其未能进入空域。 -->
+  <Rukaya_SAMStage_NeedComponents>Reload stage 1: Deliver {2} to assemble missile ({0}/{1}).</Rukaya_SAMStage_NeedComponents>
+  <!-- 中文：装填阶段 1：搬运{2}以组装导弹（{0}/{1}）。 -->
+  <Rukaya_SAMStage_NeedMaterials>Reload stage 1: Deliver {0} to assemble missile.</Rukaya_SAMStage_NeedMaterials>
+  <!-- 中文：装填阶段 1：搬运 {0} 以组装导弹。 -->
+  <Rukaya_SAMStage_Assembling>Reload stage 1: Assembling missile ({0}%).</Rukaya_SAMStage_Assembling>
+  <!-- 中文：装填阶段 1：正在组装导弹（{0}%）。 -->
+  <Rukaya_SAMStage_NeedPropellant>Reload stage 2: Ready for active propellant fueling.</Rukaya_SAMStage_NeedPropellant>
+  <!-- 中文：装填阶段 2：等待加注活性推进剂。 -->
+  <Rukaya_SAMStage_VolatileWarning>Warning: Propellant loaded — risk of sympathetic detonation.</Rukaya_SAMStage_VolatileWarning>
+  <!-- 中文：警告：已加注推进剂，受损或摧毁时可能发生殉爆。 -->
+  <Rukaya_SAMStage_ReadyVolatile>Status: Armed and fueled (detonation hazard if destroyed).</Rukaya_SAMStage_ReadyVolatile>
+  <!-- 中文：状态：已装填待发（被摧毁时会发生剧烈殉爆）。 -->
+  <Rukaya_SAMStage_Ready>Status: Armed and ready to launch.</Rukaya_SAMStage_Ready>
+  <!-- 中文：状态：已装填待发。 -->
+  <Rukaya_SAMStage_Launching>Status: Launch sequence active.</Rukaya_SAMStage_Launching>
+  <!-- 中文：状态：正在执行发射程序。 -->
+  <Rukaya_SAM_NoComponents>No reachable {0} to assemble missile.</Rukaya_SAM_NoComponents>
+  <!-- 中文：附近没有可用于组装导弹的{0}。 -->
 </LanguageData>

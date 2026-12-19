@@ -144,7 +144,14 @@
     <thingClass>RukayaAviation.GuidedOrdnance</thingClass>
     <graphicData><texPath>Rukaya/Weapon/Rukaya_Rocket_Projectile</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1,1)</drawSize></graphicData>
     <projectile><damageDef>Bomb</damageDef><damageAmountBase>48</damageAmountBase><armorPenetrationBase>0.72</armorPenetrationBase><explosionRadius>2.3</explosionRadius><speed>180</speed></projectile>
-    <modExtensions><li Class="RukayaAviation.AviationWarheadExtension"><directDamage>32</directDamage><directArmorPenetration>0.90</directArmorPenetration></li></modExtensions>
+    <modExtensions>
+      <li Class="RukayaAviation.AviationWarheadExtension"><directDamage>32</directDamage><directArmorPenetration>0.90</directArmorPenetration></li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.182</nozzleOffsetFraction>
+        <plumeLength>0.90</plumeLength>
+        <plumeWidth>0.32</plumeWidth>
+      </li>
+    </modExtensions>
   </ThingDef>
   <ThingDef ParentName="BaseBullet">
     <defName>RAV_CannonProjectile</defName><label>aircraft cannon round</label>
@@ -180,7 +187,14 @@
     <thingClass>RukayaAviation.GuidedOrdnance</thingClass>
     <graphicData><texPath>Rukaya/Aviation/Stores/GroundMissile</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1.8,1.8)</drawSize></graphicData>
     <projectile><damageDef>Bomb</damageDef><damageAmountBase>75</damageAmountBase><armorPenetrationBase>0.85</armorPenetrationBase><explosionRadius>2.4</explosionRadius><speed>220</speed></projectile>
-    <modExtensions><li Class="RukayaAviation.AviationWarheadExtension"><directDamage>200</directDamage><directArmorPenetration>2.5</directArmorPenetration></li></modExtensions>
+    <modExtensions>
+      <li Class="RukayaAviation.AviationWarheadExtension"><directDamage>200</directDamage><directArmorPenetration>2.5</directArmorPenetration></li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.449</nozzleOffsetFraction>
+        <plumeLength>1.50</plumeLength>
+        <plumeWidth>0.50</plumeWidth>
+      </li>
+    </modExtensions>
   </ThingDef>
   <ThingDef ParentName="BaseBullet">
     <defName>RAV_ActiveMatterMissileProjectile</defName><label>active matter missile</label>
@@ -188,6 +202,17 @@
     <thingClass>RukayaAviation.GuidedOrdnance</thingClass>
     <graphicData><texPath>Rukaya/Aviation/Stores/ActiveMatterMissile</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2.5,2.5)</drawSize></graphicData>
     <projectile><damageDef>BombSuper</damageDef><damageAmountBase>800</damageAmountBase><armorPenetrationBase>2</armorPenetrationBase><explosionRadius>18</explosionRadius><explosionChanceToStartFire>0.35</explosionChanceToStartFire><explosionDamageFalloff>true</explosionDamageFalloff><explosionEffect>GiantExplosion</explosionEffect><soundExplode>Explosion_GiantBomb</soundExplode><preExplosionSpawnSingleThingDef>CraterMedium</preExplosionSpawnSingleThingDef><speed>220</speed></projectile>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.449</nozzleOffsetFraction>
+        <plumeLength>2.30</plumeLength>
+        <plumeWidth>0.74</plumeWidth>
+        <outerColor>(0.32,0.78,1,0.94)</outerColor>
+        <coreColor>(0.94,0.99,1,1)</coreColor>
+        <glowColor>(0.38,0.82,1,0.58)</glowColor>
+        <glowScale>1.15</glowScale>
+      </li>
+    </modExtensions>
   </ThingDef>
   <WorldObjectDef>
     <defName>RAV_Flight</defName><label>aircraft flight</label>

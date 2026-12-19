@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_Gun_MissileTurret.label>炮塔导弹发射架</Rukaya_Gun_MissileTurret.label>
+  <Rukaya_Gun_MissileTurret.description>安装在无人地面炮座上的制导空地导弹发射架。炮塔通电后会自动追踪并向视线内的敌人发射高穿甲反重甲制导导弹。需要补充化合燃料，受损时可能殉爆。</Rukaya_Gun_MissileTurret.description>
+  <Rukaya_Projectile_MissileTurret.label>炮塔制导导弹</Rukaya_Projectile_MissileTurret.label>
+</LanguageData>

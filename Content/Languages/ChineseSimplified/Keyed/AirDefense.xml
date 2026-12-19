@@ -4,15 +4,35 @@
   <RAV_PreEntryInterceptTitle>敌机已被拦截</RAV_PreEntryInterceptTitle>
   <RAV_PreEntryInterceptBody>重型地对空导弹在敌机发动进攻前将其击落。本次空袭已被阻止。</RAV_PreEntryInterceptBody>
   <Rukaya_SAMMode_AntiAir_Label>模式：对空拦截</Rukaya_SAMMode_AntiAir_Label>
-  <Rukaya_SAMMode_AntiAir_Desc>拦截敌方空投突袭、空降袭击、机械族集群与敌方战机。每枚导弹最多削减 40% 袭击点数（单发上限 1600 点）。点击切换为对地打击模式。</Rukaya_SAMMode_AntiAir_Desc>
+  <Rukaya_SAMMode_AntiAir_Desc>拦截敌方空投突袭、空降袭击、机械族集群与敌方战机。每枚导弹最多削减 {0}% 袭击点数（单发上限 {1} 点）。点击切换模式。</Rukaya_SAMMode_AntiAir_Desc>
   <Rukaya_SAMMode_AntiSurface_Label>模式：对地打击</Rukaya_SAMMode_AntiSurface_Label>
-  <Rukaya_SAMMode_AntiSurface_Desc>对来袭的敌方陆路部队实施远距提前打击。每枚导弹最多削减 20% 袭击点数（单发上限 800 点）。点击切换为对空拦截模式。</Rukaya_SAMMode_AntiSurface_Desc>
+  <Rukaya_SAMMode_AntiSurface_Desc>对来袭的敌方陆路部队实施远距提前打击。每枚导弹最多削减 {0}% 袭击点数（单发上限 {1} 点）。点击切换模式。</Rukaya_SAMMode_AntiSurface_Desc>
+  <Rukaya_SAMMode_InMapStrike_Label>模式：地图内打击</Rukaya_SAMMode_InMapStrike_Label>
+  <Rukaya_SAMMode_InMapStrike_Short>地图内打击</Rukaya_SAMMode_InMapStrike_Short>
+  <Rukaya_SAMMode_InMapStrike_SAM_Desc>手动指定目标模式，不会自动发射。发射空爆破片集束弹头，在目标周围散射低穿甲破片，适用于打击软目标（对重甲与建筑效果有限）。点击切换模式。</Rukaya_SAMMode_InMapStrike_SAM_Desc>
+  <Rukaya_SAMMode_InMapStrike_Iskandar_Desc>手动指定目标模式，不会自动发射。向当前地图内任意可见坐标发射高威力活性物质战术弹头。点击切换模式。</Rukaya_SAMMode_InMapStrike_Iskandar_Desc>
+  <Rukaya_SAMStrike_Launch_Label>指定打击目标</Rukaya_SAMStrike_Launch_Label>
+  <Rukaya_SAMStrike_Launch_Desc_SAM>在当前地图指定目标格发射空爆破片集束导弹。穿甲较低，适合打击地面软目标。</Rukaya_SAMStrike_Launch_Desc_SAM>
+  <Rukaya_SAMStrike_Launch_Desc_Iskandar>在当前地图指定目标格发射活性物质战术弹头，在 18 格半径内引发巨大爆炸。</Rukaya_SAMStrike_Launch_Desc_Iskandar>
+  <Rukaya_SAMStrike_Disabled_NotReady>导弹尚未完成组装或未加满活性推进剂。</Rukaya_SAMStrike_Disabled_NotReady>
+  <Rukaya_SAMStrike_Disabled_Roofed>发射井/发射架位于屋顶下，无法发射。</Rukaya_SAMStrike_Disabled_Roofed>
+  <Rukaya_SAMStrike_Disabled_Launching>正在执行发射程序。</Rukaya_SAMStrike_Disabled_Launching>
   <Rukaya_SAMMode_Inspect>拦截模式：{0}</Rukaya_SAMMode_Inspect>
   <Rukaya_SAMMode_AntiAir_Short>对空拦截</Rukaya_SAMMode_AntiAir_Short>
   <Rukaya_SAMMode_AntiSurface_Short>对地打击</Rukaya_SAMMode_AntiSurface_Short>
   <Rukaya_SAMIntercept_AntiAir_Msg>防空导弹提前击落了部分敌军</Rukaya_SAMIntercept_AntiAir_Msg>
   <Rukaya_SAMIntercept_AntiSurface_Msg>防空导弹摧毁了途中的部分敌军</Rukaya_SAMIntercept_AntiSurface_Msg>
+  <Rukaya_IskandarIntercept_AntiSurface_Msg>战术弹道导弹重创了途中的敌方部队</Rukaya_IskandarIntercept_AntiSurface_Msg>
   <RAV_AirSupportIncoming>侦测到敌方空中支援编队（{0}架）正在接近，请做好防空准备。</RAV_AirSupportIncoming>
   <RAV_AirSupportInterceptedBySAM_Msg>防空导弹提前拦截并击退了敌方空中支援编队。</RAV_AirSupportInterceptedBySAM_Msg>
   <RAV_AirSupportInterceptedBySAM_LetterNote>我方防空导弹已提前拦截并击退了敌方空中支援编队，使其未能进入空域。</RAV_AirSupportInterceptedBySAM_LetterNote>
+  <Rukaya_SAMStage_NeedComponents>装填阶段 1：搬运{2}以组装导弹（{0}/{1}）。</Rukaya_SAMStage_NeedComponents>
+  <Rukaya_SAMStage_NeedMaterials>装填阶段 1：搬运 {0} 以组装导弹。</Rukaya_SAMStage_NeedMaterials>
+  <Rukaya_SAMStage_Assembling>装填阶段 1：正在组装导弹（{0}%）。</Rukaya_SAMStage_Assembling>
+  <Rukaya_SAMStage_NeedPropellant>装填阶段 2：等待加注活性推进剂。</Rukaya_SAMStage_NeedPropellant>
+  <Rukaya_SAMStage_VolatileWarning>警告：已加注推进剂，受损或摧毁时可能发生殉爆。</Rukaya_SAMStage_VolatileWarning>
+  <Rukaya_SAMStage_ReadyVolatile>状态：已装填待发（被摧毁时会发生剧烈殉爆）。</Rukaya_SAMStage_ReadyVolatile>
+  <Rukaya_SAMStage_Ready>状态：已装填待发。</Rukaya_SAMStage_Ready>
+  <Rukaya_SAMStage_Launching>状态：正在执行发射程序。</Rukaya_SAMStage_Launching>
+  <Rukaya_SAM_NoComponents>附近没有可用于组装导弹的{0}。</Rukaya_SAM_NoComponents>
 </LanguageData>

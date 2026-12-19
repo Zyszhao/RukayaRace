@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_MissileTurret.label>卢卡娅导弹炮塔</Rukaya_MissileTurret.label>
+  <Rukaya_MissileTurret.description>一座配备制导空地导弹挂架的无人反重甲导弹炮塔。通电后会自动锁定视线内的敌方单位，从弹仓内发射高精度制导导弹。冷却装填或弹药耗尽期间挂架保持空置。需要补充化合燃料，受损时可能殉爆。</Rukaya_MissileTurret.description>
+  <Rukaya_MissileTurret.comps.CompRefuelable.fuelLabel>导弹</Rukaya_MissileTurret.comps.CompRefuelable.fuelLabel>
+  <Rukaya_MissileTurret.comps.CompRefuelable.fuelGizmoLabel>导弹</Rukaya_MissileTurret.comps.CompRefuelable.fuelGizmoLabel>
+  <Rukaya_MissileTurret.comps.CompRefuelable.outOfFuelMessage>需要装填导弹</Rukaya_MissileTurret.comps.CompRefuelable.outOfFuelMessage>
+</LanguageData>

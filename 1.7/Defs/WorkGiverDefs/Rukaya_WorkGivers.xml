@@ -54,4 +54,38 @@
     <prioritizeSustains>true</prioritizeSustains>
   </WorkGiverDef>
 
+  <WorkGiverDef>
+    <defName>Rukaya_AssembleSAMMissile</defName>
+    <label>assemble missiles</label>
+    <!-- 中文：组装导弹 -->
+    <giverClass>RukayaRace.AirDefense.WorkGiver_RukayaAssembleSAMMissile</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>145</priorityInType>
+    <verb>assemble missile at</verb>
+    <!-- 中文：在此组装导弹 -->
+    <gerund>assembling missile at</gerund>
+    <!-- 中文：正在此组装导弹 -->
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>Rukaya_FuelSAMPropellant</defName>
+    <label>fuel active propellant into SAM launchers</label>
+    <!-- 中文：加注活性推进剂 -->
+    <giverClass>RukayaRace.AirDefense.WorkGiver_RukayaFuelSAMPropellant</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>142</priorityInType>
+    <verb>fuel active propellant into</verb>
+    <!-- 中文：向此处加注活性推进剂 -->
+    <gerund>fueling active propellant into</gerund>
+    <!-- 中文：正在向此处加注活性推进剂 -->
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
 </Defs>

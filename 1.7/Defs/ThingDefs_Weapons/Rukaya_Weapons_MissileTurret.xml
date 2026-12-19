@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Rukaya_Gun_MissileTurret</defName>
+    <label>turret missile launcher</label>
+    <!-- 中文：炮塔导弹发射架 -->
+    <description>A guided air-to-ground missile rail mounted on an unmanned ground turret. When powered, it automatically tracks and engages enemies in sight with high-penetration anti-armor missiles. It must be resupplied with chemfuel and may explode when damaged.</description>
+    <!-- 中文翻译：安装在无人地面炮座上的制导空地导弹发射架。炮塔通电后会自动追踪并向视线内的敌人发射高穿甲反重甲制导导弹。需要补充化合燃料，受损时可能殉爆。 -->
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_MissileTurret/Rukaya_MissileTurretBase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.95</AccuracyShort>
+      <AccuracyMedium>0.98</AccuracyMedium>
+      <AccuracyLong>0.98</AccuracyLong>
+      <RangedWeapon_Cooldown>8.5</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>45</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>Rukaya_Projectile_MissileTurret</defaultProjectile>
+        <range>45.9</range>
+        <minRange>9.9</minRange>
+        <requireLineOfSight>true</requireLineOfSight>
+        <canGoWild>false</canGoWild>
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+        <burstShotCount>1</burstShotCount>
+        <forcedMissRadius>0.5</forcedMissRadius>
+        <ai_AvoidFriendlyFireRadius>3.2</ai_AvoidFriendlyFireRadius>
+        <soundCast>RocketswarmLauncher_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Rukaya_Projectile_MissileTurret</defName>
+    <label>turret guided missile</label>
+    <!-- 中文：炮塔制导导弹 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaTurretMissile</thingClass>
+    <graphicData>
+      <texPath>Rukaya/Aviation/Stores/GroundMissile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaAviation.AviationWarheadExtension">
+        <directDamage>85</directDamage>
+        <directArmorPenetration>1.60</directArmorPenetration>
+      </li>
+      <li Class="RukayaRace.Projectiles.RukayaRocketExhaustExtension">
+        <nozzleOffsetFraction>0.449</nozzleOffsetFraction>
+        <plumeLength>1.45</plumeLength>
+        <plumeWidth>0.48</plumeWidth>
+        <smokeSize>0.50</smokeSize>
+        <smokeIntervalTicks>1</smokeIntervalTicks>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>45</damageAmountBase>
+      <armorPenetrationBase>0.75</armorPenetrationBase>
+      <explosionRadius>2.2</explosionRadius>
+      <speed>68</speed>
+    </projectile>
+  </ThingDef>
+</Defs>

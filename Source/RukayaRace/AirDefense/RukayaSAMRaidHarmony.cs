@@ -7,12 +7,32 @@ using Verse;
 
 namespace RukayaRace.AirDefense
 {
+    public sealed class RukayaSAMSalvoShot : IExposable
+    {
+        public float reductionPercent;
+        public float maxPoints;
+
+        public RukayaSAMSalvoShot() { }
+
+        public RukayaSAMSalvoShot(float reductionPercent, float maxPoints)
+        {
+            this.reductionPercent = reductionPercent;
+            this.maxPoints = maxPoints;
+        }
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref reductionPercent, "reductionPercent", 0f);
+            Scribe_Values.Look(ref maxPoints, "maxPoints", 0f);
+        }
+    }
+
     internal static class RukayaSAMSalvoUtility
     {
         public const float AntiAirReductionPercent = 0.40f;
         public const float AntiAirMaxPointsPerMissile = 1600f;
-        public const float AntiSurfaceReductionPercent = 0.20f;
-        public const float AntiSurfaceMaxPointsPerMissile = 800f;
+        public const float AntiSurfaceReductionPercent = 0.12f;
+        public const float AntiSurfaceMaxPointsPerMissile = 400f;
         public const float MinRemainingPointsFloor = 200f;
 
         public static bool TryGetInterceptMode(PawnsArrivalModeDef arrivalMode, out RukayaSAMMode mode)
@@ -53,6 +73,44 @@ namespace RukayaRace.AirDefense
                 || mode.defName == "EdgeWalkInHateChanters";
         }
 
+        public static float SimulateSalvo(float initialPoints, RukayaSAMMode mode,
+            List<CompRukayaSAMLauncher> readyLaunchers, out List<CompRukayaSAMLauncher> selectedLaunchers)
+        {
+            selectedLaunchers = new List<CompRukayaSAMLauncher>();
+            if (readyLaunchers == null || readyLaunchers.Count == 0 || initialPoints <= MinRemainingPointsFloor)
+                return initialPoints;
+
+            // Fire highest-impact launchers first (e.g., Iskandar tactical silo before nerfed S-200 on ground raids).
+            List<CompRukayaSAMLauncher> sorted = new List<CompRukayaSAMLauncher>(readyLaunchers);
+            sorted.Sort((a, b) =>
+            {
+                a.GetInterceptStats(mode, out float aRate, out float aCap);
+                b.GetInterceptStats(mode, out float bRate, out float bCap);
+                int capCmp = bCap.CompareTo(aCap);
+                if (capCmp != 0)
+                    return capCmp;
+                return bRate.CompareTo(aRate);
+            });
+
+            float remaining = initialPoints;
+            for (int i = 0; i < sorted.Count; i++)
+            {
+                if (remaining <= MinRemainingPointsFloor)
+                    break;
+                CompRukayaSAMLauncher launcher = sorted[i];
+                launcher.GetInterceptStats(mode, out float rate, out float cap);
+                if (rate <= 0f || cap <= 0f)
+                    continue;
+                float reduction = Mathf.Min(remaining * rate, cap);
+                float next = Mathf.Max(MinRemainingPointsFloor, remaining - reduction);
+                if (next >= remaining - 0.01f)
+                    break;
+                remaining = next;
+                selectedLaunchers.Add(launcher);
+            }
+            return remaining;
+        }
+
         public static float SimulateSalvo(float initialPoints, RukayaSAMMode mode, int availableMissiles, out int missilesUsed)
         {
             missilesUsed = 0;
@@ -77,16 +135,41 @@ namespace RukayaRace.AirDefense
             return remaining;
         }
 
+        public static float ApplySalvoReduction(float initialPoints, List<RukayaSAMSalvoShot> shots)
+        {
+            if (shots == null || shots.Count == 0 || initialPoints <= MinRemainingPointsFloor)
+                return initialPoints;
+            float remaining = initialPoints;
+            for (int i = 0; i < shots.Count; i++)
+            {
+                if (remaining <= MinRemainingPointsFloor)
+                    break;
+                RukayaSAMSalvoShot shot = shots[i];
+                if (shot == null || shot.reductionPercent <= 0f || shot.maxPoints <= 0f)
+                    continue;
+                float reduction = Mathf.Min(remaining * shot.reductionPercent, shot.maxPoints);
+                float next = Mathf.Max(MinRemainingPointsFloor, remaining - reduction);
+                if (next >= remaining - 0.01f)
+                    break;
+                remaining = next;
+            }
+            return remaining;
+        }
+
         public static float ApplySalvoReduction(float initialPoints, RukayaSAMMode mode, int missileCount)
         {
             return SimulateSalvo(initialPoints, mode, missileCount, out _);
         }
 
-        public static void NotifyIntercept(RukayaSAMMode mode, LookTargets lookTargets)
+        public static void NotifyIntercept(RukayaSAMMode mode, LookTargets lookTargets, bool usedSilo = false)
         {
-            string key = mode == RukayaSAMMode.AntiAir
-                ? "Rukaya_SAMIntercept_AntiAir_Msg"
-                : "Rukaya_SAMIntercept_AntiSurface_Msg";
+            string key;
+            if (mode == RukayaSAMMode.AntiAir)
+                key = "Rukaya_SAMIntercept_AntiAir_Msg";
+            else if (usedSilo)
+                key = "Rukaya_IskandarIntercept_AntiSurface_Msg";
+            else
+                key = "Rukaya_SAMIntercept_AntiSurface_Msg";
             Messages.Message(key.Translate(), lookTargets, MessageTypeDefOf.PositiveEvent);
         }
     }
@@ -132,7 +215,8 @@ namespace RukayaRace.AirDefense
 
             if (state.Prepaid)
             {
-                if (state.PrepaidMissileCount <= 0)
+                bool hasShots = state.PrepaidShots != null && state.PrepaidShots.Count > 0;
+                if (!hasShots && state.PrepaidMissileCount <= 0)
                     return;
                 state.OriginalAdjustedPoints = __result;
                 state.Applied = true;
@@ -150,13 +234,17 @@ namespace RukayaRace.AirDefense
                     }
                     else
                     {
-                        float afterSalvo = RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.Mode, state.PrepaidMissileCount);
+                        float afterSalvo = hasShots
+                            ? RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.PrepaidShots)
+                            : RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.Mode, state.PrepaidMissileCount);
                         __result = Mathf.Min(afterSalvo, withoutAir);
                     }
                     return;
                 }
 
-                __result = RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.Mode, state.PrepaidMissileCount);
+                __result = hasShots
+                    ? RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.PrepaidShots)
+                    : RukayaSAMSalvoUtility.ApplySalvoReduction(__result, state.Mode, state.PrepaidMissileCount);
                 return;
             }
 
@@ -173,8 +261,7 @@ namespace RukayaRace.AirDefense
             }
 
             bool hasStandardMode = RukayaSAMSalvoUtility.TryGetInterceptMode(raidArrivalMode, out RukayaSAMMode mode);
-            List<CompRukayaSAMLauncher> readyLaunchers = null;
-            int missilesUsed = 0;
+            List<CompRukayaSAMLauncher> selectedLaunchers = null;
             bool airSupportOnly = false;
             float reduced = __result;
 
@@ -184,22 +271,21 @@ namespace RukayaRace.AirDefense
                 if (antiAirLaunchers.Count > 0)
                 {
                     mode = RukayaSAMMode.AntiAir;
-                    readyLaunchers = antiAirLaunchers;
-                    missilesUsed = 1;
+                    selectedLaunchers = new List<CompRukayaSAMLauncher> { antiAirLaunchers[0] };
                     airSupportOnly = true;
                     reduced = Mathf.Max(minGroundDirect, __result - reservedAirPoints);
                 }
             }
 
-            if (readyLaunchers == null)
+            if (selectedLaunchers == null)
             {
                 if (!hasStandardMode)
                     return;
-                readyLaunchers = CompRukayaSAMLauncher.FindAllReady(state.Map, mode);
+                List<CompRukayaSAMLauncher> readyLaunchers = CompRukayaSAMLauncher.FindAllReady(state.Map, mode);
                 if (readyLaunchers.Count == 0)
                     return;
-                reduced = RukayaSAMSalvoUtility.SimulateSalvo(__result, mode, readyLaunchers.Count, out missilesUsed);
-                if (missilesUsed <= 0)
+                reduced = RukayaSAMSalvoUtility.SimulateSalvo(__result, mode, readyLaunchers, out selectedLaunchers);
+                if (selectedLaunchers.Count == 0)
                     return;
                 if (isAirSupport)
                 {
@@ -212,7 +298,7 @@ namespace RukayaRace.AirDefense
                 RukayaAviation.AirSupportRaidRuntime.MarkCancelledBySAM(state.Parms);
 
             state.Mode = mode;
-            state.Launchers = readyLaunchers.GetRange(0, missilesUsed);
+            state.Launchers = selectedLaunchers;
             state.OriginalAdjustedPoints = __result;
             state.AirSupportCancelled = isAirSupport;
             state.AirSupportOnlyIntercept = airSupportOnly;
@@ -241,6 +327,7 @@ namespace RukayaRace.AirDefense
                     Prepaid = true,
                     Mode = pending.interceptMode,
                     PrepaidMissileCount = pending.missileCount,
+                    PrepaidShots = pending.salvoShots,
                     AirSupportCancelled = pending.airSupportCancelled,
                     AirSupportOnlyIntercept = pending.airSupportOnlyIntercept,
                     AirSupportReservedPoints = pending.airSupportReservedPoints
@@ -284,14 +371,17 @@ namespace RukayaRace.AirDefense
                 return;
 
             int launched = 0;
+            bool usedSilo = false;
             TargetInfo firstTarget = TargetInfo.Invalid;
             try
             {
                 for (int i = 0; i < state.Launchers.Count; i++)
                 {
                     CompRukayaSAMLauncher launcher = state.Launchers[i];
-                    if (launcher.TryLaunch())
+                    if (launcher.TryLaunch(out int _))
                     {
+                        if (launcher.Props.isSilo)
+                            usedSilo = true;
                         if (!firstTarget.IsValid)
                             firstTarget = new TargetInfo(launcher.parent.Position, launcher.parent.Map);
                         launched++;
@@ -307,11 +397,11 @@ namespace RukayaRace.AirDefense
                     {
                         Messages.Message("RAV_AirSupportInterceptedBySAM_Msg".Translate(), firstTarget, MessageTypeDefOf.PositiveEvent);
                         if (!state.AirSupportOnlyIntercept)
-                            RukayaSAMSalvoUtility.NotifyIntercept(state.Mode, firstTarget);
+                            RukayaSAMSalvoUtility.NotifyIntercept(state.Mode, firstTarget, usedSilo);
                     }
                     else
                     {
-                        RukayaSAMSalvoUtility.NotifyIntercept(state.Mode, firstTarget);
+                        RukayaSAMSalvoUtility.NotifyIntercept(state.Mode, firstTarget, usedSilo);
                     }
                 }
             }
@@ -336,6 +426,7 @@ namespace RukayaRace.AirDefense
             public bool Applied;
             public bool Prepaid;
             public int PrepaidMissileCount;
+            public List<RukayaSAMSalvoShot> PrepaidShots;
             public bool AirSupportCancelled;
             public bool AirSupportOnlyIntercept;
             public float AirSupportReservedPoints;
