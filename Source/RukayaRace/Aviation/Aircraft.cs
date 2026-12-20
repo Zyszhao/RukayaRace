@@ -33,6 +33,7 @@ public class Hardpoint : IExposable
     public void ExposeData() { Scribe_Values.Look(ref kind, "kind"); Scribe_Values.Look(ref rounds, "rounds"); }
 }
 
+[StaticConstructorOnStartup]
 public partial class Aircraft : Building, IAttackTarget, IRenameable
 {
     protected override int MinTickIntervalRate => 1;

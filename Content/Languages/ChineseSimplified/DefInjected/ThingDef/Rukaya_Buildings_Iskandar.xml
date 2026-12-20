@@ -2,7 +2,7 @@
 <LanguageData>
 
   <Rukaya_Iskandar.label>卢卡娅战术导弹发射井</Rukaya_Iskandar.label>
-  <Rukaya_Iskandar.description>一座配有侧滑装甲井盖与四向导流槽排气口的加固地下战术弹道导弹发射井。该设施专精对地打击，可在远距离拦截来袭的敌方陆路部队，也可向当前地图内的指定坐标发射高威力活性物质战术弹头。重新装填须先安装反粒子弹头与零部件组装导弹，再加注活性推进剂。</Rukaya_Iskandar.description>
+  <Rukaya_Iskandar.description>一座配有侧滑装甲井盖与四向导流槽排气口的加固地下战术弹道导弹发射井。该设施专精对地打击，可在远距离拦截来袭的敌方陆路部队，也可向当前地图内或世界地图上的指定目标发射高威力活性物质战术弹头。重新装填须先安装反粒子弹头、高级零部件与玻璃钢组装导弹，再加注活性推进剂。</Rukaya_Iskandar.description>
 
   <!-- CompRefuelable 的玩家可见字段（TranslationHandle 使用 compClass，而非属性类名） -->
   <Rukaya_Iskandar.comps.CompRefuelable.fuelLabel>活性推进剂</Rukaya_Iskandar.comps.CompRefuelable.fuelLabel>

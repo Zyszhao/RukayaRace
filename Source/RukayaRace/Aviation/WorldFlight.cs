@@ -8,6 +8,7 @@ using Verse;
 
 namespace RukayaAviation;
 
+[StaticConstructorOnStartup]
 public class WorldFlight : WorldObject, IThingHolder
 {
     public ThingOwner<Thing> contents;

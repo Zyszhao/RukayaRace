@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -10,7 +11,8 @@ namespace RukayaRace.AirDefense
     {
         AntiAir = 0,
         AntiSurface = 1,
-        InMapStrike = 2
+        InMapStrike = 2,
+        WorldStrike = 3
     }
 
     internal static class RukayaSAMModeIcons
@@ -66,6 +68,11 @@ namespace RukayaRace.AirDefense
         private int siloLaunchTick;
         private bool pendingInMapStrike;
         private IntVec3 pendingInMapTargetCell = IntVec3.Invalid;
+        private bool pendingWorldStrike;
+        private PlanetTile pendingWorldOriginTile = PlanetTile.Invalid;
+        private PlanetTile pendingWorldTargetTile = PlanetTile.Invalid;
+        private int pendingWorldTravelTicks;
+        private int pendingWorldTargetObjectId = -1;
 
         private CompRefuelable Refuelable => cachedRefuelable ??= parent.GetComp<CompRefuelable>();
 
@@ -157,6 +164,7 @@ namespace RukayaRace.AirDefense
                 case RukayaSAMMode.AntiAir: return Props.supportsAntiAir;
                 case RukayaSAMMode.AntiSurface: return Props.supportsAntiSurface;
                 case RukayaSAMMode.InMapStrike: return Props.supportsInMapStrike;
+                case RukayaSAMMode.WorldStrike: return Props.supportsWorldStrike;
                 default: return false;
             }
         }
@@ -278,6 +286,11 @@ namespace RukayaRace.AirDefense
             Scribe_Values.Look(ref siloLaunchTick, "rukayaSiloLaunchTick", 0);
             Scribe_Values.Look(ref pendingInMapStrike, "rukayaSiloPendingInMapStrike", false);
             Scribe_Values.Look(ref pendingInMapTargetCell, "rukayaSiloPendingInMapTarget", IntVec3.Invalid);
+            Scribe_Values.Look(ref pendingWorldStrike, "rukayaSiloPendingWorldStrike", false);
+            Scribe_Values.Look(ref pendingWorldOriginTile, "rukayaSiloPendingWorldOrigin", PlanetTile.Invalid);
+            Scribe_Values.Look(ref pendingWorldTargetTile, "rukayaSiloPendingWorldTarget", PlanetTile.Invalid);
+            Scribe_Values.Look(ref pendingWorldTravelTicks, "rukayaSiloPendingWorldTravelTicks", 0);
+            Scribe_Values.Look(ref pendingWorldTargetObjectId, "rukayaSiloPendingWorldTargetObjId", -1);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -350,6 +363,11 @@ namespace RukayaRace.AirDefense
                 siloLaunchTick = 0;
                 pendingInMapStrike = false;
                 pendingInMapTargetCell = IntVec3.Invalid;
+                pendingWorldStrike = false;
+                pendingWorldOriginTile = PlanetTile.Invalid;
+                pendingWorldTargetTile = PlanetTile.Invalid;
+                pendingWorldTravelTicks = 0;
+                pendingWorldTargetObjectId = -1;
             }
         }
 
@@ -362,6 +380,11 @@ namespace RukayaRace.AirDefense
                 spawned?.Destroy(DestroyMode.Vanish);
                 pendingInMapStrike = false;
                 pendingInMapTargetCell = IntVec3.Invalid;
+                pendingWorldStrike = false;
+                pendingWorldOriginTile = PlanetTile.Invalid;
+                pendingWorldTargetTile = PlanetTile.Invalid;
+                pendingWorldTravelTicks = 0;
+                pendingWorldTargetObjectId = -1;
                 return;
             }
 
@@ -371,12 +394,30 @@ namespace RukayaRace.AirDefense
             {
                 iskandarMissile.ConfigureSiloClip(baseCenter.z + RukayaIskandarVisualUtility.ClipLocalZ);
             }
-            if (pendingInMapStrike && pendingInMapTargetCell.IsValid)
+            if (pendingWorldStrike && pendingWorldTargetTile.Valid)
+            {
+                missile.ConfigureWorldStrike(
+                    pendingWorldOriginTile,
+                    pendingWorldTargetTile,
+                    pendingWorldTravelTicks,
+                    parent,
+                    Props.inMapStrikeKind,
+                    Props.worldStrikeDamage,
+                    Props.worldStrikeGoodwillPenalty,
+                    Props.inMapPreviewRadius,
+                    pendingWorldTargetObjectId);
+            }
+            else if (pendingInMapStrike && pendingInMapTargetCell.IsValid)
             {
                 missile.ConfigureInMapStrike(pendingInMapTargetCell, parent, Props.inMapStrikeKind, Props.inMapDescentDelayTicks);
             }
             pendingInMapStrike = false;
             pendingInMapTargetCell = IntVec3.Invalid;
+            pendingWorldStrike = false;
+            pendingWorldOriginTile = PlanetTile.Invalid;
+            pendingWorldTargetTile = PlanetTile.Invalid;
+            pendingWorldTravelTicks = 0;
+            pendingWorldTargetObjectId = -1;
         }
 
         public override void PostDestroy(DestroyMode mode, Map previousMap)
@@ -536,9 +577,9 @@ namespace RukayaRace.AirDefense
         private RukayaSAMMode NextMode()
         {
             int start = (int)mode;
-            for (int step = 1; step <= 3; step++)
+            for (int step = 1; step <= 4; step++)
             {
-                RukayaSAMMode candidate = (RukayaSAMMode)((start + step) % 3);
+                RukayaSAMMode candidate = (RukayaSAMMode)((start + step) % 4);
                 if (SupportsMode(candidate))
                     return candidate;
             }
@@ -549,7 +590,8 @@ namespace RukayaRace.AirDefense
         {
             int mask = (Props.supportsAntiAir ? 1 : 0)
                 | (Props.supportsAntiSurface ? 2 : 0)
-                | (Props.supportsInMapStrike ? 4 : 0);
+                | (Props.supportsInMapStrike ? 4 : 0)
+                | (Props.supportsWorldStrike ? 8 : 0);
             return ModeGizmoGroupKey + mask;
         }
 
@@ -560,6 +602,7 @@ namespace RukayaRace.AirDefense
                 case RukayaSAMMode.AntiAir: return RukayaSAMModeIcons.Get(Props.antiAirIconPath);
                 case RukayaSAMMode.AntiSurface: return RukayaSAMModeIcons.Get(Props.antiSurfaceIconPath);
                 case RukayaSAMMode.InMapStrike: return RukayaSAMModeIcons.Get(Props.inMapStrikeIconPath);
+                case RukayaSAMMode.WorldStrike: return RukayaSAMModeIcons.Get(Props.worldStrikeIconPath);
                 default: return BaseContent.BadTex;
             }
         }
@@ -571,6 +614,7 @@ namespace RukayaRace.AirDefense
                 case RukayaSAMMode.AntiAir: return "Rukaya_SAMMode_AntiAir_Label".Translate();
                 case RukayaSAMMode.AntiSurface: return "Rukaya_SAMMode_AntiSurface_Label".Translate();
                 case RukayaSAMMode.InMapStrike: return "Rukaya_SAMMode_InMapStrike_Label".Translate();
+                case RukayaSAMMode.WorldStrike: return "Rukaya_SAMMode_WorldStrike_Label".Translate();
                 default: return targetMode.ToString();
             }
         }
@@ -582,6 +626,7 @@ namespace RukayaRace.AirDefense
                 case RukayaSAMMode.AntiAir: return "Rukaya_SAMMode_AntiAir_Short".Translate();
                 case RukayaSAMMode.AntiSurface: return "Rukaya_SAMMode_AntiSurface_Short".Translate();
                 case RukayaSAMMode.InMapStrike: return "Rukaya_SAMMode_InMapStrike_Short".Translate();
+                case RukayaSAMMode.WorldStrike: return "Rukaya_SAMMode_WorldStrike_Short".Translate();
                 default: return targetMode.ToString();
             }
         }
@@ -602,6 +647,10 @@ namespace RukayaRace.AirDefense
                     return (Props.inMapStrikeKind == RukayaInMapStrikeKind.TacticalAntigrain
                         ? "Rukaya_SAMMode_InMapStrike_Iskandar_Desc"
                         : "Rukaya_SAMMode_InMapStrike_SAM_Desc").Translate();
+                case RukayaSAMMode.WorldStrike:
+                    return (Props.inMapStrikeKind == RukayaInMapStrikeKind.TacticalAntigrain
+                        ? "Rukaya_SAMMode_WorldStrike_Iskandar_Desc"
+                        : "Rukaya_SAMMode_WorldStrike_SAM_Desc").Translate(Props.worldStrikeRange);
                 default:
                     return string.Empty;
             }
@@ -647,6 +696,30 @@ namespace RukayaRace.AirDefense
                 yield return launchCmd;
             }
 
+            if (mode == RukayaSAMMode.WorldStrike && SupportsMode(RukayaSAMMode.WorldStrike))
+            {
+                Command_RukayaSingleLaunch worldCmd = new Command_RukayaSingleLaunch
+                {
+                    defaultLabel = "Rukaya_WorldStrike_Launch_Label".Translate(),
+                    defaultDesc = (Props.inMapStrikeKind == RukayaInMapStrikeKind.TacticalAntigrain
+                        ? "Rukaya_WorldStrike_Launch_Desc_Iskandar"
+                        : "Rukaya_WorldStrike_Launch_Desc_SAM").Translate(Props.worldStrikeRange),
+                    icon = ModeIcon(RukayaSAMMode.WorldStrike),
+                    action = BeginWorldTargeting
+                };
+                if (siloLaunchActive)
+                    worldCmd.Disable("Rukaya_SAMStrike_Disabled_Launching".Translate());
+                else if (parent.Spawned && parent.Position.Roofed(parent.Map))
+                    worldCmd.Disable("Rukaya_SAMStrike_Disabled_Roofed".Translate());
+                else if (!Ready)
+                    worldCmd.Disable("Rukaya_SAMStrike_Disabled_NotReady".Translate());
+                else if (parent.Map == null || !parent.Map.Tile.Valid)
+                    worldCmd.Disable("Rukaya_WorldStrike_Disabled_NoWorldTile".Translate());
+                else if (!Props.worldStrikeCanTargetSpace && parent.Map.Tile.LayerDef.isSpace)
+                    worldCmd.Disable("Rukaya_WorldStrike_Fail_CannotTargetSpace".Translate());
+                yield return worldCmd;
+            }
+
             if (DebugSettings.ShowDevGizmos)
             {
                 yield return new Command_Action
@@ -658,6 +731,11 @@ namespace RukayaRace.AirDefense
                         siloLaunchTick = 0;
                         pendingInMapStrike = false;
                         pendingInMapTargetCell = IntVec3.Invalid;
+                        pendingWorldStrike = false;
+                        pendingWorldOriginTile = PlanetTile.Invalid;
+                        pendingWorldTargetTile = PlanetTile.Invalid;
+                        pendingWorldTravelTicks = 0;
+                        pendingWorldTargetObjectId = -1;
                         if (missileAssembled)
                         {
                             missileAssembled = false;
@@ -721,6 +799,189 @@ namespace RukayaRace.AirDefense
             if (!parent.Spawned || parent.Map == null || !cell.IsValid)
                 return false;
             return cell.InBounds(parent.Map) && !cell.Fogged(parent.Map) && !parent.OccupiedRect().Contains(cell);
+        }
+
+        private void BeginWorldTargeting()
+        {
+            if (!Ready || parent.Map == null || !parent.Map.Tile.Valid)
+                return;
+
+            PlanetTile originTile = parent.Map.Tile;
+            CameraJumper.TryJump(CameraJumper.GetWorldTarget(parent));
+            Find.WorldSelector.ClearSelection();
+
+            PlanetLayer cachedLayer = null;
+            PlanetTile cachedRingCenter = PlanetTile.Invalid;
+            Texture2D icon = ModeIcon(RukayaSAMMode.WorldStrike);
+
+            Find.WorldTargeter.BeginTargeting(
+                target =>
+                {
+                    if (!Ready || !parent.Spawned || parent.Map == null)
+                        return true;
+
+                    WorldStrikeValidationResult validation = RukayaWorldStrikeUtility.ValidateTarget(
+                        originTile, target, Props.worldStrikeRange, Props.worldStrikeCanTargetSpace);
+
+                    if (!validation.valid)
+                    {
+                        Messages.Message(validation.failReason, MessageTypeDefOf.RejectInput, historical: false);
+                        return false;
+                    }
+
+                    if (RukayaWorldStrikeUtility.NeedsNonHostileConfirmation(validation, out Faction targetFaction, out string targetLabel))
+                    {
+                        string confirmText = "Rukaya_WorldStrike_ConfirmNonHostile".Translate(
+                            targetLabel,
+                            targetFaction.Name,
+                            Props.worldStrikeGoodwillPenalty.ToStringWithSign());
+
+                        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                            confirmText,
+                            () =>
+                            {
+                                if (Ready && parent.Spawned && parent.Map != null)
+                                {
+                                    TryLaunchWorldStrike(originTile, target.Tile, validation);
+                                    CameraJumper.TryHideWorld();
+                                }
+                            },
+                            destructive: true));
+                        return true;
+                    }
+
+                    TryLaunchWorldStrike(originTile, target.Tile, validation);
+                    return true;
+                },
+                canTargetTiles: true,
+                mouseAttachment: icon,
+                closeWorldTabWhenFinished: true,
+                onUpdate: () =>
+                {
+                    PlanetLayer selectedLayer = Find.WorldSelector.SelectedLayer;
+                    if (!RukayaWorldStrikeUtility.CanTargetLayer(originTile, selectedLayer, Props.worldStrikeCanTargetSpace))
+                        return;
+
+                    if (cachedLayer != selectedLayer)
+                    {
+                        cachedLayer = selectedLayer;
+                        cachedRingCenter = selectedLayer == originTile.Layer
+                            ? originTile
+                            : selectedLayer.GetClosestTile_NewTemp(originTile);
+                    }
+
+                    if (cachedRingCenter.Valid)
+                        GenDraw.DrawWorldRadiusRing(cachedRingCenter, Props.worldStrikeRange);
+                },
+                extraLabelGetter: target =>
+                {
+                    if (!target.IsValid || !target.Tile.Valid)
+                        return "Rukaya_WorldStrike_SelectHint".Translate(Props.worldStrikeRange);
+
+                    WorldStrikeValidationResult validation = RukayaWorldStrikeUtility.ValidateTarget(
+                        originTile, target, Props.worldStrikeRange, Props.worldStrikeCanTargetSpace);
+
+                    if (!validation.valid)
+                    {
+                        GUI.color = ColorLibrary.RedReadable;
+                        return validation.failReason;
+                    }
+
+                    int travelTicks = RukayaWorldStrikeUtility.EstimateTravelTicks(validation.distance, Props.worldStrikeTicksPerTile);
+                    string eta = travelTicks.ToStringTicksToPeriod();
+
+                    if (validation.generatedMap != null)
+                    {
+                        string mapName = validation.generatedMap.Parent?.LabelCap ?? "Rukaya_WorldStrike_UnknownMap".Translate().Resolve();
+                        return "Rukaya_WorldStrike_TargetLabel_GeneratedMap".Translate(
+                            mapName, validation.distance, Props.worldStrikeRange, eta);
+                    }
+
+                    string objName = validation.targetObject?.LabelCap ?? string.Empty;
+                    WorldComponent_RukayaWorldStrikes tracker = WorldComponent_RukayaWorldStrikes.Instance;
+                    float maxHp = WorldComponent_RukayaWorldStrikes.GetMaxIntegrity(validation.targetObject);
+                    float curHp = tracker != null && tracker.TryGetRecord(validation.targetObject, out WorldObjectBombardmentRecord rec)
+                        ? rec.currentIntegrity
+                        : maxHp;
+
+                    return "Rukaya_WorldStrike_TargetLabel_WorldObject".Translate(
+                        objName,
+                        validation.distance,
+                        Props.worldStrikeRange,
+                        eta,
+                        Mathf.CeilToInt(curHp),
+                        Mathf.CeilToInt(maxHp));
+                },
+                originForClosest: originTile,
+                showCancelButton: true);
+        }
+
+        public bool TryLaunchWorldStrike(PlanetTile originTile, PlanetTile destTile, WorldStrikeValidationResult validation)
+        {
+            if (!Ready || !SupportsMode(RukayaSAMMode.WorldStrike) || !originTile.Valid || !destTile.Valid)
+                return false;
+
+            int travelTicks = RukayaWorldStrikeUtility.EstimateTravelTicks(validation.distance, Props.worldStrikeTicksPerTile);
+            int targetObjId = validation.targetObject?.ID ?? -1;
+
+            bool launched = Props.isSilo
+                ? StartSiloWorldLaunch(originTile, destTile, travelTicks, targetObjId)
+                : LaunchRailWorldMissile(originTile, destTile, travelTicks, targetObjId);
+
+            if (launched)
+            {
+                string targetName = validation.targetObject?.LabelCap
+                    ?? validation.generatedMap?.Parent?.LabelCap
+                    ?? "Rukaya_WorldStrike_UnknownMap".Translate().Resolve();
+                Messages.Message(
+                    "Rukaya_WorldStrike_Launched_Msg".Translate(targetName, travelTicks.ToStringTicksToPeriod()),
+                    parent,
+                    MessageTypeDefOf.NeutralEvent,
+                    historical: false);
+            }
+
+            return launched;
+        }
+
+        private bool StartSiloWorldLaunch(PlanetTile originTile, PlanetTile destTile, int travelTicks, int targetObjId)
+        {
+            ConsumeForLaunch();
+            siloLaunchActive = true;
+            siloLaunchTick = 0;
+            pendingInMapStrike = false;
+            pendingInMapTargetCell = IntVec3.Invalid;
+            pendingWorldStrike = true;
+            pendingWorldOriginTile = originTile;
+            pendingWorldTargetTile = destTile;
+            pendingWorldTravelTicks = travelTicks;
+            pendingWorldTargetObjectId = targetObjId;
+            return true;
+        }
+
+        private bool LaunchRailWorldMissile(PlanetTile originTile, PlanetTile destTile, int travelTicks, int targetObjId)
+        {
+            Thing spawned = GenSpawn.Spawn(Props.missileDef, parent.Position, parent.Map);
+            if (!(spawned is Thing_RukayaSAMMissile missile))
+            {
+                Log.Error($"[Rukaya] {parent.def.defName}: {Props.missileDef?.defName} did not spawn as Thing_RukayaSAMMissile.");
+                spawned?.Destroy(DestroyMode.Vanish);
+                return false;
+            }
+            missile.Initialize(MissileOrigin(), LaunchDirection(), FlightAngle());
+            missile.ConfigureWorldStrike(
+                originTile,
+                destTile,
+                travelTicks,
+                parent,
+                Props.inMapStrikeKind,
+                Props.worldStrikeDamage,
+                Props.worldStrikeGoodwillPenalty,
+                Props.inMapPreviewRadius,
+                targetObjId);
+            ConsumeForLaunch();
+            Props.launchSound?.PlayOneShot(new TargetInfo(parent.Position, parent.Map));
+            FleckMaker.ThrowLightningGlow(parent.DrawPos, parent.Map, 2f);
+            return true;
         }
 
         public override string CompInspectStringExtra()
@@ -829,6 +1090,11 @@ namespace RukayaRace.AirDefense
             siloLaunchTick = 0;
             pendingInMapStrike = inMapStrike;
             pendingInMapTargetCell = inMapStrike ? targetCell : IntVec3.Invalid;
+            pendingWorldStrike = false;
+            pendingWorldOriginTile = PlanetTile.Invalid;
+            pendingWorldTargetTile = PlanetTile.Invalid;
+            pendingWorldTravelTicks = 0;
+            pendingWorldTargetObjectId = -1;
             return true;
         }
 

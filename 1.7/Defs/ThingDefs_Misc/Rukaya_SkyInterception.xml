@@ -186,4 +186,31 @@
       <drawSize>(2.7,2.7)</drawSize>
     </graphicData>
   </ThingDef>
+
+  <WorldObjectDef>
+    <defName>Rukaya_WorldStrikeMissile</defName>
+    <label>Rukaya strike missile</label>
+    <!-- 中文：卢卡娅战略打击导弹 -->
+    <description>A Rukaya guided missile in high-speed ballistic flight toward a designated world target.</description>
+    <!-- 中文翻译：一枚正沿高空弹道高速飞向指定世界目标的卢卡娅制导导弹。 -->
+    <worldObjectClass>RukayaRace.AirDefense.WorldObject_RukayaStrikeMissile</worldObjectClass>
+    <texture>Rukaya/Building/Rukaya_Iskandar/Rukaya_Iskandar_Missile</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>Rukaya/UI/Rukaya_Iskandar_AntiWorldTGT</expandingIconTexture>
+    <expandingIconDrawSize>1.15</expandingIconDrawSize>
+    <rotateGraphicWhenTraveling>true</rotateGraphicWhenTraveling>
+    <selectable>true</selectable>
+    <canHaveFaction>true</canHaveFaction>
+    <useDynamicDrawer>true</useDynamicDrawer>
+  </WorldObjectDef>
+
+  <LetterDef>
+    <defName>Rukaya_TerminalGuidanceLetter</defName>
+    <letterClass>RukayaRace.AirDefense.ChoiceLetter_RukayaTerminalGuidance</letterClass>
+    <color>(230, 145, 70)</color>
+    <flashColor>(255, 175, 95)</flashColor>
+    <flashInterval>60</flashInterval>
+    <bounce>true</bounce>
+    <arriveSound>LetterArrive_Good</arriveSound>
+  </LetterDef>
 </Defs>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Rukaya_Make_AntigrainWarhead.label>制造反粒子弹头</Rukaya_Make_AntigrainWarhead.label>
-  <Rukaya_Make_AntigrainWarhead.description>将高浓度活性物质稳定封装于高级零部件中，制造一枚反粒子弹头。</Rukaya_Make_AntigrainWarhead.description>
+  <Rukaya_Make_AntigrainWarhead.description>以铀、玻璃钢与高级零部件构建磁约束壳体，将高浓度活性物质稳定封装其中，制造一枚反粒子弹头。</Rukaya_Make_AntigrainWarhead.description>
   <Rukaya_Make_AntigrainWarhead.jobString>正在制造反粒子弹头。</Rukaya_Make_AntigrainWarhead.jobString>
 </LanguageData>

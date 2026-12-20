@@ -48,7 +48,7 @@ namespace RukayaRace.AirDefense
             }
             if (assemblyWorkTicks <= 0f)
                 yield return $"{parentDef.defName}: assemblyWorkTicks must be positive.";
-            if (!supportsAntiAir && !supportsAntiSurface && !supportsInMapStrike)
+            if (!supportsAntiAir && !supportsAntiSurface && !supportsInMapStrike && !supportsWorldStrike)
                 yield return $"{parentDef.defName}: at least one mode must be supported.";
 
             CompProperties_Refuelable fuel = null;
@@ -79,6 +79,7 @@ namespace RukayaRace.AirDefense
         public bool supportsAntiAir = true;
         public bool supportsAntiSurface = true;
         public bool supportsInMapStrike = true;
+        public bool supportsWorldStrike = false;
         public RukayaSAMMode defaultMode = RukayaSAMMode.AntiAir;
 
         public float antiAirReductionPercent = 0.40f;
@@ -89,6 +90,13 @@ namespace RukayaRace.AirDefense
         public string antiAirIconPath = "Rukaya/UI/Rukaya_SAM_AntiAir";
         public string antiSurfaceIconPath = "Rukaya/UI/Rukaya_SAM_AntiSurface";
         public string inMapStrikeIconPath = "Rukaya/UI/Rukaya_SAM_AntiMap";
+        public string worldStrikeIconPath = "Rukaya/UI/Rukaya_SAM_AntiWorldTGT";
+
+        public int worldStrikeRange = 80;
+        public bool worldStrikeCanTargetSpace = false;
+        public float worldStrikeDamage = 50f;
+        public int worldStrikeGoodwillPenalty = -25;
+        public int worldStrikeTicksPerTile = 5;
 
         public RukayaInMapStrikeKind inMapStrikeKind = RukayaInMapStrikeKind.SAMCluster;
         public float inMapPreviewRadius = 8.5f;

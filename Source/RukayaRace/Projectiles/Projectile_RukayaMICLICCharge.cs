@@ -3,6 +3,7 @@ using Verse;
 
 namespace RukayaRace.Projectiles
 {
+    [StaticConstructorOnStartup]
     public class Projectile_RukayaMICLICCharge : Projectile_Explosive
     {
         private Vector3 start;

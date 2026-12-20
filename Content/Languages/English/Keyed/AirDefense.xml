@@ -70,4 +70,104 @@
   <!-- 中文：状态：正在执行发射程序。 -->
   <Rukaya_SAM_NoComponents>No reachable {0} to assemble missile.</Rukaya_SAM_NoComponents>
   <!-- 中文：附近没有可用于组装导弹的{0}。 -->
+  <Rukaya_SAMMode_WorldStrike_Label>Mode: World strike</Rukaya_SAMMode_WorldStrike_Label>
+  <!-- 中文：模式：世界打击 -->
+  <Rukaya_SAMMode_WorldStrike_Short>World strike</Rukaya_SAMMode_WorldStrike_Short>
+  <!-- 中文：世界打击 -->
+  <Rukaya_SAMMode_WorldStrike_SAM_Desc>Long-range world-map targeting mode; does not fire automatically. Strikes world targets or orbital layer targets within {0} tiles. If the target has an active map on arrival, enters terminal guidance for precise impact selection. Click to switch mode.</Rukaya_SAMMode_WorldStrike_SAM_Desc>
+  <!-- 中文翻译：远距世界地图打击模式，不会自动发射。可打击 {0} 格射程内的世界目标或轨道层目标；若导弹抵达时目标已生成地图，将进入末制导由玩家精确选点。点击切换模式。 -->
+  <Rukaya_SAMMode_WorldStrike_Iskandar_Desc>Long-range world-map targeting mode; does not fire automatically. Launches a tactical ballistic missile at surface targets within {0} tiles. If the target has an active map on arrival, enters terminal guidance for precise impact selection. Click to switch mode.</Rukaya_SAMMode_WorldStrike_Iskandar_Desc>
+  <!-- 中文翻译：远距世界地图打击模式，不会自动发射。可向 {0} 格射程内的地表世界目标发射战术弹道导弹；若导弹抵达时目标已生成地图，将进入末制导由玩家精确选点。点击切换模式。 -->
+  <Rukaya_WorldStrike_Launch_Label>Designate world target</Rukaya_WorldStrike_Launch_Label>
+  <!-- 中文：指定世界目标 -->
+  <Rukaya_WorldStrike_Launch_Desc_SAM>Open the world map to launch an airburst fragmentation missile at a settlement, site, orbital target, or active map within {0} tiles.</Rukaya_WorldStrike_Launch_Desc_SAM>
+  <!-- 中文翻译：打开世界地图，向 {0} 格内的派系据点、事件点、轨道目标或已生成地图发射空爆破片集束导弹。 -->
+  <Rukaya_WorldStrike_Launch_Desc_Iskandar>Open the world map to launch an active-matter tactical ballistic missile at a surface settlement, site, or active map within {0} tiles.</Rukaya_WorldStrike_Launch_Desc_Iskandar>
+  <!-- 中文翻译：打开世界地图，向 {0} 格内的地表派系据点、事件点或已生成地图发射活性物质战术弹道导弹。 -->
+  <Rukaya_WorldStrike_Disabled_NoWorldTile>Launcher is not located on a valid world tile.</Rukaya_WorldStrike_Disabled_NoWorldTile>
+  <!-- 中文：发射井/发射架不在有效的世界地块上。 -->
+  <Rukaya_WorldStrike_SelectHint>Select a world target within {0} tiles</Rukaya_WorldStrike_SelectHint>
+  <!-- 中文：请选择 {0} 格射程内的世界目标 -->
+  <Rukaya_WorldStrike_Fail_Invalid>Invalid world target.</Rukaya_WorldStrike_Fail_Invalid>
+  <!-- 中文：无效的世界目标。 -->
+  <Rukaya_WorldStrike_Fail_SameTile>Use in-map strike mode for targets on this tile.</Rukaya_WorldStrike_Fail_SameTile>
+  <!-- 中文：当前地块请切换“地图内打击”模式。 -->
+  <Rukaya_WorldStrike_Fail_CannotTargetSpace>Tactical ballistic missiles cannot strike space or orbital layer targets.</Rukaya_WorldStrike_Fail_CannotTargetSpace>
+  <!-- 中文：战术弹道导弹无法打击太空或轨道层目标。 -->
+  <Rukaya_WorldStrike_Fail_OutOfRange>Out of range ({0}/{1} tiles).</Rukaya_WorldStrike_Fail_OutOfRange>
+  <!-- 中文：超出射程（{0}/{1} 格）。 -->
+  <Rukaya_WorldStrike_Fail_AlreadyDestroyed>Target has already been destroyed.</Rukaya_WorldStrike_Fail_AlreadyDestroyed>
+  <!-- 中文：该目标已被摧毁。 -->
+  <Rukaya_WorldStrike_Fail_PlayerObject>Cannot bombard an ungenerated friendly world object.</Rukaya_WorldStrike_Fail_PlayerObject>
+  <!-- 中文：无法轰炸未生成地图的己方世界物体。 -->
+  <Rukaya_WorldStrike_Fail_EmptyTile>Cannot strike empty terrain. Select a settlement, site, world event, or generated map.</Rukaya_WorldStrike_Fail_EmptyTile>
+  <!-- 中文：不允许打击空地，请选择派系据点、事件点或已生成地图。 -->
+  <Rukaya_WorldStrike_ConfirmNonHostile>Are you sure you want to launch a missile strike against {0} ({1})? This will change goodwill by {2} and may provoke open hostility.</Rukaya_WorldStrike_ConfirmNonHostile>
+  <!-- 中文翻译：确定要向非敌对目标 {0}（{1}）发射导弹吗？这将导致派系好感度变化 {2}，并可能引发全面敌对。 -->
+  <Rukaya_WorldStrike_TargetLabel_GeneratedMap>{0} (Active map)\nDistance {1}/{2} · Flight {3}\nEnters terminal guidance on arrival</Rukaya_WorldStrike_TargetLabel_GeneratedMap>
+  <!-- 中文翻译：{0}（已生成地图）\n距离 {1}/{2} 格 · 飞行 {3}\n抵达后进入末制导选点 -->
+  <Rukaya_WorldStrike_TargetLabel_WorldObject>{0}\nDistance {1}/{2} · Flight {3}\nIntegrity {4}/{5}</Rukaya_WorldStrike_TargetLabel_WorldObject>
+  <!-- 中文翻译：{0}\n距离 {1}/{2} 格 · 飞行 {3}\n目标耐久 {4}/{5} -->
+  <Rukaya_WorldStrike_Launched_Msg>Missile launched toward {0} (ETA: {1}).</Rukaya_WorldStrike_Launched_Msg>
+  <!-- 中文：导弹已发射，目标 {0}（预计飞达：{1}）。 -->
+  <Rukaya_WorldStrike_UnknownMap>Target sector</Rukaya_WorldStrike_UnknownMap>
+  <!-- 中文：目标区域 -->
+  <Rukaya_WorldStrike_MissileLabel_Iskandar>Rukaya tactical ballistic missile</Rukaya_WorldStrike_MissileLabel_Iskandar>
+  <!-- 中文：卢卡娅战术弹道导弹 -->
+  <Rukaya_WorldStrike_MissileLabel_SAM>Rukaya long-range SAM strike missile</Rukaya_WorldStrike_MissileLabel_SAM>
+  <!-- 中文：卢卡娅远程防空打击导弹 -->
+  <Rukaya_WorldStrike_MissileLabel_AwaitingTerminal>{0} (terminal guidance)</Rukaya_WorldStrike_MissileLabel_AwaitingTerminal>
+  <!-- 中文：{0}（末制导待命） -->
+  <Rukaya_WorldStrike_TerminalLocked_Msg>{0} terminal guidance locked. Descending to impact.</Rukaya_WorldStrike_TerminalLocked_Msg>
+  <!-- 中文：{0}已完成末制导锁定，正在俯冲命中目标。 -->
+  <Rukaya_WorldStrike_Aborted_Msg>{0} self-destructed in midair on command.</Rukaya_WorldStrike_Aborted_Msg>
+  <!-- 中文：{0}已按指令在空中自毁。 -->
+  <Rukaya_WorldStrike_TerminalGizmo_Label>Designate impact</Rukaya_WorldStrike_TerminalGizmo_Label>
+  <!-- 中文：指定末制导落点 -->
+  <Rukaya_WorldStrike_TerminalGizmo_Desc>Jump into the target map and choose the exact impact cell for this incoming missile.</Rukaya_WorldStrike_TerminalGizmo_Desc>
+  <!-- 中文翻译：切入目标地图，为正在待命的导弹精确指定最终落点。 -->
+  <Rukaya_WorldStrike_AbortGizmo_Label>Abort &amp; self-destruct</Rukaya_WorldStrike_AbortGizmo_Label>
+  <!-- 中文：中止并自毁 -->
+  <Rukaya_WorldStrike_AbortGizmo_Desc>Destroy the missile safely in high altitude without detonating over the map.</Rukaya_WorldStrike_AbortGizmo_Desc>
+  <!-- 中文翻译：令导弹在高空安全自毁，取消本次打击。 -->
+  <Rukaya_WorldStrike_Inspect_AwaitingTerminal>Status: On station above target map, awaiting terminal impact coordinates.</Rukaya_WorldStrike_Inspect_AwaitingTerminal>
+  <!-- 中文：状态：已抵达目标上空，等待指定末制导落点。 -->
+  <Rukaya_WorldStrike_Inspect_ETA>Estimated time to target: {0}</Rukaya_WorldStrike_Inspect_ETA>
+  <!-- 中文：预计飞达时间：{0} -->
+  <Rukaya_WorldStrike_InspectIntegrity>Bombardment integrity: {0}/{1} ({2}%)</Rukaya_WorldStrike_InspectIntegrity>
+  <!-- 中文：轰炸完整度：{0}/{1}（{2}%） -->
+  <Rukaya_WorldStrike_TerminalLetter_Title>Terminal guidance ready: {0}</Rukaya_WorldStrike_TerminalLetter_Title>
+  <!-- 中文：末制导就绪：{0} -->
+  <Rukaya_WorldStrike_TerminalLetter_Text>{0} has arrived over {1} and is awaiting terminal impact coordinates. Designate an impact point on the map, postpone to inspect the battlefield first, or abort and self-destruct the warhead.</Rukaya_WorldStrike_TerminalLetter_Text>
+  <!-- 中文翻译：{0}已抵达{1}上空，正在等待末制导落点坐标。你可以立即切入地图指定落点、稍后查看战场后再锁定，或下令中止并自毁弹头。 -->
+  <Rukaya_WorldStrike_TerminalLetter_Designate>Designate impact point</Rukaya_WorldStrike_TerminalLetter_Designate>
+  <!-- 中文：切入地图并指定落点 -->
+  <Rukaya_WorldStrike_TerminalLetter_Abort>Abort and self-destruct</Rukaya_WorldStrike_TerminalLetter_Abort>
+  <!-- 中文：中止并自毁弹头 -->
+  <Rukaya_WorldStrike_ArrivedAwaiting_Msg>{0} arrived above target map. Open the terminal guidance letter to lock impact coordinates.</Rukaya_WorldStrike_ArrivedAwaiting_Msg>
+  <!-- 中文：{0}已飞抵目标地图上空，请打开末制导信件指定落点。 -->
+  <Rukaya_WorldStrike_TargetGone_Msg>{0} reached its destination, but no valid world target remained.</Rukaya_WorldStrike_TargetGone_Msg>
+  <!-- 中文：{0}已飞抵目的地，但目标已消失。 -->
+  <Rukaya_WorldStrike_SettlementDestroyed_Title>Settlement destroyed: {0}</Rukaya_WorldStrike_SettlementDestroyed_Title>
+  <!-- 中文：据点已被摧毁：{0} -->
+  <Rukaya_WorldStrike_SettlementDestroyed_Body>{0} struck {1} directly and completely leveled the settlement, leaving only ruins behind.</Rukaya_WorldStrike_SettlementDestroyed_Body>
+  <!-- 中文翻译：{0}精准命中{1}并将其彻底夷为平地，原地只留下一片焦土废墟。 -->
+  <Rukaya_WorldStrike_SettlementDamaged_Title>Settlement bombarded: {0}</Rukaya_WorldStrike_SettlementDamaged_Title>
+  <!-- 中文：据点遭到导弹轰炸：{0} -->
+  <Rukaya_WorldStrike_SettlementDamaged_Body>{0} struck {1}, inflicting heavy structural damage. Remaining integrity: {2}/{3} ({4}%). The settlement will slowly repair if left unpressured.</Rukaya_WorldStrike_SettlementDamaged_Body>
+  <!-- 中文翻译：{0}命中了{1}并造成严重毁伤。当前剩余完整度：{2}/{3}（{4}%）。若未持续施压，该据点将随时间缓慢修复。 -->
+  <Rukaya_WorldStrike_SiteDestroyed_Title>Site destroyed: {0}</Rukaya_WorldStrike_SiteDestroyed_Title>
+  <!-- 中文：事件点已被摧毁：{0} -->
+  <Rukaya_WorldStrike_SiteDestroyed_Body>{0} struck {1} and obliterated all facilities at the site.</Rukaya_WorldStrike_SiteDestroyed_Body>
+  <!-- 中文翻译：{0}命中了{1}，彻底摧毁了该地点内的所有设施与目标。 -->
+  <Rukaya_WorldStrike_SiteDamaged_Title>Site bombarded: {0}</Rukaya_WorldStrike_SiteDamaged_Title>
+  <!-- 中文：事件点遭到导弹轰炸：{0} -->
+  <Rukaya_WorldStrike_SiteDamaged_Body>{0} struck {1} and damaged its fortifications. Remaining integrity: {2}/{3} ({4}%).</Rukaya_WorldStrike_SiteDamaged_Body>
+  <!-- 中文翻译：{0}命中了{1}并重创了其防御工事。当前剩余完整度：{2}/{3}（{4}%）。 -->
+  <Rukaya_WorldStrike_EventDestroyed_Title>World target destroyed: {0}</Rukaya_WorldStrike_EventDestroyed_Title>
+  <!-- 中文：世界事件点已摧毁：{0} -->
+  <Rukaya_WorldStrike_EventDestroyed_Body>{0} struck {1} and wiped out the location.</Rukaya_WorldStrike_EventDestroyed_Body>
+  <!-- 中文翻译：{0}命中并彻底摧毁了{1}。 -->
+  <Rukaya_WorldStrike_RetaliationWarning>Intelligence indicates {0} is mobilizing a retaliatory raid against our launch base.</Rukaya_WorldStrike_RetaliationWarning>
+  <!-- 中文翻译：情报显示，{0}正在集结力量，预计近期将对我方发射基地发动报复性袭击。 -->
 </LanguageData>

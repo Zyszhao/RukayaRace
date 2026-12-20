@@ -206,6 +206,7 @@
         <supportsAntiAir>true</supportsAntiAir>
         <supportsAntiSurface>true</supportsAntiSurface>
         <supportsInMapStrike>true</supportsInMapStrike>
+        <supportsWorldStrike>true</supportsWorldStrike>
         <defaultMode>AntiAir</defaultMode>
         <antiAirReductionPercent>0.40</antiAirReductionPercent>
         <antiAirMaxPoints>1600</antiAirMaxPoints>
@@ -214,6 +215,12 @@
         <antiAirIconPath>Rukaya/UI/Rukaya_SAM_AntiAir</antiAirIconPath>
         <antiSurfaceIconPath>Rukaya/UI/Rukaya_SAM_AntiSurface</antiSurfaceIconPath>
         <inMapStrikeIconPath>Rukaya/UI/Rukaya_SAM_AntiMap</inMapStrikeIconPath>
+        <worldStrikeIconPath>Rukaya/UI/Rukaya_SAM_AntiWorldTGT</worldStrikeIconPath>
+        <worldStrikeRange>80</worldStrikeRange>
+        <worldStrikeCanTargetSpace>true</worldStrikeCanTargetSpace>
+        <worldStrikeDamage>50</worldStrikeDamage>
+        <worldStrikeGoodwillPenalty>-25</worldStrikeGoodwillPenalty>
+        <worldStrikeTicksPerTile>5</worldStrikeTicksPerTile>
         <inMapStrikeKind>SAMCluster</inMapStrikeKind>
         <inMapPreviewRadius>8.5</inMapPreviewRadius>
         <inMapDescentDelayTicks>90</inMapDescentDelayTicks>

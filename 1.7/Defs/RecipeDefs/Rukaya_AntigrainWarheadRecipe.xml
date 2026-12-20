@@ -4,11 +4,11 @@
     <defName>Rukaya_Make_AntigrainWarhead</defName>
     <label>fabricate antigrain warhead</label>
     <!-- 中文：制造反粒子弹头 -->
-    <description>Synthesize an antigrain warhead by stabilizing concentrated active matter within advanced components.</description>
-    <!-- 中文翻译：将高浓度活性物质稳定封装于高级零部件中，制造一枚反粒子弹头。 -->
+    <description>Synthesize an antigrain warhead by stabilizing concentrated active matter within uranium, plasteel, and advanced components.</description>
+    <!-- 中文翻译：以铀、玻璃钢与高级零部件构建磁约束壳体，将高浓度活性物质稳定封装其中，制造一枚反粒子弹头。 -->
     <jobString>Fabricating antigrain warhead.</jobString>
     <!-- 中文翻译：正在制造反粒子弹头。 -->
-    <workAmount>12000</workAmount>
+    <workAmount>18000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
@@ -21,7 +21,7 @@
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </filter>
-        <count>150</count>
+        <count>240</count>
       </li>
       <li>
         <filter>
@@ -29,13 +29,31 @@
             <li>ComponentSpacer</li>
           </thingDefs>
         </filter>
-        <count>3</count>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Uranium</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
         <li>Rukaya_ActiveMatterContainer</li>
         <li>ComponentSpacer</li>
+        <li>Uranium</li>
+        <li>Plasteel</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>

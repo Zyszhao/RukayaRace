@@ -15,8 +15,8 @@
     <defName>Rukaya_Iskandar</defName>
     <label>Rukaya tactical missile silo</label>
     <!-- 中文：卢卡娅战术导弹发射井 -->
-    <description>A hardened underground tactical ballistic missile silo equipped with a side-sliding armored hatch and four-way exhaust flame trenches. Specialized exclusively for surface strikes, it intercepts approaching ground raids at long range and can launch precision active-matter warheads onto designated targets within the local sector. Reloading requires installing an antigrain warhead and components before fueling the missile with active propellant.</description>
-    <!-- 中文翻译：一座配有侧滑装甲井盖与四向导流槽排气口的加固地下战术弹道导弹发射井。该设施专精对地打击，可在远距离拦截来袭的敌方陆路部队，也可向当前地图内的指定坐标发射高威力活性物质战术弹头。重新装填须先安装反粒子弹头与零部件组装导弹，再加注活性推进剂。 -->
+    <description>A hardened underground tactical ballistic missile silo equipped with a side-sliding armored hatch and four-way exhaust flame trenches. Specialized exclusively for surface strikes, it intercepts approaching ground raids at long range and can launch precision active-matter warheads onto designated targets within the local sector or across the world map. Reloading requires installing an antigrain warhead, advanced components, and plasteel before fueling the missile with active propellant.</description>
+    <!-- 中文翻译：一座配有侧滑装甲井盖与四向导流槽排气口的加固地下战术弹道导弹发射井。该设施专精对地打击，可在远距离拦截来袭的敌方陆路部队，也可向当前地图内或世界地图上的指定目标发射高威力活性物质战术弹头。重新装填须先安装反粒子弹头、高级零部件与玻璃钢组装导弹，再加注活性推进剂。 -->
     <thingClass>Building</thingClass>
     <uiIconPath>Rukaya/Building/Rukaya_Iskandar/Rukaya_Iskandar_icon</uiIconPath>
     <category>Building</category>
@@ -52,20 +52,17 @@
     <constructEffect>ConstructMetal</constructEffect>
     <repairEffect>Repair</repairEffect>
     <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
-    <thingCategories>
-      <li>BuildingsSecurity</li>
-    </thingCategories>
     <selectable>true</selectable>
     <useHitPoints>true</useHitPoints>
     <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
     <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
     <costList>
       <Steel>650</Steel>
-      <Plasteel>100</Plasteel>
+      <Plasteel>180</Plasteel>
       <ComponentIndustrial>16</ComponentIndustrial>
-      <ComponentSpacer>6</ComponentSpacer>
+      <ComponentSpacer>8</ComponentSpacer>
       <Shell_AntigrainWarhead>1</Shell_AntigrainWarhead>
-      <Rukaya_ActiveMatterContainer>60</Rukaya_ActiveMatterContainer>
+      <Rukaya_ActiveMatterContainer>120</Rukaya_ActiveMatterContainer>
     </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
@@ -86,13 +83,13 @@
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </fuelFilter>
-        <fuelCapacity>60</fuelCapacity>
+        <fuelCapacity>120</fuelCapacity>
         <fuelMultiplier>1</fuelMultiplier>
         <initialFuelPercent>1</initialFuelPercent>
         <autoRefuelPercent>1</autoRefuelPercent>
         <showFuelGizmo>true</showFuelGizmo>
         <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
-        <minimumFueledThreshold>60</minimumFueledThreshold>
+        <minimumFueledThreshold>120</minimumFueledThreshold>
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
         <fuelIconPath>Rukaya/UI/Rukaya_RequireActiveMatter</fuelIconPath>
       </li>
@@ -101,25 +98,27 @@
         <missileDef>Rukaya_IskandarLaunchMissile</missileDef>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
         <assemblyIngredients>
-          <li>
-            <thingDef>Shell_AntigrainWarhead</thingDef>
-            <count>1</count>
-          </li>
-          <li>
-            <thingDef>ComponentIndustrial</thingDef>
-            <count>4</count>
-          </li>
+          <Shell_AntigrainWarhead>1</Shell_AntigrainWarhead>
+          <ComponentSpacer>2</ComponentSpacer>
+          <Plasteel>80</Plasteel>
         </assemblyIngredients>
-        <assemblyWorkTicks>360</assemblyWorkTicks>
-        <fuelPerMissile>60</fuelPerMissile>
+        <assemblyWorkTicks>480</assemblyWorkTicks>
+        <fuelPerMissile>120</fuelPerMissile>
         <supportsAntiAir>false</supportsAntiAir>
         <supportsAntiSurface>true</supportsAntiSurface>
         <supportsInMapStrike>true</supportsInMapStrike>
+        <supportsWorldStrike>true</supportsWorldStrike>
         <defaultMode>AntiSurface</defaultMode>
         <antiSurfaceReductionPercent>0.40</antiSurfaceReductionPercent>
         <antiSurfaceMaxPoints>1800</antiSurfaceMaxPoints>
         <antiSurfaceIconPath>Rukaya/UI/Rukaya_Iskandar_AntiGround</antiSurfaceIconPath>
         <inMapStrikeIconPath>Rukaya/UI/Rukaya_Iskandar_AntiMap</inMapStrikeIconPath>
+        <worldStrikeIconPath>Rukaya/UI/Rukaya_Iskandar_AntiWorldTGT</worldStrikeIconPath>
+        <worldStrikeRange>80</worldStrikeRange>
+        <worldStrikeCanTargetSpace>false</worldStrikeCanTargetSpace>
+        <worldStrikeDamage>100</worldStrikeDamage>
+        <worldStrikeGoodwillPenalty>-60</worldStrikeGoodwillPenalty>
+        <worldStrikeTicksPerTile>4</worldStrikeTicksPerTile>
         <inMapStrikeKind>TacticalAntigrain</inMapStrikeKind>
         <inMapPreviewRadius>18</inMapPreviewRadius>
         <inMapDescentDelayTicks>110</inMapDescentDelayTicks>
@@ -127,7 +126,7 @@
     </comps>
     <statBases>
       <SellPriceFactor>0.7</SellPriceFactor>
-      <MarketValue>5800</MarketValue>
+      <MarketValue>8500</MarketValue>
       <MaxHitPoints>1200</MaxHitPoints>
       <WorkToBuild>8000</WorkToBuild>
       <Flammability>0.1</Flammability>

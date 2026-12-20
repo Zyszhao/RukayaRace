@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using RukayaRace.Projectiles;
 using UnityEngine;
 using Verse;
@@ -41,6 +42,15 @@ namespace RukayaRace.AirDefense
         protected RukayaInMapStrikeKind inMapStrikeKind;
         protected int inMapDescentDelayTicks;
 
+        protected bool hasWorldTarget;
+        protected PlanetTile worldOriginTile = PlanetTile.Invalid;
+        protected PlanetTile worldTargetTile = PlanetTile.Invalid;
+        protected int worldTravelTicks = 60;
+        protected float worldStrikeDamage = 100f;
+        protected int worldGoodwillPenalty = -60;
+        protected float worldPreviewRadius = 18f;
+        protected int worldTargetObjectId = -1;
+
         public override Vector3 DrawPos => position;
 
         // The arrival scheduler uses the same steps as Tick, independent of camera position.
@@ -70,14 +80,56 @@ namespace RukayaRace.AirDefense
         public void ConfigureInMapStrike(IntVec3 targetCell, Thing launcher, RukayaInMapStrikeKind strikeKind, int descentDelayTicks)
         {
             hasInMapTarget = true;
+            hasWorldTarget = false;
             inMapTargetCell = targetCell;
             inMapLauncher = launcher;
             inMapStrikeKind = strikeKind;
             inMapDescentDelayTicks = Mathf.Max(1, descentDelayTicks);
         }
 
+        public void ConfigureWorldStrike(
+            PlanetTile originTile,
+            PlanetTile destTile,
+            int travelTicks,
+            Thing launcher,
+            RukayaInMapStrikeKind strikeKind,
+            float damage,
+            int goodwillPenalty,
+            float previewRadius,
+            int targetWorldObjectId)
+        {
+            hasWorldTarget = true;
+            hasInMapTarget = false;
+            worldOriginTile = originTile;
+            worldTargetTile = destTile;
+            worldTravelTicks = Mathf.Max(15, travelTicks);
+            inMapLauncher = launcher;
+            inMapStrikeKind = strikeKind;
+            worldStrikeDamage = damage;
+            worldGoodwillPenalty = goodwillPenalty;
+            worldPreviewRadius = previewRadius;
+            worldTargetObjectId = targetWorldObjectId;
+        }
+
         protected void HandOffInMapStrikeIfNeeded()
         {
+            if (hasWorldTarget && worldTargetTile.Valid)
+            {
+                PlanetTile origin = worldOriginTile.Valid ? worldOriginTile : (Map != null ? Map.Tile : PlanetTile.Invalid);
+                RukayaWorldStrikeUtility.SpawnWorldMissile(
+                    origin,
+                    worldTargetTile,
+                    worldTravelTicks,
+                    inMapStrikeKind,
+                    worldStrikeDamage,
+                    worldGoodwillPenalty,
+                    worldPreviewRadius,
+                    worldTargetObjectId,
+                    inMapLauncher);
+                hasWorldTarget = false;
+                return;
+            }
+
             if (hasInMapTarget && inMapTargetCell.IsValid && Map != null)
             {
                 Map.GetComponent<MapComponent_RukayaSAMRaids>()?.EnqueueInMapStrike(
@@ -99,6 +151,14 @@ namespace RukayaRace.AirDefense
             Scribe_References.Look(ref inMapLauncher, "rukayaSAMInMapLauncher");
             Scribe_Values.Look(ref inMapStrikeKind, "rukayaSAMInMapStrikeKind", RukayaInMapStrikeKind.SAMCluster);
             Scribe_Values.Look(ref inMapDescentDelayTicks, "rukayaSAMInMapDescentDelay", 90);
+            Scribe_Values.Look(ref hasWorldTarget, "rukayaSAMHasWorldTarget", false);
+            Scribe_Values.Look(ref worldOriginTile, "rukayaSAMWorldOriginTile", PlanetTile.Invalid);
+            Scribe_Values.Look(ref worldTargetTile, "rukayaSAMWorldTargetTile", PlanetTile.Invalid);
+            Scribe_Values.Look(ref worldTravelTicks, "rukayaSAMWorldTravelTicks", 60);
+            Scribe_Values.Look(ref worldStrikeDamage, "rukayaSAMWorldStrikeDamage", 100f);
+            Scribe_Values.Look(ref worldGoodwillPenalty, "rukayaSAMWorldGoodwillPenalty", -60);
+            Scribe_Values.Look(ref worldPreviewRadius, "rukayaSAMWorldPreviewRadius", 18f);
+            Scribe_Values.Look(ref worldTargetObjectId, "rukayaSAMWorldTargetObjectId", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 position.y = AltitudeLayer.Skyfaller.AltitudeFor();

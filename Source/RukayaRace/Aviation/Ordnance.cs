@@ -23,6 +23,7 @@ public static class Ordnance
     private static readonly ThingDef[] CachedProjectileDefs = new ThingDef[Enum.GetValues(typeof(AttackKind)).Length];
     private static ThingDef cachedIncendiaryShellDef;
     private static ThingDef cachedAntigrainShellDef;
+    private static ThingDef cachedActiveMatterContainerDef;
     public static ThingDef ProjectileDef(AttackKind kind)
     {
         int idx = (int)kind;
@@ -48,7 +49,13 @@ public static class Ordnance
         StoreKind.Rocket => new() { (ThingDefOf.Steel, count * 2), (ThingDefOf.Chemfuel, count) },
         StoreKind.Cannon => new() { (ThingDefOf.Steel, Mathf.CeilToInt(count / 20f)) },
         StoreKind.GroundMissile => new() { (ThingDefOf.Shell_HighExplosive, count), (ThingDefOf.ComponentIndustrial, count * 2) },
-        StoreKind.ActiveMatterMissile => new() { (cachedAntigrainShellDef ??= DefDatabase<ThingDef>.GetNamed("Shell_AntigrainWarhead"), count), (ThingDefOf.ComponentIndustrial, count * 4) },
+        StoreKind.ActiveMatterMissile => new()
+        {
+            (cachedAntigrainShellDef ??= DefDatabase<ThingDef>.GetNamed("Shell_AntigrainWarhead"), count),
+            (ThingDefOf.ComponentSpacer, count * 2),
+            (ThingDefOf.Plasteel, count * 60),
+            (cachedActiveMatterContainerDef ??= DefDatabase<ThingDef>.GetNamed("Rukaya_ActiveMatterContainer"), count * 40)
+        },
         _ => new()
     };
 }
