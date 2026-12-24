@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections.Concurrent;
 using RimWorld;
 using Verse;
 
@@ -82,7 +82,7 @@ namespace RukayaRace.Flight
         }
 
         private static readonly BodyPartDef WingPartDef = DefDatabase<BodyPartDef>.GetNamedSilentFail("Rukaya_Wing");
-        private static readonly Dictionary<string, WingSide> SideCache = new Dictionary<string, WingSide>(System.StringComparer.Ordinal);
+        private static readonly ConcurrentDictionary<string, WingSide> SideCache = new ConcurrentDictionary<string, WingSide>(System.StringComparer.Ordinal);
 
         public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
         {
@@ -181,23 +181,20 @@ namespace RukayaRace.Flight
                 return WingSide.None;
             }
 
-            if (SideCache.TryGetValue(path, out WingSide cached))
-            {
-                return cached;
-            }
+            return SideCache.GetOrAdd(path, ComputeSideForPath);
+        }
 
-            WingSide side = WingSide.None;
+        private static WingSide ComputeSideForPath(string path)
+        {
             if (path.IndexOf("LeftWing", System.StringComparison.Ordinal) >= 0)
             {
-                side = WingSide.Left;
+                return WingSide.Left;
             }
-            else if (path.IndexOf("RightWing", System.StringComparison.Ordinal) >= 0)
+            if (path.IndexOf("RightWing", System.StringComparison.Ordinal) >= 0)
             {
-                side = WingSide.Right;
+                return WingSide.Right;
             }
-
-            SideCache[path] = side;
-            return side;
+            return WingSide.None;
         }
 
     }

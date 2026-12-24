@@ -349,6 +349,40 @@
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName='Rukaya_Shotgun']/tradeTags</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName='Rukaya_Shotgun']/tradeTags</xpath>
+          <value>
+            <li>Rukaya_TradeArmsII</li>
+          </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName='Rukaya_Shotgun']</xpath>
+          <value>
+            <tradeTags>
+              <li>Rukaya_TradeArmsII</li>
+            </tradeTags>
+          </value>
+        </nomatch>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName='Rukaya_AntiMaterialRifle']/tradeTags</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName='Rukaya_AntiMaterialRifle']/tradeTags</xpath>
+          <value>
+            <li>Rukaya_TradeArmsII</li>
+          </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName='Rukaya_AntiMaterialRifle']</xpath>
+          <value>
+            <tradeTags>
+              <li>Rukaya_TradeArmsII</li>
+            </tradeTags>
+          </value>
+        </nomatch>
+      </li>
+      <li Class="PatchOperationConditional">
         <xpath>Defs/ThingDef[defName='Rukaya_ATGMLauncher']/tradeTags</xpath>
         <match Class="PatchOperationAdd">
           <xpath>Defs/ThingDef[defName='Rukaya_ATGMLauncher']/tradeTags</xpath>
@@ -409,6 +443,23 @@
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/ThingDef[defName='Rukaya_LaserRifle']</xpath>
+          <value>
+            <tradeTags>
+              <li>Rukaya_TradeArmsIII</li>
+            </tradeTags>
+          </value>
+        </nomatch>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName='Rukaya_LaserSMG']/tradeTags</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName='Rukaya_LaserSMG']/tradeTags</xpath>
+          <value>
+            <li>Rukaya_TradeArmsIII</li>
+          </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName='Rukaya_LaserSMG']</xpath>
           <value>
             <tradeTags>
               <li>Rukaya_TradeArmsIII</li>

@@ -19,10 +19,10 @@
                  服装身份词条（Rukaya_Dress_Civilian / _Service / _Officer / _Field）
                  直接写在各自服装 Def 的本地 <tags> 里 —— 补丁在 XmlInheritance.Resolve()
                  之前执行，看不到继承来的 <apparel>/<tags>，写进补丁会静默失效并刷红字。
-       装备状态：武器全部为现有武器；正规军服装用现成美术的两套套装
-                 （阿富汗卡套 = 军服 + 阿富汗卡帽；正装套 = 正装制服 + 正装贝雷帽），
-                 原先三件美术占位的正规军制式装备（野战服 / 野战护甲 / 野战钢盔）
-                 已按需求删除。
+       装备状态：武器全部为现有武器；正规军统一继承 Rukaya_RegularPawnBase：
+                 品质 Good、必穿 Rukaya_FlakVest 防弹背心、必戴 Rukaya_RegularHelmet
+                 （钢盔 / 重型防弹头盔），布帽留给民兵与礼服/常服使用；
+                 躯干常服仍从阿富汗卡套与正装套（Rukaya_Dress_Service）中抽取。
 
        【重要·动力甲泄漏防线】
        XmlInheritance 对 <li> 是「追加」语义，所以 Rukaya_Armour 与 Rukaya_ArmourHelmet /
@@ -73,8 +73,8 @@
 
   <!-- 特战队公共基线：精英装备、高抗性、生物锁武器 -->
   <PawnKindDef ParentName="Rukaya_MilitaryPawnBase" Name="Rukaya_SpecialOpsPawnBase" Abstract="True">
-    <combatPower>270</combatPower>
-    <itemQuality>Masterwork</itemQuality>
+    <combatPower>360</combatPower>
+    <itemQuality>Excellent</itemQuality>
     <gearHealthRange>0.9~1.0</gearHealthRange>
     <initialWillRange>60~90</initialWillRange>
     <initialResistanceRange>60~90</initialResistanceRange>
@@ -215,7 +215,7 @@
     <defName>Rukaya_MilitiaSupport</defName>
     <label>Rukaya militia support</label>
     <!-- 中文：卢卡娅民兵支援兵 -->
-    <combatPower>220</combatPower>
+    <combatPower>290</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <gearHealthRange>0.5~1.0</gearHealthRange>
     <weaponMoney>700~1500</weaponMoney>
@@ -254,31 +254,21 @@
 
   <!-- ==================== 正规军（Regular）· T2 为主 ==================== -->
 
-  <!-- 正规军步兵：冲锋枪 + 三种突击步枪变体（制式主力宽口径） -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
-    <defName>Rukaya_RegularRifleman</defName>
-    <label>Rukaya regular rifleman</label>
-    <!-- 中文：卢卡娅正规军步枪手 -->
-    <combatPower>125</combatPower>
-    <weaponMoney>400~1200</weaponMoney>
-    <weaponTags>
-      <li>Rukaya_T2_Rifle</li>
-    </weaponTags>
+  <!-- 正规军公共基线：Good 品质、必穿防弹背心、必戴军用头盔（钢盔/重型防弹盔） -->
+  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase" Name="Rukaya_RegularPawnBase" Abstract="True">
+    <itemQuality>Good</itemQuality>
     <apparelMoney>2000~3500</apparelMoney>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
     <apparelTags>
       <li>Rukaya_Dress_Service</li>
+      <li>Rukaya_RegularHelmet</li>
       <li>Rukaya_Underwear</li>
     </apparelTags>
     <apparelDisallowTags>
       <li>Rukaya_PowerArmor</li>
     </apparelDisallowTags>
+    <apparelRequired>
+      <li>Rukaya_FlakVest</li>
+    </apparelRequired>
     <specificApparelRequirements>
       <li>
         <bodyPartGroup>Torso</bodyPartGroup>
@@ -288,7 +278,7 @@
       <li>
         <bodyPartGroup>UpperHead</bodyPartGroup>
         <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
+        <requiredTag>Rukaya_RegularHelmet</requiredTag>
       </li>
     </specificApparelRequirements>
     <backstoryFilters>
@@ -302,10 +292,22 @@
         </categoriesAdulthood>
       </li>
     </backstoryFilters>
+  </PawnKindDef>
+
+  <!-- 正规军步兵：冲锋枪 + 三种突击步枪变体（制式主力宽口径） -->
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
+    <defName>Rukaya_RegularRifleman</defName>
+    <label>Rukaya regular rifleman</label>
+    <!-- 中文：卢卡娅正规军步枪手 -->
+    <combatPower>155</combatPower>
+    <weaponMoney>400~1200</weaponMoney>
+    <weaponTags>
+      <li>Rukaya_T2_Rifle</li>
+    </weaponTags>
     <skills>
       <li>
         <skill>Shooting</skill>
-        <range>6~11</range>
+        <range>8~13</range>
       </li>
       <li>
         <skill>Melee</skill>
@@ -315,165 +317,33 @@
   </PawnKindDef>
 
   <!-- 正规军掷弹兵：榴弹发射器 / 榴弹手枪 -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
     <defName>Rukaya_RegularGrenadier</defName>
     <label>Rukaya regular grenadier</label>
     <!-- 中文：卢卡娅正规军掷弹兵 -->
-    <combatPower>150</combatPower>
+    <combatPower>185</combatPower>
     <weaponMoney>350~1200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_GrenadeLauncher</li>
     </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
-        <range>5~10</range>
+        <range>7~12</range>
       </li>
     </skills>
   </PawnKindDef>
 
   <!-- 正规军机枪手：轻机枪 -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
     <defName>Rukaya_RegularMachinegunner</defName>
     <label>Rukaya regular machinegunner</label>
     <!-- 中文：卢卡娅正规军机枪手 -->
-    <combatPower>135</combatPower>
+    <combatPower>120</combatPower>
     <weaponMoney>600~1500</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_LMG</li>
     </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
-    <skills>
-      <li>
-        <skill>Shooting</skill>
-        <range>6~11</range>
-      </li>
-    </skills>
-  </PawnKindDef>
-
-  <!-- 正规军精确射手：精确射手步枪（T2 内的精确火力） -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
-    <defName>Rukaya_RegularMarksman</defName>
-    <label>Rukaya regular marksman</label>
-    <!-- 中文：卢卡娅正规军精确射手 -->
-    <combatPower>130</combatPower>
-    <weaponMoney>700~1500</weaponMoney>
-    <weaponTags>
-      <li>Rukaya_T2_Marksman</li>
-    </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
@@ -482,120 +352,62 @@
     </skills>
   </PawnKindDef>
 
+  <!-- 正规军精确射手：精确射手步枪（T2 内的精确火力） -->
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
+    <defName>Rukaya_RegularMarksman</defName>
+    <label>Rukaya regular marksman</label>
+    <!-- 中文：卢卡娅正规军精确射手 -->
+    <combatPower>145</combatPower>
+    <weaponMoney>700~1500</weaponMoney>
+    <weaponTags>
+      <li>Rukaya_T2_Marksman</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~15</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
   <!-- 正规军反装甲/攻坚：无后坐力炮，每队至多一名 -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
     <defName>Rukaya_RegularRecoilless</defName>
     <label>Rukaya regular recoilless gunner</label>
     <!-- 中文：卢卡娅正规军无后坐力炮手 -->
-    <combatPower>145</combatPower>
+    <combatPower>175</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <weaponMoney>800~1600</weaponMoney>
     <weaponTags>
       <li>Rukaya_T2_Recoilless</li>
     </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
-        <range>6~11</range>
+        <range>8~13</range>
       </li>
     </skills>
   </PawnKindDef>
 
   <!-- 正规军破门手：固定抽取 T1 十字镐，以 Demolish 攻击承担低级破墙袭击，配发护盾腰带掩护近身。 -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
     <defName>Rukaya_RegularBreacher</defName>
     <label>Rukaya regular breacher</label>
     <!-- 中文：卢卡娅正规军破门手 -->
-    <combatPower>120</combatPower>
+    <combatPower>105</combatPower>
     <isGoodBreacher>true</isGoodBreacher>
     <!-- 和原版专职破墙兵一样放开装备预算；专用标签保证只生成十字镐，避免预算抽低后空手。 -->
     <weaponMoney>9999~9999</weaponMoney>
     <weaponTags>
       <li>Rukaya_T1_BreachingPickaxe</li>
     </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
     <apparelRequired>
       <li>Apparel_ShieldBelt</li>
     </apparelRequired>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
     <skills>
       <li>
         <skill>Melee</skill>
-        <range>6~11</range>
+        <range>8~13</range>
       </li>
       <li>
         <skill>Shooting</skill>
@@ -605,58 +417,20 @@
   </PawnKindDef>
 
   <!-- 正规军工兵：T1 越级岗位，工兵铲 / 战地十字镐，配发护盾腰带掩护近身。 -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
     <defName>Rukaya_RegularSapper</defName>
     <label>Rukaya regular sapper</label>
     <!-- 中文：卢卡娅正规军工兵 -->
-    <combatPower>105</combatPower>
+    <combatPower>85</combatPower>
     <!-- Mining 4~9 已满足原版备用工兵的最低采矿等级；工具自带 Demolish。 -->
     <canBeSapper>true</canBeSapper>
     <weaponMoney>300~1200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T1_MeleeTool</li>
     </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
     <apparelRequired>
       <li>Apparel_ShieldBelt</li>
     </apparelRequired>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
     <skills>
       <li>
         <skill>Construction</skill>
@@ -668,114 +442,45 @@
       </li>
       <li>
         <skill>Melee</skill>
-        <range>3~6</range>
+        <range>5~8</range>
       </li>
     </skills>
   </PawnKindDef>
 
-  <!-- 正规军狙击手：T2 精确射手步枪，更高射击技能，每队至多一名 -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+  <!-- 正规军狙击手：T2 反器材步枪，更高射击技能，每队至多一名 -->
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
     <defName>Rukaya_RegularSniper</defName>
     <label>Rukaya regular sniper</label>
     <!-- 中文：卢卡娅正规军狙击手 -->
-    <combatPower>145</combatPower>
+    <combatPower>135</combatPower>
     <maxPerGroup>1</maxPerGroup>
-    <weaponMoney>700~1500</weaponMoney>
+    <weaponMoney>900~1800</weaponMoney>
     <weaponTags>
-      <li>Rukaya_T2_Marksman</li>
+      <li>Rukaya_T2_AntiMateriel</li>
     </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
-    <!-- 正规军制式服装：两套现成美术的套装随机 —— 阿富汗卡套（军服 + 阿富汗卡帽）
-         与正装套（正装制服 + 正装贝雷帽）。两套的四件都带 Rukaya_Dress_Service 词条，
-         所以躯干 / 头部各用一次 requiredTag 锁位，具体抽到哪一件由 commonality 决定。
-         躯干必须钉死贴身层，否则 Rukaya_TrenchCoat（Shell 层、同词条、覆盖 Torso）
-         会被当成躯干件选中，生成出只穿外套的士兵。
-         注：原三件占位符（Rukaya_FieldUniform / FieldVest / FieldHelmet）已按需求删除，
-         正规军不再有护甲与钢盔。 -->
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
-        <range>9~14</range>
+        <range>11~16</range>
       </li>
     </skills>
   </PawnKindDef>
 
   <!-- 正规军空爆手：三联空爆发射器，每队至多一名 -->
-  <PawnKindDef ParentName="Rukaya_MilitaryPawnBase">
+  <PawnKindDef ParentName="Rukaya_RegularPawnBase">
     <defName>Rukaya_RegularAirburst</defName>
     <label>Rukaya regular airburst gunner</label>
     <!-- 中文：卢卡娅正规军空爆手 -->
-    <combatPower>250</combatPower>
+    <combatPower>320</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <weaponMoney>700~1500</weaponMoney>
     <weaponTags>
       <li>Rukaya_T1_SupportLauncher</li>
     </weaponTags>
-    <apparelMoney>2000~3500</apparelMoney>
-    <apparelTags>
-      <li>Rukaya_Dress_Service</li>
-      <li>Rukaya_Underwear</li>
-    </apparelTags>
-    <apparelDisallowTags>
-      <li>Rukaya_PowerArmor</li>
-    </apparelDisallowTags>
-    <specificApparelRequirements>
-      <li>
-        <bodyPartGroup>Torso</bodyPartGroup>
-        <apparelLayer>OnSkin</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-      <li>
-        <bodyPartGroup>UpperHead</bodyPartGroup>
-        <apparelLayer>Overhead</apparelLayer>
-        <requiredTag>Rukaya_Dress_Service</requiredTag>
-      </li>
-    </specificApparelRequirements>
-    <backstoryFilters>
-      <li>
-        <commonality>1.0</commonality>
-        <categoriesChildhood>
-          <li>Rukaya_ChildGeneral</li>
-        </categoriesChildhood>
-        <categoriesAdulthood>
-          <li>Rukaya_AdultMilitary</li>
-        </categoriesAdulthood>
-      </li>
-    </backstoryFilters>
     <skills>
       <li>
         <skill>Shooting</skill>
-        <range>7~12</range>
+        <range>9~14</range>
       </li>
     </skills>
   </PawnKindDef>
@@ -920,7 +625,7 @@
     <defName>Rukaya_SpetsnazAssault</defName>
     <label>Rukaya special operations assault</label>
     <!-- 中文：卢卡娅特战突击手 -->
-    <weaponMoney>1500~3000</weaponMoney>
+    <weaponMoney>1800~3200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T3_Laser</li>
       <li>Rukaya_T3_Shotgun</li>
@@ -961,6 +666,7 @@
     <defName>Rukaya_SpetsnazAntiArmor</defName>
     <label>Rukaya special operations anti-armour</label>
     <!-- 中文：卢卡娅特战反装甲手 -->
+    <combatPower>380</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <weaponMoney>1800~3200</weaponMoney>
     <weaponTags>
@@ -997,6 +703,7 @@
     <defName>Rukaya_SpetsnazBlade</defName>
     <label>Rukaya special operations blade</label>
     <!-- 中文：卢卡娅特战近战兵 -->
+    <combatPower>260</combatPower>
     <weaponMoney>1500~2200</weaponMoney>
     <weaponTags>
       <li>Rukaya_T3_MeleeBlade</li>
@@ -1022,7 +729,7 @@
     <defName>Rukaya_SpetsnazAirburst</defName>
     <label>Rukaya special operations airburst gunner</label>
     <!-- 中文：卢卡娅特战空爆手 -->
-    <combatPower>300</combatPower>
+    <combatPower>390</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <weaponMoney>1500~3000</weaponMoney>
     <weaponTags>

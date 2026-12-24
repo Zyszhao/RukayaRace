@@ -1,4 +1,6 @@
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading;
 using Verse;
 
 namespace RukayaRace.Flight
@@ -17,16 +19,17 @@ namespace RukayaRace.Flight
         }
 
         private static BodyPartDef cachedWingPartDef;
-        private static readonly Dictionary<BodyDef, BodyWingParts> BodyPartsCache = new Dictionary<BodyDef, BodyWingParts>();
+        private static readonly ConcurrentDictionary<BodyDef, BodyWingParts> BodyPartsCache = new ConcurrentDictionary<BodyDef, BodyWingParts>();
         private static HashSet<ThingDef> cachedFlightCapableDefs;
 
         internal static HashSet<ThingDef> FlightCapableDefs
         {
             get
             {
-                if (cachedFlightCapableDefs != null)
+                HashSet<ThingDef> existing = Volatile.Read(ref cachedFlightCapableDefs);
+                if (existing != null)
                 {
-                    return cachedFlightCapableDefs;
+                    return existing;
                 }
 
                 HashSet<ThingDef> set = new HashSet<ThingDef>();
@@ -40,7 +43,7 @@ namespace RukayaRace.Flight
                     }
                 }
 
-                cachedFlightCapableDefs = set;
+                Volatile.Write(ref cachedFlightCapableDefs, set);
                 return set;
             }
         }
@@ -54,14 +57,20 @@ namespace RukayaRace.Flight
                 return;
             }
 
-            if (BodyPartsCache.TryGetValue(body, out BodyWingParts cached))
+            BodyWingParts parts = BodyPartsCache.GetOrAdd(body, ComputeWingParts);
+            left = parts.left;
+            right = parts.right;
+        }
+
+        private static BodyWingParts ComputeWingParts(BodyDef body)
+        {
+            BodyPartDef wingDef = Volatile.Read(ref cachedWingPartDef);
+            if (wingDef == null)
             {
-                left = cached.left;
-                right = cached.right;
-                return;
+                wingDef = DefDatabase<BodyPartDef>.GetNamedSilentFail("Rukaya_Wing");
+                Volatile.Write(ref cachedWingPartDef, wingDef);
             }
 
-            BodyPartDef wingDef = cachedWingPartDef ??= DefDatabase<BodyPartDef>.GetNamedSilentFail("Rukaya_Wing");
             BodyWingParts parts = default;
             if (wingDef != null)
             {
@@ -85,9 +94,7 @@ namespace RukayaRace.Flight
                 }
             }
 
-            BodyPartsCache[body] = parts;
-            left = parts.left;
-            right = parts.right;
+            return parts;
         }
 
         private static bool IsFlightReadyWing(HediffSet health, BodyPartRecord part)

@@ -6,10 +6,10 @@
        7 个具体底盘各自拥有独立 description，因此在这里逐个注入中文译文。 -->
 
   <Rukaya_MechChassis_Laser.label>卢卡娅通用机械“激光型”</Rukaya_MechChassis_Laser.label>
-  <Rukaya_MechChassis_Laser.description>搭载聚焦激光炮塔的螺旋推进式卢卡娅战斗机械体，能以持续高能光束灼烧目标，也可转为防空拦截来袭炮弹与敌方空投仓。</Rukaya_MechChassis_Laser.description>
+  <Rukaya_MechChassis_Laser.description>搭载聚焦激光炮塔的螺旋推进式卢卡娅战斗机械体，能以持续高能光束灼烧目标，也可转为近程防空，瞬时拦截来袭炮弹、弧线投射物与低空飞行单位。</Rukaya_MechChassis_Laser.description>
 
   <Rukaya_MechChassis_MachineCannon.label>卢卡娅通用机械“机炮型”</Rukaya_MechChassis_MachineCannon.label>
-  <Rukaya_MechChassis_MachineCannon.description>装备高射速自动机炮的螺旋推进式卢卡娅火力支援机械体，擅长以密集连射压制开阔地带的步兵，并兼顾近程防空。</Rukaya_MechChassis_MachineCannon.description>
+  <Rukaya_MechChassis_MachineCannon.description>装备高射速自动机炮的螺旋推进式卢卡娅火力支援机械体，擅长以密集连射压制开阔地带的步兵，并兼顾近程防空，持续拦截来袭炮弹、弧线投射物与低空飞行单位。</Rukaya_MechChassis_MachineCannon.description>
 
   <Rukaya_MechChassis_MineSweeper.label>卢卡娅通用机械“扫雷索型”</Rukaya_MechChassis_MineSweeper.label>
   <Rukaya_MechChassis_MineSweeper.description>搭载火箭拖曳扫雷索的卢卡娅破障机械体，发射越过掩体的爆破索并在落地后沿通路依次引爆。</Rukaya_MechChassis_MineSweeper.description>

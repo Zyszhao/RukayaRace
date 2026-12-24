@@ -114,6 +114,13 @@
   </Operation>
 
   <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Rukaya_Shotgun"]/weaponTags</xpath>
+    <value>
+      <li>Rukaya_T2_Rifle</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="Rukaya_AssaultRifleFlame"]/weaponTags</xpath>
     <value>
       <li>Rukaya_T2_Rifle</li>
@@ -132,7 +139,6 @@
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="Rukaya_AssaultRifleRadar"]/weaponTags</xpath>
     <value>
-      <li>Rukaya_T2_Rifle</li>
       <li>Rukaya_T2_Recon</li>
     </value>
   </Operation>
@@ -181,6 +187,13 @@
   </Operation>
 
   <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Rukaya_AntiMaterialRifle"]/weaponTags</xpath>
+    <value>
+      <li>Rukaya_T2_AntiMateriel</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="Rukaya_SledgeHammer"]/weaponTags</xpath>
     <value>
       <li>Rukaya_T2_MeleeBreach</li>
@@ -206,6 +219,13 @@
 
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="Rukaya_LaserRifle"]/weaponTags</xpath>
+    <value>
+      <li>Rukaya_T3_Laser</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Rukaya_LaserSMG"]/weaponTags</xpath>
     <value>
       <li>Rukaya_T3_Laser</li>
     </value>

@@ -25,9 +25,13 @@ namespace RukayaRace.Weapons
             }
 
             bool result = base.TryCastShot();
-            if (result && usingActiveMode)
+            if (result)
             {
-                weaponComp.NotifyRangedShotFired(this.CasterPawn);
+                base.EquipmentSource?.GetComp<CompRukayaWeaponRadiatorVFX>()?.NotifyShotFired(usingActiveMode);
+                if (usingActiveMode)
+                {
+                    weaponComp.NotifyRangedShotFired(this.CasterPawn);
+                }
             }
 
             return result;

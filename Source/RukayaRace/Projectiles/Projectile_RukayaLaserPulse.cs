@@ -49,6 +49,7 @@ namespace RukayaRace.Projectiles
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
             Map impactMap = this.Map;
+            IntVec3 impactCell = (hitThing != null && hitThing.Position.IsValid) ? hitThing.Position : this.Position;
             RukayaLaserBeamExtension extension = this.def.GetModExtension<RukayaLaserBeamExtension>();
 
             if (!blockedByShield && hitThing != null && extension != null)
@@ -61,14 +62,61 @@ namespace RukayaRace.Projectiles
 
             base.Impact(hitThing, blockedByShield);
 
-            if (!blockedByShield && extension != null && extension.thermalHediff != null && extension.thermalSeverityPerHit > 0f
-                && hitThing is Pawn targetPawn && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.health != null)
+            if (!blockedByShield && extension != null && extension.impactExplosionRadius > 0f && extension.impactExplosionDamage > 0f
+                && impactMap != null && impactCell.InBounds(impactMap))
             {
-                this.ApplyThermalStack(targetPawn, impactMap, extension);
+                DamageDef expDef = extension.impactExplosionDamageDef
+                    ?? this.def?.projectile?.damageDef
+                    ?? DamageDefOf.Bomb;
+                GenExplosion.DoExplosion(
+                    impactCell,
+                    impactMap,
+                    extension.impactExplosionRadius,
+                    expDef,
+                    this.launcher,
+                    Mathf.RoundToInt(extension.impactExplosionDamage),
+                    extension.impactExplosionArmorPenetration,
+                    expDef.soundExplosion,
+                    this.equipmentDef ?? this.def,
+                    this.def,
+                    hitThing,
+                    chanceToStartFire: 0f);
+
+                Vector3 flashPos = this.destination;
+                if (flashPos.InBounds(impactMap))
+                {
+                    FleckCreationData flash = FleckMaker.GetDataStatic(
+                        flashPos,
+                        impactMap,
+                        FleckDefOf.ExplosionFlash,
+                        extension.impactExplosionRadius * 1.4f);
+                    flash.instanceColor = extension.beamColor;
+                    impactMap.flecks.CreateFleck(flash);
+                    FleckMaker.ThrowMicroSparks(flashPos, impactMap);
+                }
+            }
+
+            if (!blockedByShield && extension != null && extension.thermalHediff != null && extension.thermalSeverityPerHit > 0f
+                && hitThing is Pawn targetPawn && targetPawn.health?.hediffSet != null)
+            {
+                if (!targetPawn.Dead && !targetPawn.Destroyed)
+                {
+                    this.ApplyThermalStack(targetPawn, impactMap, impactCell, extension);
+                }
+                else if (extension.thermalBurstDamage > 0f && extension.thermalBurstExplosionRadius > 0f)
+                {
+                    // Ensure a finishing pulse that crosses the threshold on the killing hit still detonates.
+                    Hediff existing = targetPawn.health.hediffSet.GetFirstHediffOfDef(extension.thermalHediff);
+                    if (existing != null && existing.Severity + extension.thermalSeverityPerHit >= extension.thermalBurstThreshold)
+                    {
+                        targetPawn.health.RemoveHediff(existing);
+                        this.TriggerThermalBurst(targetPawn, impactMap, impactCell, extension);
+                    }
+                }
             }
         }
 
-        private void ApplyThermalStack(Pawn targetPawn, Map map, RukayaLaserBeamExtension extension)
+        private void ApplyThermalStack(Pawn targetPawn, Map map, IntVec3 detonationCell, RukayaLaserBeamExtension extension)
         {
             Hediff existing = targetPawn.health.hediffSet?.GetFirstHediffOfDef(extension.thermalHediff);
             if (existing == null)
@@ -88,35 +136,71 @@ namespace RukayaRace.Projectiles
 
             if (existing.Severity >= extension.thermalBurstThreshold && extension.thermalBurstDamage > 0f)
             {
-                existing.Severity = 0.2f;
-                DamageDef burstDamageDef = extension.thermalBurstDamageDef
-                    ?? this.def?.projectile?.damageDef
-                    ?? DamageDefOf.Burn;
-                DamageInfo burstInfo = new DamageInfo(
-                    burstDamageDef,
-                    extension.thermalBurstDamage,
-                    extension.thermalBurstArmorPenetration,
-                    this.ExactRotation.eulerAngles.y,
-                    this.launcher,
-                    null,
-                    this.equipmentDef ?? this.def,
-                    DamageInfo.SourceCategory.ThingOrUnknown,
-                    targetPawn);
-                targetPawn.TakeDamage(burstInfo);
-
-                if (!targetPawn.Dead && !targetPawn.Destroyed && extension.thermalBurstFireSize > 0f && targetPawn.CanEverAttachFire())
+                if (extension.thermalBurstResetSeverity <= 0f)
                 {
-                    targetPawn.TryAttachFire(extension.thermalBurstFireSize, this.launcher);
+                    targetPawn.health.RemoveHediff(existing);
+                }
+                else
+                {
+                    existing.Severity = extension.thermalBurstResetSeverity;
                 }
 
-                if (map != null && targetPawn.Spawned && targetPawn.Map == map)
+                this.TriggerThermalBurst(targetPawn, map, detonationCell, extension);
+            }
+        }
+
+        private void TriggerThermalBurst(Pawn targetPawn, Map map, IntVec3 detonationCell, RukayaLaserBeamExtension extension)
+        {
+            DamageDef burstDamageDef = extension.thermalBurstDamageDef
+                ?? this.def?.projectile?.damageDef
+                ?? DamageDefOf.Burn;
+
+            if (extension.thermalBurstExplosionRadius > 0f)
+            {
+                if (map != null && detonationCell.InBounds(map))
                 {
-                    Vector3 center = targetPawn.TrueCenter();
-                    FleckCreationData flash = FleckMaker.GetDataStatic(center, map, FleckDefOf.ExplosionFlash, 2.2f);
-                    flash.instanceColor = new Color(1f, 0.48f, 0.18f, 1f);
-                    map.flecks.CreateFleck(flash);
-                    FleckMaker.ThrowMicroSparks(center, map);
+                    GenExplosion.DoExplosion(
+                        detonationCell,
+                        map,
+                        extension.thermalBurstExplosionRadius,
+                        burstDamageDef,
+                        this.launcher,
+                        Mathf.RoundToInt(extension.thermalBurstDamage),
+                        extension.thermalBurstArmorPenetration,
+                        burstDamageDef.soundExplosion,
+                        this.equipmentDef ?? this.def,
+                        this.def,
+                        targetPawn,
+                        chanceToStartFire: 0f);
                 }
+
+                return;
+            }
+
+            DamageInfo burstInfo = new DamageInfo(
+                burstDamageDef,
+                extension.thermalBurstDamage,
+                extension.thermalBurstArmorPenetration,
+                this.ExactRotation.eulerAngles.y,
+                this.launcher,
+                null,
+                this.equipmentDef ?? this.def,
+                DamageInfo.SourceCategory.ThingOrUnknown,
+                targetPawn);
+            targetPawn.TakeDamage(burstInfo);
+
+            if (!targetPawn.Dead && !targetPawn.Destroyed && extension.thermalBurstFireSize > 0f && targetPawn.CanEverAttachFire())
+            {
+                targetPawn.TryAttachFire(extension.thermalBurstFireSize, this.launcher);
+            }
+
+            if (map != null && targetPawn.Spawned && targetPawn.Map == map)
+            {
+                Vector3 center = targetPawn.TrueCenter();
+                FleckCreationData flash = FleckMaker.GetDataStatic(center, map, FleckDefOf.ExplosionFlash, 2.2f);
+                flash.instanceColor = new Color(1f, 0.48f, 0.18f, 1f);
+                map.flecks.CreateFleck(flash);
+                FleckMaker.ThrowMicroSparks(center, map);
             }
         }
 

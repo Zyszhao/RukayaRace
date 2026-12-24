@@ -608,8 +608,8 @@
     <defName>Rukaya_MechWeapon_LaserAA</defName>
     <label>Rukaya laser anti-air mount</label>
     <!-- 中文：卢卡娅激光对空炮座 -->
-    <description>An anti-air laser emitter slaved to the Rukaya laser turret ring, sharing its heat sink with the main gun. It intercepts incoming overhead shells within 35 cells and tracks hostile drop pods across the map.</description>
-    <!-- 中文翻译：从属于卢卡娅激光炮塔环的对空发射器，与主炮共用散热系统。可拦截35格内来袭的越顶炮弹，并在全图范围内追踪敌方空投仓。 -->
+    <description>An anti-air laser emitter slaved to the Rukaya laser turret ring, sharing its heat sink with the main gun. It provides close-in point defense within 35 cells against incoming overhead shells, arcing projectiles, and airborne flyers.</description>
+    <!-- 中文翻译：从属于卢卡娅激光炮塔环的对空发射器，与主炮共用散热系统。可在35格近程防空圈内瞬时拦截来袭的越顶炮弹、弧线投射物与低空飞行单位。 -->
     <graphicData>
       <texPath>Rukaya/Mechanoids/Rukaya_MechTurretLaser</texPath>
     </graphicData>
@@ -641,8 +641,8 @@
     <defName>Rukaya_MechWeapon_MachineCannonAA</defName>
     <label>Rukaya machine cannon anti-air mount</label>
     <!-- 中文：卢卡娅机炮对空炮座 -->
-    <description>An anti-air autocannon slaved to the Rukaya machine cannon turret ring. It sweeps incoming overhead shells within 35 cells with high-velocity tracers and destroys hostile drop pods across the map.</description>
-    <!-- 中文翻译：从属于卢卡娅机炮炮塔环的对空机炮。以高初速曳光弹拦截35格内来袭的越顶炮弹，并在全图范围内击毁敌方空投仓。 -->
+    <description>An anti-air autocannon slaved to the Rukaya machine cannon turret ring. It sweeps incoming overhead shells, arcing projectiles, and airborne flyers within 35 cells with sustained high-velocity tracers.</description>
+    <!-- 中文翻译：从属于卢卡娅机炮炮塔环的对空机炮。以高初速曳光弹在35格近程防空圈内持续拦截来袭的越顶炮弹、弧线投射物与低空飞行单位。 -->
     <graphicData>
       <texPath>Rukaya/Mechanoids/Rukaya_MechTurretMachineCannon</texPath>
     </graphicData>
@@ -700,8 +700,8 @@
     <defName>Bullet_Rukaya_MechAA_Laser</defName>
     <label>Rukaya laser air-defense pulse</label>
     <!-- 中文：卢卡娅激光对空脉冲 -->
-    <description>A focused high-energy pulse emitted by Rukaya laser air-defense mounts to burn through incoming shells and drop pods.</description>
-    <!-- 中文翻译：卢卡娅激光对空炮座发射的聚焦高能脉冲，用于烧毁来袭炮弹与空投仓。 -->
+    <description>A focused high-energy pulse emitted by Rukaya laser air-defense mounts to burn through incoming shells, arcing projectiles, and airborne targets.</description>
+    <!-- 中文翻译：卢卡娅激光对空炮座发射的聚焦高能脉冲，用于烧毁来袭炮弹、弧线投射物与空中目标。 -->
     <graphicData>
       <texPath>Things/Projectile/Bullet_Small</texPath>
       <graphicClass>Graphic_Single</graphicClass>

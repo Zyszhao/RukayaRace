@@ -24,6 +24,9 @@
   <Make_Rukaya_SubMachinegun.label>制作冲锋枪</Make_Rukaya_SubMachinegun.label>
   <Make_Rukaya_SubMachinegun.jobString>正在制作冲锋枪。</Make_Rukaya_SubMachinegun.jobString>
 
+  <Make_Rukaya_Shotgun.label>制作泵动霰弹枪</Make_Rukaya_Shotgun.label>
+  <Make_Rukaya_Shotgun.jobString>正在制作泵动霰弹枪。</Make_Rukaya_Shotgun.jobString>
+
   <Make_Rukaya_Machinegun.label>制作轻机枪</Make_Rukaya_Machinegun.label>
   <Make_Rukaya_Machinegun.jobString>正在制作轻机枪。</Make_Rukaya_Machinegun.jobString>
 
@@ -32,6 +35,9 @@
 
   <Make_Rukaya_RecoillessGun.label>制作无后坐力炮</Make_Rukaya_RecoillessGun.label>
   <Make_Rukaya_RecoillessGun.jobString>正在制作无后坐力炮。</Make_Rukaya_RecoillessGun.jobString>
+
+  <Make_Rukaya_AntiMaterialRifle.label>制作反器材步枪</Make_Rukaya_AntiMaterialRifle.label>
+  <Make_Rukaya_AntiMaterialRifle.jobString>正在制作反器材步枪。</Make_Rukaya_AntiMaterialRifle.jobString>
 
   <Make_Rukaya_AssaultRifleGrenade.label>制作榴弹突击步枪</Make_Rukaya_AssaultRifleGrenade.label>
   <Make_Rukaya_AssaultRifleGrenade.jobString>正在制作榴弹突击步枪。</Make_Rukaya_AssaultRifleGrenade.jobString>
@@ -53,6 +59,9 @@
 
   <Make_Rukaya_LaserRifle.label>制作激光步枪</Make_Rukaya_LaserRifle.label>
   <Make_Rukaya_LaserRifle.jobString>正在制作激光步枪。</Make_Rukaya_LaserRifle.jobString>
+
+  <Make_Rukaya_LaserSMG.label>制作激光冲锋枪</Make_Rukaya_LaserSMG.label>
+  <Make_Rukaya_LaserSMG.jobString>正在制作激光冲锋枪。</Make_Rukaya_LaserSMG.jobString>
 
   <Make_Rukaya_LaserPistol.label>制作激光手枪</Make_Rukaya_LaserPistol.label>
   <Make_Rukaya_LaserPistol.jobString>正在制作激光手枪。</Make_Rukaya_LaserPistol.jobString>

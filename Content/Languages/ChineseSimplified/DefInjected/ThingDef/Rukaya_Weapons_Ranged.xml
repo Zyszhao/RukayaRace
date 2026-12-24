@@ -121,6 +121,23 @@
   <Rukaya_AutoCannon.label>卢卡娅单兵机炮</Rukaya_AutoCannon.label>
   <Rukaya_AutoCannon.description>一门为粗暴直射支援而非优雅射击打造的人携式机炮。它的每次点射都代价高昂、声势惊人，携行时也极其折磨人，但作为交换，它能用沉重炮弹撕碎坚固掩体，并压垮一切暴露在火线中的目标。</Rukaya_AutoCannon.description>
 
+  <Bullet_Rukaya_Shotgun_Flechette.label>箭型穿甲弹</Bullet_Rukaya_Shotgun_Flechette.label>
+  <Bullet_Rukaya_Shotgun_DragonsBreath.label>龙息燃烧箭型弹</Bullet_Rukaya_Shotgun_DragonsBreath.label>
+  <Bullet_Rukaya_AntiMaterialRifle_APDS.label>23毫米脱壳穿甲弹</Bullet_Rukaya_AntiMaterialRifle_APDS.label>
+  <Bullet_Rukaya_LaserSMG.label>激光冲锋枪脉冲束</Bullet_Rukaya_LaserSMG.label>
+  <Bullet_Rukaya_LaserSMG_Active.label>活性物质激光冲锋枪脉冲束</Bullet_Rukaya_LaserSMG_Active.label>
+  <Bullet_Rukaya_LaserSMG_Finisher.label>激光冲锋枪终结爆破束</Bullet_Rukaya_LaserSMG_Finisher.label>
+  <Bullet_Rukaya_LaserSMG_Active_Finisher.label>活性物质激光冲锋枪终结爆破束</Bullet_Rukaya_LaserSMG_Active_Finisher.label>
+
+  <Rukaya_Shotgun.label>卢卡娅泵动霰弹枪</Rukaya_Shotgun.label>
+  <Rukaya_Shotgun.description>一把专为廊道清剿与近距离交战打造的坚固泵动式战斗霰弹枪。每次泵动会同时发射五枚窄扇形分布的穿甲箭型弹，每枚都能贯通首个目标并打击其身后一名敌对单位。开启活性物质模式后改打龙息燃烧箭型弹，在保留穿透能力的同时附加灼伤并具备高概率点燃目标。</Rukaya_Shotgun.description>
+
+  <Rukaya_AntiMaterialRifle.label>卢卡娅反器材步枪</Rukaya_AntiMaterialRifle.label>
+  <Rukaya_AntiMaterialRifle.description>一把使用与卢卡娅单兵机炮同款23毫米重弹药的长管单发反器材步枪。相比单兵机炮，它的射程与远距精度大幅提升，代价是射速缓慢且枪身沉重。开启活性物质模式后换装高初速脱壳穿甲弹，无爆炸效果但穿甲与停滞力极强，并可贯通首个目标打击其身后一名敌对单位。</Rukaya_AntiMaterialRifle.description>
+
+  <Rukaya_LaserSMG.label>卢卡娅激光冲锋枪</Rukaya_LaserSMG.label>
+  <Rukaya_LaserSMG.description>一把配备蓝光鳍片散热器的紧凑型高频激光冲锋枪，适用于极具侵略性的中近距交火。每次连射会先打出六发高频激光脉冲，并在连射末尾必然释放一束火光更强、光束更粗的高穿甲终结爆破束。开启活性物质模式后射击循环全面提速，并切换为穿盾高直伤脉冲，大幅提高直伤占比，同时不会点燃目标或扩大爆炸半径。</Rukaya_LaserSMG.description>
+
 
   <Bullet_Rukaya_Phantom.label>魅影毒箭</Bullet_Rukaya_Phantom.label>
   <Bullet_Rukaya_Peacekeeper.label>维和者步枪弹</Bullet_Rukaya_Peacekeeper.label>
@@ -148,6 +165,9 @@
   <Rukaya_PlasmaShotgun.verbs.0.label>发射等离子散射束</Rukaya_PlasmaShotgun.verbs.0.label>
   <Rukaya_ATGMLauncher.verbs.0.label>发射反装甲导弹</Rukaya_ATGMLauncher.verbs.0.label>
   <Rukaya_AutoCannon.verbs.0.label>发射机炮点射</Rukaya_AutoCannon.verbs.0.label>
+  <Rukaya_Shotgun.verbs.0.label>发射箭型弹齐射</Rukaya_Shotgun.verbs.0.label>
+  <Rukaya_AntiMaterialRifle.verbs.0.label>发射反器材弹</Rukaya_AntiMaterialRifle.verbs.0.label>
+  <Rukaya_LaserSMG.verbs.0.label>发射激光照射</Rukaya_LaserSMG.verbs.0.label>
   <Rukaya_Phantom.verbs.0.label>射出魅影毒箭</Rukaya_Phantom.verbs.0.label>
   <Rukaya_Phantom.tools.0.label>弓臂</Rukaya_Phantom.tools.0.label>
   <Rukaya_Peacekeeper.verbs.0.label>六连发射击</Rukaya_Peacekeeper.verbs.0.label>
@@ -198,6 +218,12 @@
   <Rukaya_ATGMLauncher.tools.1.label>枪管</Rukaya_ATGMLauncher.tools.1.label>
   <Rukaya_AutoCannon.tools.0.label>枪托</Rukaya_AutoCannon.tools.0.label>
   <Rukaya_AutoCannon.tools.1.label>枪管</Rukaya_AutoCannon.tools.1.label>
+  <Rukaya_Shotgun.tools.0.label>枪托</Rukaya_Shotgun.tools.0.label>
+  <Rukaya_Shotgun.tools.1.label>枪管</Rukaya_Shotgun.tools.1.label>
+  <Rukaya_AntiMaterialRifle.tools.0.label>枪托</Rukaya_AntiMaterialRifle.tools.0.label>
+  <Rukaya_AntiMaterialRifle.tools.1.label>枪管</Rukaya_AntiMaterialRifle.tools.1.label>
+  <Rukaya_LaserSMG.tools.0.label>枪托</Rukaya_LaserSMG.tools.0.label>
+  <Rukaya_LaserSMG.tools.1.label>枪管</Rukaya_LaserSMG.tools.1.label>
   <Rukaya_Peacekeeper.tools.0.label>握把</Rukaya_Peacekeeper.tools.0.label>
   <Rukaya_Peacekeeper.tools.1.label>枪身</Rukaya_Peacekeeper.tools.1.label>
   <Rukaya_Prototype.tools.0.label>枪托</Rukaya_Prototype.tools.0.label>

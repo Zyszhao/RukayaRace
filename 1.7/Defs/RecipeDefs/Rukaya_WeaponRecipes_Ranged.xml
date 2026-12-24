@@ -369,6 +369,57 @@
   </RecipeDef>
 
   <RecipeDef ParentName="Rukaya_MakeAdvancedRangedWeaponBase">
+    <defName>Make_Rukaya_Shotgun</defName>
+    <label>craft pump shotgun</label>
+    <!-- 中文翻译：制作泵动霰弹枪 -->
+    <jobString>Fabricating a pump shotgun.</jobString>
+    <!-- 中文翻译：正在制作泵动霰弹枪。 -->
+    <workAmount>1000</workAmount>
+    <formingTicks>30000</formingTicks>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>65</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>9</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>Rukaya_ActiveMatterContainer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Rukaya_Shotgun>1</Rukaya_Shotgun>
+    </products>
+    <researchPrerequisite>Rukaya_Weapon_II</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <displayPriority>434</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Rukaya_MakeAdvancedRangedWeaponBase">
     <defName>Make_Rukaya_Machinegun</defName>
     <label>craft light machine gun</label>
     <!-- 中文翻译：制作轻机枪 -->
@@ -507,6 +558,57 @@
     </fixedIngredientFilter>
     <products>
       <Rukaya_RecoillessGun>1</Rukaya_RecoillessGun>
+    </products>
+    <researchPrerequisite>Rukaya_Weapon_II</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <displayPriority>437</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Rukaya_MakeAdvancedRangedWeaponBase">
+    <defName>Make_Rukaya_AntiMaterialRifle</defName>
+    <label>craft anti-materiel rifle</label>
+    <!-- 中文翻译：制作反器材步枪 -->
+    <jobString>Fabricating an anti-materiel rifle.</jobString>
+    <!-- 中文翻译：正在制作反器材步枪。 -->
+    <workAmount>1000</workAmount>
+    <formingTicks>56000</formingTicks>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>95</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>14</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>Rukaya_ActiveMatterContainer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Rukaya_AntiMaterialRifle>1</Rukaya_AntiMaterialRifle>
     </products>
     <researchPrerequisite>Rukaya_Weapon_II</researchPrerequisite>
     <skillRequirements>
@@ -868,6 +970,66 @@
     </fixedIngredientFilter>
     <products>
       <Rukaya_LaserRifle>1</Rukaya_LaserRifle>
+    </products>
+    <researchPrerequisite>Rukaya_Weapon_III</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <displayPriority>452</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Rukaya_MakeAdvancedRangedWeaponBase">
+    <defName>Make_Rukaya_LaserSMG</defName>
+    <label>craft laser submachine gun</label>
+    <!-- 中文翻译：制作激光冲锋枪 -->
+    <jobString>Fabricating a laser submachine gun.</jobString>
+    <!-- 中文翻译：正在制作激光冲锋枪。 -->
+    <workAmount>1000</workAmount>
+    <formingTicks>56000</formingTicks>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Rukaya_ActiveMatterContainer</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>Steel</li>
+        <li>ComponentSpacer</li>
+        <li>Rukaya_ActiveMatterContainer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Rukaya_LaserSMG>1</Rukaya_LaserSMG>
     </products>
     <researchPrerequisite>Rukaya_Weapon_III</researchPrerequisite>
     <skillRequirements>

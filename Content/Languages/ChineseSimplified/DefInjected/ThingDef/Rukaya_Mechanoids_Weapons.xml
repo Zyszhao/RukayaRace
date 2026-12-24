@@ -54,19 +54,20 @@
 
   <!-- 对空炮座（激光 / 机炮 / 导弹三型）+ 三种拦截弹模板。
        三型拦截的类别由底盘 Def 上的 CompProperties_RukayaSkyInterceptor 决定：
-       激光型 = 空投仓 + 越顶炮击弹（迫击炮弹）；机炮型 = 越顶炮击弹；导弹型 = 空投仓 + 陨石/落石。 -->
+       轻防空（激光型 / 机炮型）= 35格近防（越顶炮弹 + 弧线投射物 + 低空飞行单位）；
+       重防空（导弹型）= 全图空投仓 + 陨石/落石。 -->
 
   <Rukaya_MechWeapon_LaserAA.label>卢卡娅激光对空炮座</Rukaya_MechWeapon_LaserAA.label>
-  <Rukaya_MechWeapon_LaserAA.description>从属于卢卡娅激光炮塔环的对空发射器，与主炮共用散热系统。可拦截35格内来袭的越顶炮弹，并在全图范围内追踪敌方空投仓。</Rukaya_MechWeapon_LaserAA.description>
+  <Rukaya_MechWeapon_LaserAA.description>从属于卢卡娅激光炮塔环的对空发射器，与主炮共用散热系统。可在35格近程防空圈内瞬时拦截来袭的越顶炮弹、弧线投射物与低空飞行单位。</Rukaya_MechWeapon_LaserAA.description>
 
   <Rukaya_MechWeapon_MachineCannonAA.label>卢卡娅机炮对空炮座</Rukaya_MechWeapon_MachineCannonAA.label>
-  <Rukaya_MechWeapon_MachineCannonAA.description>从属于卢卡娅机炮炮塔环的对空机炮。以高初速曳光弹拦截35格内来袭的越顶炮弹，并在全图范围内击毁敌方空投仓。</Rukaya_MechWeapon_MachineCannonAA.description>
+  <Rukaya_MechWeapon_MachineCannonAA.description>从属于卢卡娅机炮炮塔环的对空机炮。以高初速曳光弹在35格近程防空圈内持续拦截来袭的越顶炮弹、弧线投射物与低空飞行单位。</Rukaya_MechWeapon_MachineCannonAA.description>
 
   <Rukaya_MechWeapon_SAMLauncherAA.label>卢卡娅导弹对空炮座</Rukaya_MechWeapon_SAMLauncherAA.label>
   <Rukaya_MechWeapon_SAMLauncherAA.description>从属于卢卡娅导弹炮塔环的四联装对空发射巢。每枚制导拦截弹可在全图范围内独立拦截一个来袭空投仓或陨石，打空后重新装填。</Rukaya_MechWeapon_SAMLauncherAA.description>
 
   <Bullet_Rukaya_MechAA_Laser.label>卢卡娅激光对空脉冲</Bullet_Rukaya_MechAA_Laser.label>
-  <Bullet_Rukaya_MechAA_Laser.description>卢卡娅激光对空炮座发射的聚焦高能脉冲，用于烧毁来袭炮弹与空投仓。</Bullet_Rukaya_MechAA_Laser.description>
+  <Bullet_Rukaya_MechAA_Laser.description>卢卡娅激光对空炮座发射的聚焦高能脉冲，用于烧毁来袭炮弹、弧线投射物与空中目标。</Bullet_Rukaya_MechAA_Laser.description>
 
   <Bullet_Rukaya_MechAA_Gun.label>卢卡娅对空曳光弹</Bullet_Rukaya_MechAA_Gun.label>
   <Bullet_Rukaya_MechAA_Gun.description>卢卡娅机炮对空炮座发射的高初速曳光弹，用于击毁来袭空中目标。</Bullet_Rukaya_MechAA_Gun.description>

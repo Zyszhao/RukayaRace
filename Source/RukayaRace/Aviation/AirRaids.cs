@@ -57,8 +57,8 @@ public struct AirSupportLoadoutSpec
 
 public static class AirSupportRaidPlanner
 {
-    public const float LightFighterBaseCost = 220f;
-    public const float InterceptorBaseCost = 440f;
+    public const float LightFighterBaseCost = 380f;
+    public const float InterceptorBaseCost = 720f;
     public const float MaxAirBudgetFraction = 0.35f;
     public const int MaxSupportAircraft = 3;
     public const float MinGroundPointsFloor = 400f;
@@ -81,12 +81,12 @@ public static class AirSupportRaidPlanner
 
     public static float GetOrdnanceUnitCost(StoreKind kind) => kind switch
     {
-        StoreKind.Cannon => 0.5f,
-        StoreKind.Rocket => 5f,
-        StoreKind.IncendiaryBomb => 16f,
-        StoreKind.Bomb => 18f,
-        StoreKind.ClusterBomb => 32f,
-        StoreKind.GroundMissile => 60f,
+        StoreKind.Cannon => 0.8f,
+        StoreKind.Rocket => 8f,
+        StoreKind.IncendiaryBomb => 22f,
+        StoreKind.Bomb => 24f,
+        StoreKind.ClusterBomb => 48f,
+        StoreKind.GroundMissile => 45f,
         _ => 0f
     };
 
@@ -236,7 +236,7 @@ public static class AirSupportRaidPlanner
             }
             else
             {
-                spec.MaxPasses = 5;
+                spec.MaxPasses = 4;
                 spec.Duration = 15500;
                 spec.RocketSalvo = 6;
                 switch (kind)
@@ -344,7 +344,7 @@ public static class AirSupportRaidPlanner
             }
             else
             {
-                spec.MaxPasses = 6;
+                spec.MaxPasses = 5;
                 spec.Duration = 18000;
                 spec.RocketSalvo = 6;
                 switch (kind)

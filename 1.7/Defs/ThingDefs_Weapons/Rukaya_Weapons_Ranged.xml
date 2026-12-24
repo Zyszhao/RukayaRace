@@ -502,6 +502,21 @@
     <buildingDamageFactorImpassable>4.0</buildingDamageFactorImpassable>
   </DamageDef>
 
+  <DamageDef ParentName="Bomb">
+    <defName>Rukaya_LaserDetonation</defName>
+    <label>laser ablation detonation</label>
+    <!-- 中文：激光过载爆破 -->
+    <deathMessage>{0} was blasted apart by a laser ablation detonation.</deathMessage>
+    <!-- 中文翻译：{0} 被激光过载爆破炸碎。 -->
+    <hediff>Burn</hediff>
+    <armorCategory>Sharp</armorCategory>
+    <explosionHeatEnergyPerCell>2</explosionHeatEnergyPerCell>
+    <explosionColorCenter>(1, 0.42, 0.20)</explosionColorCenter>
+    <explosionColorEdge>(0.85, 0.25, 0.16)</explosionColorEdge>
+    <buildingDamageFactorImpassable>1.5</buildingDamageFactorImpassable>
+    <buildingDamageFactorPassable>1.2</buildingDamageFactorPassable>
+  </DamageDef>
+
   <DamageDef>
     <defName>Rukaya_PlasmaBurn</defName>
     <label>directed energy ablation</label>
@@ -3072,6 +3087,20 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <explosionRadiusPerUnit>0.025</explosionRadiusPerUnit>
         <explosionMaxRadius>2.6</explosionMaxRadius>
       </li>
+      <li Class="RukayaRace.Weapons.CompProperties_RukayaWeaponRadiatorVFX">
+        <radiatorLocalOffset>(-0.073, 0.025)</radiatorLocalOffset>
+        <heatPerShot>0.90</heatPerShot>
+        <activeHeatPerShot>1.0</activeHeatPerShot>
+        <coolPerTick>0.0055</coolPerTick>
+        <steamHeatThreshold>0.22</steamHeatThreshold>
+        <steamIntervalTicks>7</steamIntervalTicks>
+        <steamScale>0.45</steamScale>
+        <idleGlowColor>(0.32,0.88,1,0.25)</idleGlowColor>
+        <hotGlowColor>(0.55,0.96,1,0.95)</hotGlowColor>
+        <steamColor>(0.82,0.96,1,0.85)</steamColor>
+        <glowLength>0.30</glowLength>
+        <glowWidth>0.14</glowWidth>
+      </li>
     </comps>
   </ThingDef>
 
@@ -3426,6 +3455,493 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <explosionBaseRadius>1.0</explosionBaseRadius>
         <explosionRadiusPerUnit>0.025</explosionRadiusPerUnit>
         <explosionMaxRadius>2.6</explosionMaxRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 泵动霰弹枪 / 反器材步枪 / 激光冲锋枪 ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_Shotgun_Flechette</defName>
+    <label>flechette dart</label>
+    <!-- 中文：箭型穿甲弹 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaPiercingBullet</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaPiercingProjectileExtension">
+        <maxPierceTargets>1</maxPierceTargets>
+        <pierceDamageFalloff>0.65</pierceDamageFalloff>
+        <pierceArmorPenetrationFalloff>0.85</pierceArmorPenetrationFalloff>
+        <pierceExtensionCells>5.0</pierceExtensionCells>
+        <pierceLineHalfWidth>0.65</pierceLineHalfWidth>
+        <stopOnFullWall>true</stopOnFullWall>
+        <drawPierceStreak>true</drawPierceStreak>
+        <streakColor>(0.86,0.92,1,0.85)</streakColor>
+        <streakWidth>0.05</streakWidth>
+        <streakGlowWidth>0.14</streakGlowWidth>
+        <streakDurationTicks>6</streakDurationTicks>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>7</damageAmountBase>
+      <armorPenetrationBase>0.42</armorPenetrationBase>
+      <stoppingPower>0.75</stoppingPower>
+      <speed>76</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_Shotgun_DragonsBreath</defName>
+    <label>dragon's breath flechette dart</label>
+    <!-- 中文：龙息燃烧箭型弹 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaPiercingBullet</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,154,72)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaPiercingProjectileExtension">
+        <maxPierceTargets>1</maxPierceTargets>
+        <pierceDamageFalloff>0.65</pierceDamageFalloff>
+        <pierceArmorPenetrationFalloff>0.85</pierceArmorPenetrationFalloff>
+        <pierceExtensionCells>5.0</pierceExtensionCells>
+        <pierceLineHalfWidth>0.65</pierceLineHalfWidth>
+        <stopOnFullWall>true</stopOnFullWall>
+        <igniteChance>0.45</igniteChance>
+        <fireSize>0.65</fireSize>
+        <extraBurnDamage>2</extraBurnDamage>
+        <extraBurnArmorPenetration>0.25</extraBurnArmorPenetration>
+        <drawPierceStreak>true</drawPierceStreak>
+        <streakColor>(1,0.52,0.16,0.95)</streakColor>
+        <streakWidth>0.07</streakWidth>
+        <streakGlowWidth>0.18</streakGlowWidth>
+        <streakDurationTicks>8</streakDurationTicks>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>8</damageAmountBase>
+      <armorPenetrationBase>0.44</armorPenetrationBase>
+      <stoppingPower>0.85</stoppingPower>
+      <speed>78</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_AntiMaterialRifle_APDS</defName>
+    <label>23mm APDS round</label>
+    <!-- 中文：23毫米脱壳穿甲弹 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaPiercingBullet</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(168,232,255)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaPiercingProjectileExtension">
+        <maxPierceTargets>1</maxPierceTargets>
+        <pierceDamageFalloff>0.75</pierceDamageFalloff>
+        <pierceArmorPenetrationFalloff>0.90</pierceArmorPenetrationFalloff>
+        <pierceExtensionCells>9.0</pierceExtensionCells>
+        <pierceLineHalfWidth>0.65</pierceLineHalfWidth>
+        <stopOnFullWall>true</stopOnFullWall>
+        <drawPierceStreak>true</drawPierceStreak>
+        <streakColor>(0.68,0.92,1,0.95)</streakColor>
+        <streakWidth>0.10</streakWidth>
+        <streakGlowWidth>0.26</streakGlowWidth>
+        <streakDurationTicks>10</streakDurationTicks>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>42</damageAmountBase>
+      <armorPenetrationBase>1.15</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>108</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_LaserSMG</defName>
+    <label>laser SMG pulse</label>
+    <!-- 中文：激光冲锋枪脉冲束 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaLaserPulse</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,108,56)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaLaserBeamExtension">
+        <beamColor>(1,0.42,0.22,1)</beamColor>
+        <beamWidth>0.11</beamWidth>
+        <beamGlowWidth>0.42</beamGlowWidth>
+        <beamDurationTicks>5</beamDurationTicks>
+        <beamFadeFraction>0.65</beamFadeFraction>
+        <impactGlowSize>0.8</impactGlowSize>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>5</damageAmountBase>
+      <armorPenetrationBase>0.45</armorPenetrationBase>
+      <stoppingPower>0.4</stoppingPower>
+      <speed>86</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_LaserSMG_Active</defName>
+    <label>active-matter laser SMG pulse</label>
+    <!-- 中文：活性物质激光冲锋枪脉冲束 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaLaserPulse</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,56,40)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaLaserBeamExtension">
+        <beamColor>(1,0.22,0.16,1)</beamColor>
+        <beamWidth>0.14</beamWidth>
+        <beamGlowWidth>0.55</beamGlowWidth>
+        <beamDurationTicks>4</beamDurationTicks>
+        <beamFadeFraction>0.65</beamFadeFraction>
+        <impactGlowSize>1.05</impactGlowSize>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Rukaya_PlasmaBurn_BypassShield</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <armorPenetrationBase>0.68</armorPenetrationBase>
+      <stoppingPower>0.5</stoppingPower>
+      <speed>86</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_LaserSMG_Finisher</defName>
+    <label>laser SMG finisher blast</label>
+    <!-- 中文：激光冲锋枪终结爆破束 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaLaserPulse</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,142,56)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaLaserBeamExtension">
+        <beamColor>(1,0.56,0.22,1)</beamColor>
+        <beamWidth>0.36</beamWidth>
+        <beamGlowWidth>1.35</beamGlowWidth>
+        <beamDurationTicks>18</beamDurationTicks>
+        <beamFadeFraction>0.60</beamFadeFraction>
+        <impactGlowSize>2.4</impactGlowSize>
+        <impactExplosionRadius>1.5</impactExplosionRadius>
+        <impactExplosionDamage>26</impactExplosionDamage>
+        <impactExplosionArmorPenetration>0.95</impactExplosionArmorPenetration>
+        <impactExplosionDamageDef>Rukaya_LaserDetonation</impactExplosionDamageDef>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Rukaya_PlasmaBurn</damageDef>
+      <damageAmountBase>5</damageAmountBase>
+      <armorPenetrationBase>0.55</armorPenetrationBase>
+      <stoppingPower>0.9</stoppingPower>
+      <speed>86</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_LaserSMG_Active_Finisher</defName>
+    <label>active-matter laser SMG finisher blast</label>
+    <!-- 中文：活性物质激光冲锋枪终结爆破束 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaLaserPulse</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,72,46)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="RukayaRace.Projectiles.RukayaLaserBeamExtension">
+        <beamColor>(1,0.28,0.18,1)</beamColor>
+        <beamWidth>0.42</beamWidth>
+        <beamGlowWidth>1.55</beamGlowWidth>
+        <beamDurationTicks>20</beamDurationTicks>
+        <beamFadeFraction>0.60</beamFadeFraction>
+        <impactGlowSize>2.8</impactGlowSize>
+        <impactExplosionRadius>1.5</impactExplosionRadius>
+        <impactExplosionDamage>28</impactExplosionDamage>
+        <impactExplosionArmorPenetration>1.10</impactExplosionArmorPenetration>
+        <impactExplosionDamageDef>Rukaya_LaserDetonation</impactExplosionDamageDef>
+      </li>
+    </modExtensions>
+    <projectile>
+      <damageDef>Rukaya_PlasmaBurn_BypassShield</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <armorPenetrationBase>0.78</armorPenetrationBase>
+      <stoppingPower>1.0</stoppingPower>
+      <speed>86</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="Rukaya_BaseActiveMatterLongGun">
+    <defName>Rukaya_Shotgun</defName>
+    <label>Rukaya pump shotgun</label>
+    <!-- 中文：卢卡娅泵动霰弹枪 -->
+    <description>A rugged pump-action combat shotgun built for corridor clearing and close-quarters engagements. Each pump fires a tight five-dart volley of armor-piercing flechettes capable of punching through a target to strike one hostile behind it. Active matter mode loads dragon's breath flechettes that add scorching thermal damage and a strong chance to ignite targets while retaining penetration.</description>
+    <!-- 中文翻译：一把专为廊道清剿与近距离交战打造的坚固泵动式战斗霰弹枪。每次泵动会同时发射五枚窄扇形分布的穿甲箭型弹，每枚都能贯通首个目标并打击其身后一名敌对单位。开启活性物质模式后改打龙息燃烧箭型弹，在保留穿透能力的同时附加灼伤并具备高概率点燃目标。 -->
+    <graphicData>
+      <texPath>Rukaya/Weapon/Rukaya_Shotgun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Shotgun</soundInteract>
+    <statBases>
+      <WorkToMake>34000</WorkToMake>
+      <Mass>3.8</Mass>
+      <AccuracyTouch>0.84</AccuracyTouch>
+      <AccuracyShort>0.80</AccuracyShort>
+      <AccuracyMedium>0.48</AccuracyMedium>
+      <AccuracyLong>0.18</AccuracyLong>
+      <RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>65</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>9</Rukaya_ActiveMatterContainer>
+    </costList>
+    <modExtensions>
+      <li Class="RukayaRace.Weapons.RukayaPelletVolleyExtension">
+        <pelletCount>5</pelletCount>
+        <coneHalfAngleDeg>5.5</coneHalfAngleDeg>
+      </li>
+    </modExtensions>
+    <verbs>
+      <li>
+        <label>fire flechette volley</label>
+        <!-- 中文：发射箭型弹齐射 -->
+        <verbClass>RukayaRace.Weapons.Verb_RukayaPelletShoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_Rukaya_Shotgun_Flechette</defaultProjectile>
+        <warmupTime>0.95</warmupTime>
+        <range>16.9</range>
+        <soundCast>Shot_Shotgun</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>10</muzzleFlashScale>
+      </li>
+    </verbs>
+    <weaponClasses>
+      <li>Ranged</li>
+      <li>ShortShots</li>
+    </weaponClasses>
+    <weaponTags>
+      <li>Rukaya_T2_Ranged</li>
+    </weaponTags>
+    <comps>
+      <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
+        <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
+        <normalProjectile>Bullet_Rukaya_Shotgun_Flechette</normalProjectile>
+        <activeProjectile>Bullet_Rukaya_Shotgun_DragonsBreath</activeProjectile>
+        <unitsPerContainer>60</unitsPerContainer>
+        <maxCapacity>180</maxCapacity>
+        <defaultLoad>60</defaultLoad>
+        <activeCostPerUse>2</activeCostPerUse>
+        <aiModePolicy>CloseOrArmored</aiModePolicy>
+        <aiInitialLoadContainers>1</aiInitialLoadContainers>
+        <aiCarryContainers>1</aiCarryContainers>
+        <aiFriendlyFireRadius>0</aiFriendlyFireRadius>
+        <explosionBaseDamage>10</explosionBaseDamage>
+        <explosionDamagePerUnit>0.55</explosionDamagePerUnit>
+        <explosionMaxDamage>42</explosionMaxDamage>
+        <explosionBaseRadius>0.9</explosionBaseRadius>
+        <explosionRadiusPerUnit>0.02</explosionRadiusPerUnit>
+        <explosionMaxRadius>2.2</explosionMaxRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Rukaya_BaseActiveMatterLongGun">
+    <defName>Rukaya_AntiMaterialRifle</defName>
+    <label>Rukaya anti-materiel rifle</label>
+    <!-- 中文：卢卡娅反器材步枪 -->
+    <description>A long-barreled, single-shot anti-materiel rifle chambered for the same heavy 23mm round as the Rukaya autocannon. Compared with the autocannon, it offers far longer reach and sharper long-range precision at the cost of a slow cycling rate and heavy weight. Active matter mode loads high-velocity discarding-sabot penetrators with extreme armor penetration that pierce straight through a primary target into one hostile behind it.</description>
+    <!-- 中文翻译：一把使用与卢卡娅单兵机炮同款23毫米重弹药的长管单发反器材步枪。相比单兵机炮，它的射程与远距精度大幅提升，代价是射速缓慢且枪身沉重。开启活性物质模式后换装高初速脱壳穿甲弹，无爆炸效果但穿甲与停滞力极强，并可贯通首个目标打击其身后一名敌对单位。 -->
+    <graphicData>
+      <texPath>Rukaya/Weapon/Rukaya_AntiMaterialRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <equippedAngleOffset>45</equippedAngleOffset>
+    <statBases>
+      <WorkToMake>60000</WorkToMake>
+      <Mass>9.8</Mass>
+      <AccuracyTouch>0.46</AccuracyTouch>
+      <AccuracyShort>0.74</AccuracyShort>
+      <AccuracyMedium>0.90</AccuracyMedium>
+      <AccuracyLong>0.92</AccuracyLong>
+      <RangedWeapon_Cooldown>2.8</RangedWeapon_Cooldown>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.22</MoveSpeed>
+    </equippedStatOffsets>
+    <costList>
+      <Steel>95</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <Rukaya_ActiveMatterContainer>14</Rukaya_ActiveMatterContainer>
+    </costList>
+    <verbs>
+      <li>
+        <label>fire anti-materiel round</label>
+        <!-- 中文：发射反器材弹 -->
+        <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_Rukaya_AutoCannon</defaultProjectile>
+        <warmupTime>3.5</warmupTime>
+        <range>44.9</range>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+      </li>
+    </verbs>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+      <li>LongShots</li>
+    </weaponClasses>
+    <weaponTags>
+      <li>Rukaya_T2_Ranged</li>
+    </weaponTags>
+    <comps>
+      <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
+        <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
+        <normalProjectile>Bullet_Rukaya_AutoCannon</normalProjectile>
+        <activeProjectile>Bullet_Rukaya_AntiMaterialRifle_APDS</activeProjectile>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>90</maxCapacity>
+        <defaultLoad>30</defaultLoad>
+        <activeCostPerUse>3</activeCostPerUse>
+        <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
+        <aiInitialLoadContainers>1</aiInitialLoadContainers>
+        <aiCarryContainers>1</aiCarryContainers>
+        <aiFriendlyFireRadius>0</aiFriendlyFireRadius>
+        <explosionBaseDamage>12</explosionBaseDamage>
+        <explosionDamagePerUnit>0.75</explosionDamagePerUnit>
+        <explosionMaxDamage>52</explosionMaxDamage>
+        <explosionBaseRadius>1.0</explosionBaseRadius>
+        <explosionRadiusPerUnit>0.025</explosionRadiusPerUnit>
+        <explosionMaxRadius>2.4</explosionMaxRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="Rukaya_BaseActiveMatterLongGun">
+    <defName>Rukaya_LaserSMG</defName>
+    <label>Rukaya laser submachine gun</label>
+    <!-- 中文：卢卡娅激光冲锋枪 -->
+    <description>A compact rapid-cycling laser submachine gun fitted with blue finned barrel radiators for aggressive close-to-mid-range skirmishing. Each burst pours six rapid laser pulses followed inevitably by a heavy, brighter finisher beam that detonates in a small high-penetration blast on impact. Active matter mode accelerates the firing cycle and shifts to shield-piercing pulses with dramatically higher direct damage, without starting fires or enlarging the blast radius.</description>
+    <!-- 中文翻译：一把配备蓝光鳍片散热器的紧凑型高频激光冲锋枪，适用于极具侵略性的中近距交火。每次连射会先打出六发高频激光脉冲，并在连射末尾必然释放一束火光更强、光束更粗的高穿甲终结爆破束。开启活性物质模式后射击循环全面提速，并切换为穿盾高直伤脉冲，大幅提高直伤占比，同时不会点燃目标或扩大爆炸半径。 -->
+    <graphicData>
+      <texPath>Rukaya/Weapon/Rukaya_LaserSMG</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.12,1.12)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>64000</WorkToMake>
+      <Mass>3.2</Mass>
+      <AccuracyTouch>0.88</AccuracyTouch>
+      <AccuracyShort>0.82</AccuracyShort>
+      <AccuracyMedium>0.58</AccuracyMedium>
+      <AccuracyLong>0.24</AccuracyLong>
+      <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <Steel>25</Steel>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>15</Rukaya_ActiveMatterContainer>
+    </costList>
+    <modExtensions>
+      <li Class="RukayaRace.Weapons.RukayaFinisherBurstExtension">
+        <normalFinisherProjectile>Bullet_Rukaya_LaserSMG_Finisher</normalFinisherProjectile>
+        <activeFinisherProjectile>Bullet_Rukaya_LaserSMG_Active_Finisher</activeFinisherProjectile>
+        <finisherMuzzleFlashScale>18</finisherMuzzleFlashScale>
+        <finisherExtraFlashSize>1.8</finisherExtraFlashSize>
+        <finisherFlashColor>(1,0.52,0.22,1)</finisherFlashColor>
+        <finisherSoundCast>Shot_ChargeBlaster</finisherSoundCast>
+        <finisherRadiatorHeatBonus>0.35</finisherRadiatorHeatBonus>
+      </li>
+    </modExtensions>
+    <verbs>
+      <li>
+        <label>fire laser stream</label>
+        <!-- 中文：发射激光照射 -->
+        <verbClass>RukayaRace.Weapons.Verb_RukayaFinisherBurstShoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_Rukaya_LaserSMG</defaultProjectile>
+        <warmupTime>0.75</warmupTime>
+        <range>23.9</range>
+        <burstShotCount>7</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+      </li>
+    </verbs>
+    <weaponClasses>
+      <li>RangedLight</li>
+      <li>ShortShots</li>
+    </weaponClasses>
+    <weaponTags>
+      <li>Rukaya_T3_Ranged</li>
+    </weaponTags>
+    <comps>
+      <li Class="RukayaRace.Weapons.CompProperties_RukayaActiveMatterWeapon">
+        <activeMatterThingDef>Rukaya_ActiveMatterContainer</activeMatterThingDef>
+        <normalProjectile>Bullet_Rukaya_LaserSMG</normalProjectile>
+        <activeProjectile>Bullet_Rukaya_LaserSMG_Active</activeProjectile>
+        <activeAccuracyFactor>1.15</activeAccuracyFactor>
+        <activeWarmupMultiplier>0.75</activeWarmupMultiplier>
+        <activeCooldownMultiplier>0.80</activeCooldownMultiplier>
+        <activeRangeMultiplier>1</activeRangeMultiplier>
+        <activeTicksBetweenBurstShotsMultiplier>0.6</activeTicksBetweenBurstShotsMultiplier>
+        <unitsPerContainer>30</unitsPerContainer>
+        <maxCapacity>90</maxCapacity>
+        <defaultLoad>30</defaultLoad>
+        <activeCostPerUse>1</activeCostPerUse>
+        <aiModePolicy>CloseOrArmored</aiModePolicy>
+        <aiInitialLoadContainers>1</aiInitialLoadContainers>
+        <aiCarryContainers>1</aiCarryContainers>
+        <aiFriendlyFireRadius>2.0</aiFriendlyFireRadius>
+        <explosionBaseDamage>10</explosionBaseDamage>
+        <explosionDamagePerUnit>0.6</explosionDamagePerUnit>
+        <explosionMaxDamage>42</explosionMaxDamage>
+        <explosionBaseRadius>0.9</explosionBaseRadius>
+        <explosionRadiusPerUnit>0.02</explosionRadiusPerUnit>
+        <explosionMaxRadius>2.1</explosionMaxRadius>
+      </li>
+      <li Class="RukayaRace.Weapons.CompProperties_RukayaWeaponRadiatorVFX">
+        <radiatorLocalOffset>(0.204, 0.034)</radiatorLocalOffset>
+        <heatPerShot>0.14</heatPerShot>
+        <activeHeatPerShot>0.20</activeHeatPerShot>
+        <coolPerTick>0.006</coolPerTick>
+        <steamHeatThreshold>0.22</steamHeatThreshold>
+        <steamIntervalTicks>7</steamIntervalTicks>
+        <steamScale>0.38</steamScale>
+        <idleGlowColor>(0.30,0.88,1,0.22)</idleGlowColor>
+        <hotGlowColor>(1,0.44,0.18,0.92)</hotGlowColor>
+        <steamColor>(0.94,0.98,1,0.82)</steamColor>
+        <glowLength>0.34</glowLength>
+        <glowWidth>0.14</glowWidth>
       </li>
     </comps>
   </ThingDef>

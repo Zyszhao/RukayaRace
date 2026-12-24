@@ -127,8 +127,8 @@
     <defName>Rukaya_MechChassis_Laser</defName>
     <label>Rukaya laser mechanoid</label>
     <!-- 中文：卢卡娅通用机械“激光型” -->
-    <description>A screw-propelled Rukaya combat mechanoid fitted with a focused laser turret. It burns through targets with sustained energy bursts and can shift skyward to intercept shells and hostile drop pods.</description>
-    <!-- 中文翻译：搭载聚焦激光炮塔的螺旋推进式卢卡娅战斗机械体，能以持续高能光束灼烧目标，也可转为防空拦截来袭炮弹与敌方空投仓。 -->
+    <description>A screw-propelled Rukaya combat mechanoid fitted with a focused laser turret. It burns through targets with sustained energy bursts and provides close-in point defense against incoming shells, arcing projectiles, and airborne flyers.</description>
+    <!-- 中文翻译：搭载聚焦激光炮塔的螺旋推进式卢卡娅战斗机械体，能以持续高能光束灼烧目标，也可转为近程防空，瞬时拦截来袭炮弹、弧线投射物与低空飞行单位。 -->
     <comps>
       <li Class="RukayaRace.Weapons.CompProperties_RukayaLaserHeat">
         <heatPerGroundShot>10</heatPerGroundShot>
@@ -177,10 +177,9 @@
         <autoAttack>true</autoAttack>
         <airModeOnDefault>true</airModeOnDefault>
         <!-- 新造出来的机械体默认开着对空模式；玩家可在它自己的「启用对空模式」开关里随时关掉。 -->
-        <allowedCategories>DropPods, OverheadProjectiles</allowedCategories>
-        <!-- 默认拦两类：敌方**空投仓**（DropPods）与**越顶炮击弹**（迫击炮弹一类，
-             Projectile.flyOverhead = true）。陨石/落石（NaturalSkyfallers）与飞行物不在其中：
-             需求方指定激光型只反空降与反炮兵、不反陨石。要改拦截面只改这一行（英文逗号分隔）。 -->
+        <allowedCategories>OverheadProjectiles, ArcingProjectiles, Flyers</allowedCategories>
+        <!-- 轻防空（近程伴随点防）：35格防空圈内拦截越顶炮弹、弧线投射物（手雷/榴弹等）与低空飞行/跳跃单位（PawnFlyer），
+             并可在65格内对敌方飞机补刀。空投仓与陨石交由重防空（导弹型机械体、舰炮炮塔）负责。 -->
         <airDefenseRange>35</airDefenseRange>
         <!-- 35格绿圈仅限制炮弹/飞行物；类别允许的空投仓与陨石全图拦截。 -->
         <targetDefWhitelist />
@@ -202,8 +201,8 @@
     <defName>Rukaya_MechChassis_MachineCannon</defName>
     <label>Rukaya autocannon mechanoid</label>
     <!-- 中文：卢卡娅通用机械“机炮型” -->
-    <description>A screw-propelled Rukaya fire-support mechanoid armed with a rapid autocannon turret. It sweeps open ground with heavy bursts and doubles as close-in air defense.</description>
-    <!-- 中文翻译：装备高射速自动机炮的螺旋推进式卢卡娅火力支援机械体，擅长以密集连射压制开阔地带的步兵，并兼顾近程防空。 -->
+    <description>A screw-propelled Rukaya fire-support mechanoid armed with a rapid autocannon turret. It sweeps open ground with heavy bursts and provides sustained close-in air defense against shells, arcing projectiles, and airborne flyers.</description>
+    <!-- 中文翻译：装备高射速自动机炮的螺旋推进式卢卡娅火力支援机械体，擅长以密集连射压制开阔地带的步兵，并兼顾近程防空，持续拦截来袭炮弹、弧线投射物与低空飞行单位。 -->
     <comps>
       <li Class="RukayaRace.Weapons.CompProperties_RukayaMechTurretGun">
         <turretDef>Rukaya_MechWeapon_MachineCannon</turretDef>
@@ -235,8 +234,9 @@
         <angleOffset>-90</angleOffset>
         <autoAttack>true</autoAttack>
         <airModeOnDefault>true</airModeOnDefault>
-        <allowedCategories>DropPods, OverheadProjectiles</allowedCategories>
-        <!-- 机炮型拦截敌方空投仓与越顶炮击弹，不反陨石。 -->
+        <allowedCategories>OverheadProjectiles, ArcingProjectiles, Flyers</allowedCategories>
+        <!-- 轻防空（近程持续近防）：35格防空圈内持续拦截越顶炮弹、弧线投射物与低空飞行/跳跃单位（PawnFlyer），
+             不反空投仓与陨石（由重防空负责）。 -->
         <airDefenseRange>35</airDefenseRange>
         <targetDefWhitelist />
         <targetDefBlacklist />
