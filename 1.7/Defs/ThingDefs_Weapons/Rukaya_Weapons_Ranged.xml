@@ -610,7 +610,7 @@
     </modExtensions>
     <projectile>
       <damageDef>Rukaya_PlasmaBurn</damageDef>
-      <damageAmountBase>16</damageAmountBase>
+      <damageAmountBase>13</damageAmountBase>
       <armorPenetrationBase>0.52</armorPenetrationBase>
       <stoppingPower>0.85</stoppingPower>
       <speed>86</speed>
@@ -633,10 +633,12 @@
         <thermalHediff>Rukaya_LaserThermalStack</thermalHediff>
         <thermalSeverityPerHit>0.34</thermalSeverityPerHit>
         <thermalBurstThreshold>0.99</thermalBurstThreshold>
-        <thermalBurstDamage>22</thermalBurstDamage>
+        <thermalBurstDamage>26</thermalBurstDamage>
         <thermalBurstArmorPenetration>0.95</thermalBurstArmorPenetration>
         <thermalBurstDamageDef>Rukaya_PlasmaBurn</thermalBurstDamageDef>
         <thermalBurstFireSize>0.75</thermalBurstFireSize>
+        <thermalBurstResetSeverity>0.35</thermalBurstResetSeverity>
+        <thermalBurstExplosionRadius>0.9</thermalBurstExplosionRadius>
         <beamColor>(1,0.32,0.18,1)</beamColor>
         <beamWidth>0.22</beamWidth>
         <beamGlowWidth>0.85</beamGlowWidth>
@@ -646,8 +648,8 @@
     </modExtensions>
     <projectile>
       <damageDef>Rukaya_PlasmaBurn</damageDef>
-      <damageAmountBase>20</damageAmountBase>
-      <armorPenetrationBase>0.68</armorPenetrationBase>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>0.64</armorPenetrationBase>
       <stoppingPower>0.95</stoppingPower>
       <speed>86</speed>
     </projectile>
@@ -3108,8 +3110,8 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <defName>Rukaya_LaserRifle</defName>
     <label>Rukaya laser rifle</label>
     <!-- 中文：卢卡娅激光步枪 -->
-    <description>A line rifle that trades raw projectile mass for tightly collimated thermal pulses. Its beams lose little coherence in ordinary infantry engagement envelopes; active matter mode stacks thermal focus on every landed pulse, escalating incoming damage until the target erupts in a high-penetration ablation burst.</description>
-    <!-- 中文翻译：一把以高度准直热脉冲取代传统弹丸质量的制式长枪，在步兵常规交战距离内几乎不发散。开启活性物质模式后，每次命中都会为目标叠加“热聚焦”层数，持续放大其承受伤害，叠满后爆发一次高穿甲烧蚀伤害。 -->
+    <description>A line rifle that trades raw projectile mass for tightly collimated thermal pulses. Sustained fire ramps up its focusing optics across both normal and active modes—boosting damage, armor penetration, and firing cadence while holding heat through brief target switches. Active matter mode stacks thermal focus on targets to erupt in a tight ablation burst (retaining residual vulnerability), and at full ramp both its beams and thermal bursts pierce shields.</description>
+    <!-- 中文翻译：一把以高度准直热脉冲取代传统弹丸质量的制式长枪，在步兵常规交战距离内几乎不发散。常态与活性模式共享枪身热机聚焦：持续射击会逐渐提高伤害、穿甲并加快连发与冷却节奏，短时间转火不会降温。开启活性物质模式后还会为目标叠加“热聚焦”易伤层数，叠满触发小范围烧蚀爆破并保留残留易伤；达到满热状态后，活性光束与热爆将无视护盾。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_LaserRifle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -3121,7 +3123,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.84</AccuracyShort>
       <AccuracyMedium>0.88</AccuracyMedium>
       <AccuracyLong>0.8</AccuracyLong>
-      <RangedWeapon_Cooldown>1.45</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Plasteel>55</Plasteel>
@@ -3134,10 +3136,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_LaserRifle</defaultProjectile>
-        <warmupTime>1.35</warmupTime>
+        <warmupTime>1.25</warmupTime>
         <range>38.9</range>
-        <burstShotCount>3</burstShotCount>
-        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+        <burstShotCount>4</burstShotCount>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
         <soundCast>Shot_AssaultRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>
         <muzzleFlashScale>10</muzzleFlashScale>
@@ -3154,7 +3156,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <unitsPerContainer>30</unitsPerContainer>
         <maxCapacity>90</maxCapacity>
         <defaultLoad>30</defaultLoad>
-        <activeCostPerUse>2</activeCostPerUse>
+        <activeCostPerUse>1</activeCostPerUse>
         <aiModePolicy>ArmoredOrGrouped</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
         <aiCarryContainers>1</aiCarryContainers>
@@ -3164,6 +3166,22 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <explosionBaseRadius>1.0</explosionBaseRadius>
         <explosionRadiusPerUnit>0.02</explosionRadiusPerUnit>
         <explosionMaxRadius>2.3</explosionMaxRadius>
+      </li>
+      <li Class="RukayaRace.Weapons.CompProperties_RukayaLaserFocusRamp">
+        <heatPerShot>0.10</heatPerShot>
+        <activeHeatPerShot>0.125</activeHeatPerShot>
+        <holdGraceTicks>210</holdGraceTicks>
+        <coolPerTick>0.00333</coolPerTick>
+        <maxDamageMultiplier>1.22</maxDamageMultiplier>
+        <maxArmorPenetrationBonus>0.18</maxArmorPenetrationBonus>
+        <minBurstIntervalMultiplier>0.65</minBurstIntervalMultiplier>
+        <minCooldownMultiplier>0.82</minCooldownMultiplier>
+        <maxRampActiveDamageDef>Rukaya_PlasmaBurn_BypassShield</maxRampActiveDamageDef>
+        <maxBeamWidthMultiplier>1.65</maxBeamWidthMultiplier>
+        <maxBeamGlowWidthMultiplier>1.75</maxBeamGlowWidthMultiplier>
+        <maxImpactGlowMultiplier>1.55</maxImpactGlowMultiplier>
+        <hotBeamColor>(1,0.25,0.14,1)</hotBeamColor>
+        <maxRampBeamColor>(1,0.85,0.78,1)</maxRampBeamColor>
       </li>
     </comps>
   </ThingDef>
@@ -3591,7 +3609,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     </modExtensions>
     <projectile>
       <damageDef>Rukaya_PlasmaBurn</damageDef>
-      <damageAmountBase>5</damageAmountBase>
+      <damageAmountBase>4</damageAmountBase>
       <armorPenetrationBase>0.45</armorPenetrationBase>
       <stoppingPower>0.4</stoppingPower>
       <speed>86</speed>
@@ -3621,8 +3639,8 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     </modExtensions>
     <projectile>
       <damageDef>Rukaya_PlasmaBurn_BypassShield</damageDef>
-      <damageAmountBase>9</damageAmountBase>
-      <armorPenetrationBase>0.68</armorPenetrationBase>
+      <damageAmountBase>8</damageAmountBase>
+      <armorPenetrationBase>0.64</armorPenetrationBase>
       <stoppingPower>0.5</stoppingPower>
       <speed>86</speed>
     </projectile>
@@ -3647,16 +3665,16 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <beamDurationTicks>18</beamDurationTicks>
         <beamFadeFraction>0.60</beamFadeFraction>
         <impactGlowSize>2.4</impactGlowSize>
-        <impactExplosionRadius>1.5</impactExplosionRadius>
-        <impactExplosionDamage>26</impactExplosionDamage>
-        <impactExplosionArmorPenetration>0.95</impactExplosionArmorPenetration>
+        <impactExplosionRadius>0.9</impactExplosionRadius>
+        <impactExplosionDamage>6</impactExplosionDamage>
+        <impactExplosionArmorPenetration>0.75</impactExplosionArmorPenetration>
         <impactExplosionDamageDef>Rukaya_LaserDetonation</impactExplosionDamageDef>
       </li>
     </modExtensions>
     <projectile>
       <damageDef>Rukaya_PlasmaBurn</damageDef>
-      <damageAmountBase>5</damageAmountBase>
-      <armorPenetrationBase>0.55</armorPenetrationBase>
+      <damageAmountBase>22</damageAmountBase>
+      <armorPenetrationBase>0.95</armorPenetrationBase>
       <stoppingPower>0.9</stoppingPower>
       <speed>86</speed>
     </projectile>
@@ -3681,16 +3699,16 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <beamDurationTicks>20</beamDurationTicks>
         <beamFadeFraction>0.60</beamFadeFraction>
         <impactGlowSize>2.8</impactGlowSize>
-        <impactExplosionRadius>1.5</impactExplosionRadius>
-        <impactExplosionDamage>28</impactExplosionDamage>
-        <impactExplosionArmorPenetration>1.10</impactExplosionArmorPenetration>
+        <impactExplosionRadius>0.9</impactExplosionRadius>
+        <impactExplosionDamage>8</impactExplosionDamage>
+        <impactExplosionArmorPenetration>0.90</impactExplosionArmorPenetration>
         <impactExplosionDamageDef>Rukaya_LaserDetonation</impactExplosionDamageDef>
       </li>
     </modExtensions>
     <projectile>
       <damageDef>Rukaya_PlasmaBurn_BypassShield</damageDef>
-      <damageAmountBase>9</damageAmountBase>
-      <armorPenetrationBase>0.78</armorPenetrationBase>
+      <damageAmountBase>34</damageAmountBase>
+      <armorPenetrationBase>1.05</armorPenetrationBase>
       <stoppingPower>1.0</stoppingPower>
       <speed>86</speed>
     </projectile>
@@ -3848,8 +3866,8 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <defName>Rukaya_LaserSMG</defName>
     <label>Rukaya laser submachine gun</label>
     <!-- 中文：卢卡娅激光冲锋枪 -->
-    <description>A compact rapid-cycling laser submachine gun fitted with blue finned barrel radiators for aggressive close-to-mid-range skirmishing. Each burst pours six rapid laser pulses followed inevitably by a heavy, brighter finisher beam that detonates in a small high-penetration blast on impact. Active matter mode accelerates the firing cycle and shifts to shield-piercing pulses with dramatically higher direct damage, without starting fires or enlarging the blast radius.</description>
-    <!-- 中文翻译：一把配备蓝光鳍片散热器的紧凑型高频激光冲锋枪，适用于极具侵略性的中近距交火。每次连射会先打出六发高频激光脉冲，并在连射末尾必然释放一束火光更强、光束更粗的高穿甲终结爆破束。开启活性物质模式后射击循环全面提速，并切换为穿盾高直伤脉冲，大幅提高直伤占比，同时不会点燃目标或扩大爆炸半径。 -->
+    <description>A compact rapid-cycling laser submachine gun fitted with blue finned barrel radiators for aggressive close-to-mid-range skirmishing. Each burst pours nine rapid spool-up pulses followed inevitably by a heavy, brighter armor-piercing finisher beam with a tiny thermal flash. Active matter mode slightly tightens the firing cycle and shifts to shield-piercing pulses, delivering lethal single-target finisher strikes with minimal collateral blast.</description>
+    <!-- 中文翻译：一把配备蓝光鳍片散热器的紧凑型高频激光冲锋枪，适用于极具侵略性的中近距交火。每次连射会先打出九发快速升温脉冲，并在连射末尾释放一束火光更强、光束更粗的高穿甲单体终结束（附带极小范围补刀爆闪）。开启活性物质模式后射击循环小幅提速，并切换为穿盾烧蚀脉冲与高穿甲终结一击，大幅降低友伤风险。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_LaserSMG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -3890,7 +3908,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <defaultProjectile>Bullet_Rukaya_LaserSMG</defaultProjectile>
         <warmupTime>0.75</warmupTime>
         <range>23.9</range>
-        <burstShotCount>7</burstShotCount>
+        <burstShotCount>10</burstShotCount>
         <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
         <soundCast>Shot_ChargeRifle</soundCast>
         <soundCastTail>GunTail_Light</soundCastTail>
@@ -3910,10 +3928,10 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <normalProjectile>Bullet_Rukaya_LaserSMG</normalProjectile>
         <activeProjectile>Bullet_Rukaya_LaserSMG_Active</activeProjectile>
         <activeAccuracyFactor>1.15</activeAccuracyFactor>
-        <activeWarmupMultiplier>0.75</activeWarmupMultiplier>
+        <activeWarmupMultiplier>0.85</activeWarmupMultiplier>
         <activeCooldownMultiplier>0.80</activeCooldownMultiplier>
         <activeRangeMultiplier>1</activeRangeMultiplier>
-        <activeTicksBetweenBurstShotsMultiplier>0.6</activeTicksBetweenBurstShotsMultiplier>
+        <activeTicksBetweenBurstShotsMultiplier>0.80</activeTicksBetweenBurstShotsMultiplier>
         <unitsPerContainer>30</unitsPerContainer>
         <maxCapacity>90</maxCapacity>
         <defaultLoad>30</defaultLoad>
@@ -3921,7 +3939,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <aiModePolicy>CloseOrArmored</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
         <aiCarryContainers>1</aiCarryContainers>
-        <aiFriendlyFireRadius>2.0</aiFriendlyFireRadius>
+        <aiFriendlyFireRadius>1.0</aiFriendlyFireRadius>
         <explosionBaseDamage>10</explosionBaseDamage>
         <explosionDamagePerUnit>0.6</explosionDamagePerUnit>
         <explosionMaxDamage>42</explosionMaxDamage>

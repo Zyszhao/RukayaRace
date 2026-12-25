@@ -15,6 +15,18 @@ namespace RukayaRace.Projectiles
     /// </summary>
     public class Projectile_RukayaLaserPulse : Bullet
     {
+        private float focusFraction;
+        private float focusDamageMult = 1f;
+        private float focusApBonus;
+        private bool focusMaxActiveBypass;
+        private RukayaRace.Weapons.CompProperties_RukayaLaserFocusRamp focusRampProps;
+
+        public override int DamageAmount =>
+            Mathf.Max(1, Mathf.RoundToInt(base.DamageAmount * this.focusDamageMult));
+
+        public override float ArmorPenetration =>
+            Mathf.Max(0f, base.ArmorPenetration + this.focusApBonus);
+
         public override Vector3 ExactPosition
         {
             get
@@ -34,6 +46,30 @@ namespace RukayaRace.Projectiles
             ThingDef targetCoverDef = null)
         {
             base.Launch(launcher, origin, usedTarget, intendedTarget, hitFlags, preventFriendlyFire, equipment, targetCoverDef);
+
+            if (equipment is ThingWithComps eqWithComps)
+            {
+                RukayaRace.Weapons.CompRukayaLaserFocusRamp ramp =
+                    eqWithComps.GetComp<RukayaRace.Weapons.CompRukayaLaserFocusRamp>();
+                if (ramp != null)
+                {
+                    this.focusFraction = ramp.CurrentFocus;
+                    this.focusDamageMult = ramp.CurrentDamageMultiplier;
+                    this.focusApBonus = ramp.CurrentArmorPenetrationBonus;
+                    this.focusRampProps = ramp.Props;
+
+                    RukayaRace.Weapons.CompRukayaActiveMatterWeapon weaponComp =
+                        eqWithComps.GetComp<RukayaRace.Weapons.CompRukayaActiveMatterWeapon>();
+                    if (ramp.IsAtMaxFocus
+                        && weaponComp != null
+                        && weaponComp.ActiveMode
+                        && ramp.Props.maxRampActiveDamageDef != null)
+                    {
+                        this.damageDefOverride = ramp.Props.maxRampActiveDamageDef;
+                        this.focusMaxActiveBypass = true;
+                    }
+                }
+            }
 
             this.ScheduleLaserBeam();
 
@@ -151,9 +187,11 @@ namespace RukayaRace.Projectiles
 
         private void TriggerThermalBurst(Pawn targetPawn, Map map, IntVec3 detonationCell, RukayaLaserBeamExtension extension)
         {
-            DamageDef burstDamageDef = extension.thermalBurstDamageDef
-                ?? this.def?.projectile?.damageDef
-                ?? DamageDefOf.Burn;
+            DamageDef burstDamageDef = (this.focusMaxActiveBypass && this.focusRampProps?.maxRampActiveDamageDef != null)
+                ? this.focusRampProps.maxRampActiveDamageDef
+                : (extension.thermalBurstDamageDef
+                    ?? this.def?.projectile?.damageDef
+                    ?? DamageDefOf.Burn);
 
             if (extension.thermalBurstExplosionRadius > 0f)
             {
@@ -172,6 +210,21 @@ namespace RukayaRace.Projectiles
                         this.def,
                         targetPawn,
                         chanceToStartFire: 0f);
+
+                    Vector3 expPos = detonationCell.ToVector3Shifted();
+                    if (expPos.InBounds(map))
+                    {
+                        FleckCreationData flash = FleckMaker.GetDataStatic(
+                            expPos,
+                            map,
+                            FleckDefOf.ExplosionFlash,
+                            Mathf.Max(1.8f, extension.thermalBurstExplosionRadius * 2.1f));
+                        flash.instanceColor = this.focusMaxActiveBypass
+                            ? new Color(1f, 0.85f, 0.78f, 1f)
+                            : new Color(1f, 0.48f, 0.18f, 1f);
+                        map.flecks.CreateFleck(flash);
+                        FleckMaker.ThrowMicroSparks(expPos, map);
+                    }
                 }
 
                 return;
@@ -223,14 +276,28 @@ namespace RukayaRace.Projectiles
             RukayaBarrageSway.BeamSway(this.def, this.launcher, this.origin, this.destination,
                 Find.TickManager.TicksGame, out Vector3 beamOrigin, out Vector3 beamDestination);
 
+            float beamWidth = extension.beamWidth;
+            float beamGlowWidth = extension.beamGlowWidth;
+            float impactGlowSize = extension.impactGlowSize;
+            Color beamColor = extension.beamColor;
+            if (this.focusFraction > 0.001f && this.focusRampProps != null)
+            {
+                beamWidth *= Mathf.Lerp(1f, this.focusRampProps.maxBeamWidthMultiplier, this.focusFraction);
+                beamGlowWidth *= Mathf.Lerp(1f, this.focusRampProps.maxBeamGlowWidthMultiplier, this.focusFraction);
+                impactGlowSize *= Mathf.Lerp(1f, this.focusRampProps.maxImpactGlowMultiplier, this.focusFraction);
+                beamColor = this.focusFraction >= 0.999f
+                    ? this.focusRampProps.maxRampBeamColor
+                    : Color.Lerp(extension.beamColor, this.focusRampProps.hotBeamColor, this.focusFraction);
+            }
+
             map.GetComponent<MapComponent_RukayaLaserLines>()?.ScheduleLaserLine(
                 beamOrigin,
                 beamDestination,
                 extension.beamDurationTicks,
-                extension.beamWidth,
-                extension.beamGlowWidth,
-                extension.beamColor,
-                extension.impactGlowSize,
+                beamWidth,
+                beamGlowWidth,
+                beamColor,
+                impactGlowSize,
                 extension.beamFadeFraction);
         }
     }

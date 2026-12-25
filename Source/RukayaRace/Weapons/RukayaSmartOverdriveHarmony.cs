@@ -11,6 +11,7 @@ namespace RukayaRace.Weapons
         private static HashSet<ThingDef> accuracyBoostDefs;
         private static HashSet<ThingDef> cooldownBoostDefs;
         private static HashSet<ThingDef> burstSpeedBoostDefs;
+        private static HashSet<ThingDef> focusRampDefs;
 
         public static HashSet<ThingDef> AccuracyBoostDefs
         {
@@ -54,15 +55,35 @@ namespace RukayaRace.Weapons
             }
         }
 
+        public static HashSet<ThingDef> FocusRampDefs
+        {
+            get
+            {
+                if (focusRampDefs != null)
+                {
+                    return focusRampDefs;
+                }
+
+                Build();
+                return focusRampDefs;
+            }
+        }
+
         private static void Build()
         {
             HashSet<ThingDef> acc = new HashSet<ThingDef>();
             HashSet<ThingDef> cd = new HashSet<ThingDef>();
             HashSet<ThingDef> burst = new HashSet<ThingDef>();
+            HashSet<ThingDef> ramp = new HashSet<ThingDef>();
             List<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefsListForReading;
             for (int i = 0; i < allDefs.Count; i++)
             {
                 ThingDef def = allDefs[i];
+                if (def.GetCompProperties<CompProperties_RukayaLaserFocusRamp>() != null)
+                {
+                    ramp.Add(def);
+                }
+
                 CompProperties_RukayaActiveMatterWeapon props = def.GetCompProperties<CompProperties_RukayaActiveMatterWeapon>();
                 if (props == null)
                 {
@@ -88,6 +109,7 @@ namespace RukayaRace.Weapons
             accuracyBoostDefs = acc;
             cooldownBoostDefs = cd;
             burstSpeedBoostDefs = burst;
+            focusRampDefs = ramp;
         }
     }
 
@@ -147,25 +169,33 @@ namespace RukayaRace.Weapons
         public static void Postfix(Verb ownerVerb, ref float __result)
         {
             ThingWithComps equipment = ownerVerb?.EquipmentSource;
-            if (equipment == null || !RukayaSmartOverdriveDefCache.CooldownBoostDefs.Contains(equipment.def))
+            if (equipment == null)
             {
                 return;
             }
 
-            CompRukayaActiveMatterWeapon weaponComp =
-                equipment.GetComp<CompRukayaActiveMatterWeapon>();
-            if (weaponComp == null || !weaponComp.ActiveMode || !weaponComp.CanUseActiveModeNow())
+            if (RukayaSmartOverdriveDefCache.CooldownBoostDefs.Contains(equipment.def))
             {
-                return;
+                CompRukayaActiveMatterWeapon weaponComp =
+                    equipment.GetComp<CompRukayaActiveMatterWeapon>();
+                if (weaponComp != null && weaponComp.ActiveMode && weaponComp.CanUseActiveModeNow())
+                {
+                    float multiplier = weaponComp.Props.activeCooldownMultiplier;
+                    if (multiplier > 0f && multiplier != 1f)
+                    {
+                        __result *= multiplier;
+                    }
+                }
             }
 
-            float multiplier = weaponComp.Props.activeCooldownMultiplier;
-            if (multiplier <= 0f || multiplier == 1f)
+            if (RukayaSmartOverdriveDefCache.FocusRampDefs.Contains(equipment.def))
             {
-                return;
+                CompRukayaLaserFocusRamp ramp = equipment.GetComp<CompRukayaLaserFocusRamp>();
+                if (ramp != null)
+                {
+                    __result *= ramp.CurrentCooldownMultiplier;
+                }
             }
-
-            __result *= multiplier;
         }
     }
 
@@ -180,25 +210,43 @@ namespace RukayaRace.Weapons
         public static void Postfix(Verb __instance, ref int __result)
         {
             ThingWithComps equipment = __instance?.EquipmentSource;
-            if (equipment == null || !RukayaSmartOverdriveDefCache.BurstSpeedBoostDefs.Contains(equipment.def))
+            if (equipment == null)
             {
                 return;
             }
 
-            CompRukayaActiveMatterWeapon weaponComp =
-                equipment.GetComp<CompRukayaActiveMatterWeapon>();
-            if (weaponComp == null || !weaponComp.ActiveMode || !weaponComp.CanUseActiveModeNow())
+            float combinedMult = 1f;
+            bool changed = false;
+
+            if (RukayaSmartOverdriveDefCache.BurstSpeedBoostDefs.Contains(equipment.def))
             {
-                return;
+                CompRukayaActiveMatterWeapon weaponComp =
+                    equipment.GetComp<CompRukayaActiveMatterWeapon>();
+                if (weaponComp != null && weaponComp.ActiveMode && weaponComp.CanUseActiveModeNow())
+                {
+                    float multiplier = weaponComp.Props.activeTicksBetweenBurstShotsMultiplier;
+                    if (multiplier > 0f && multiplier != 1f)
+                    {
+                        combinedMult *= multiplier;
+                        changed = true;
+                    }
+                }
             }
 
-            float multiplier = weaponComp.Props.activeTicksBetweenBurstShotsMultiplier;
-            if (multiplier <= 0f || multiplier == 1f)
+            if (RukayaSmartOverdriveDefCache.FocusRampDefs.Contains(equipment.def))
             {
-                return;
+                CompRukayaLaserFocusRamp ramp = equipment.GetComp<CompRukayaLaserFocusRamp>();
+                if (ramp != null && ramp.CurrentFocus > 0.001f)
+                {
+                    combinedMult *= ramp.CurrentBurstIntervalMultiplier;
+                    changed = true;
+                }
             }
 
-            __result = Mathf.Max(1, Mathf.RoundToInt(__result * multiplier));
+            if (changed)
+            {
+                __result = Mathf.Max(1, Mathf.RoundToInt(__result * combinedMult));
+            }
         }
     }
 }

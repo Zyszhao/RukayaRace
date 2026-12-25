@@ -28,6 +28,7 @@ namespace RukayaRace.Weapons
             if (result)
             {
                 base.EquipmentSource?.GetComp<CompRukayaWeaponRadiatorVFX>()?.NotifyShotFired(usingActiveMode);
+                base.EquipmentSource?.GetComp<CompRukayaLaserFocusRamp>()?.NotifyShotFired(usingActiveMode);
                 if (usingActiveMode)
                 {
                     weaponComp.NotifyRangedShotFired(this.CasterPawn);

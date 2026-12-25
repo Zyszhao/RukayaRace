@@ -3,4 +3,6 @@
   <Rukaya_LaserHeat_Inspect>激光热量：{0} / {1}</Rukaya_LaserHeat_Inspect>
   <Rukaya_LaserHeat_Overheated>已过热 - 正在散热。热量降至 {0} 时恢复射击。</Rukaya_LaserHeat_Overheated>
   <Rukaya_LaserHeat_GizmoDisabled>激光过热（{0} / {1}）</Rukaya_LaserHeat_GizmoDisabled>
+  <Rukaya_LaserFocusRamp_Inspect>光束热机聚焦：{0}%</Rukaya_LaserFocusRamp_Inspect>
+  <Rukaya_LaserFocusRamp_MaxBypass>满热过载 — 活性脉冲与热爆无视护盾。</Rukaya_LaserFocusRamp_MaxBypass>
 </LanguageData>
