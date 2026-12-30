@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Allow hand-cranked phone to link visually and functionally with any bed that links EndTable or VitalsMonitor.
+       Note: XML patches run before ParentName inheritance is resolved, so matching buildingTags/li='Bed' alongside
+       CompProperties_AffectedByFacilities on the same node misses vanilla beds. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef/comps/li[@Class='CompProperties_AffectedByFacilities']/linkableFacilities[li='EndTable' or li='VitalsMonitor']</xpath>
+    <value>
+      <li>Rukaya_HandCrankedPhone</li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PrisonerInteractionModeDef>
+    <defName>Rukaya_HandCrankedPhone_AutoInterrogate</defName>
+    <label>hand-cranked phone interrogation</label>
+    <!-- 中文：手摇电话电击审讯 -->
+    <description>Whenever a usable hand-cranked phone is linked to this prisoner's bed or present in the same room, a shock interrogation operation will be automatically queued once the prisoner recovers from the previous shock. Reduces will if set to enslave or reduce will; otherwise reduces resistance.</description>
+    <!-- 中文翻译：只要该囚犯的床位已链接手摇电话或同房间内存在可用设备，且囚犯已从上次电击后遗症中恢复，系统便会自动排入一次电击审讯手术。处于奴役或削减意志模式时优先削减意志，其余情况削减抵抗。 -->
+    <listOrder>28</listOrder>
+    <allowOnWildMan>false</allowOnWildMan>
+    <mustBeAwake>false</mustBeAwake>
+    <isNonExclusiveInteraction>true</isNonExclusiveInteraction>
+  </PrisonerInteractionModeDef>
+</Defs>

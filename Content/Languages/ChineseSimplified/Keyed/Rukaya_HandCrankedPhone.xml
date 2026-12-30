@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_HandCrankedPhone_NoPhoneNearby>{PRISONER}的床位附近或同房间内没有可用的手摇电话。</Rukaya_HandCrankedPhone_NoPhoneNearby>
+  <Rukaya_HandCrankedPhone_NoPhoneNearbyReport>需要链接到床位或位于同房间内的手摇电话</Rukaya_HandCrankedPhone_NoPhoneNearbyReport>
+  <Rukaya_HandCrankedPhone_InCooldownReport>囚犯仍在电击审讯后遗症中</Rukaya_HandCrankedPhone_InCooldownReport>
+  <Rukaya_HandCrankedPhone_WaitingCooldown>{PRISONER}仍在电击审讯后遗症中，恢复后将自动排入下一次审讯。</Rukaya_HandCrankedPhone_WaitingCooldown>
+  <Rukaya_HandCrankedPhone_AutoComplete>{PRISONER}的抵抗或意志已耗尽，已自动关闭手摇电话电击审讯。</Rukaya_HandCrankedPhone_AutoComplete>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyConfirm>确定要对死忠囚犯{PRISONER}执行手摇电话过载电击吗？\n\n这会强行破除其死忠状态并清空近期记忆、抵抗与意志，但会导致数日昏迷、持续约十五天的神经电击创伤、多处电灼伤，并有较高概率造成永久脑部电灼疤痕。</Rukaya_HandCrankedPhone_BreakLoyaltyConfirm>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyLetterLabel>过载电击完成：{PRISONER}</Rukaya_HandCrankedPhone_BreakLoyaltyLetterLabel>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyLetterText>{1}使用过载的手摇电话对{PRISONER}执行了高压电击。{PRISONER}的死忠状态已被瓦解，近期记忆、抵抗与意志均已清空，当前可被正常招募。\n\n受剧烈电流冲击，{PRISONER}陷入了约{2}天的高压电击昏迷，并留下了预计需要约十五天恢复的神经电击创伤以及多处电灼伤。</Rukaya_HandCrankedPhone_BreakLoyaltyLetterText>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyBrainScar>警告：过载电流灼伤了{PRISONER}的脑组织，留下了永久性的脑部疤痕。</Rukaya_HandCrankedPhone_BreakLoyaltyBrainScar>
+</LanguageData>

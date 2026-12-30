@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>Rukaya_HandCrankedPhone_ReduceResistance</defName>
+    <label>hand-cranked phone shock interrogation (resistance)</label>
+    <!-- 中文：手摇电话电击审讯（削减抵抗） -->
+    <description>Connect a prisoner to a nearby hand-cranked phone and crank the magneto to rapidly break their recruitment resistance. Requires no electricity or medicine, but inflicts pain, minor electrical burns, temporary shock, and resentment.</description>
+    <!-- 中文翻译：将囚犯连接至附近的手摇电话并手摇磁石发电，以快速削减其招募抵抗。无需电力与医药，但会造成剧痛、轻微电灼伤、短暂电击后遗症与怨恨。 -->
+    <workerClass>RukayaRace.Buildings.Recipe_RukayaHandCrankedPhoneReduceResistance</workerClass>
+    <jobString>Interrogating with hand-cranked phone.</jobString>
+    <!-- 中文翻译：正在使用手摇电话审讯。 -->
+    <effectWorking>Rukaya_HandCrankedPhone_ShockWork</effectWorking>
+    <soundWorking>EmpDisabled</soundWorking>
+    <workAmount>700</workAmount>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>1.0</workSkillLearnFactor>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <anesthetize>false</anesthetize>
+    <isViolation>true</isViolation>
+    <surgeryOutcomeEffect IsNull="True" />
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <uiIconThing>Rukaya_HandCrankedPhone</uiIconThing>
+    <descriptionHyperlinks>
+      <ThingDef>Rukaya_HandCrankedPhone</ThingDef>
+      <HediffDef>Rukaya_HandCrankedPhone_ElectricShock</HediffDef>
+    </descriptionHyperlinks>
+    <ingredients Inherit="False" />
+    <fixedIngredientFilter Inherit="False" />
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rukaya_HandCrankedPhone_ReduceWill</defName>
+    <label>hand-cranked phone shock interrogation (will)</label>
+    <!-- 中文：手摇电话电击审讯（削减意志） -->
+    <description>Connect a prisoner to a nearby hand-cranked phone and crank the magneto to rapidly break their will for enslavement. Requires no electricity or medicine, but inflicts pain, minor electrical burns, temporary shock, and resentment.</description>
+    <!-- 中文翻译：将囚犯连接至附近的手摇电话并手摇磁石发电，以快速削减其奴役意志。无需电力与医药，但会造成剧痛、轻微电灼伤、短暂电击后遗症与怨恨。 -->
+    <workerClass>RukayaRace.Buildings.Recipe_RukayaHandCrankedPhoneReduceWill</workerClass>
+    <jobString>Interrogating with hand-cranked phone.</jobString>
+    <!-- 中文翻译：正在使用手摇电话审讯。 -->
+    <effectWorking>Rukaya_HandCrankedPhone_ShockWork</effectWorking>
+    <soundWorking>EmpDisabled</soundWorking>
+    <workAmount>700</workAmount>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>1.0</workSkillLearnFactor>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <anesthetize>false</anesthetize>
+    <isViolation>true</isViolation>
+    <surgeryOutcomeEffect IsNull="True" />
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <uiIconThing>Rukaya_HandCrankedPhone</uiIconThing>
+    <descriptionHyperlinks>
+      <ThingDef>Rukaya_HandCrankedPhone</ThingDef>
+      <HediffDef>Rukaya_HandCrankedPhone_ElectricShock</HediffDef>
+    </descriptionHyperlinks>
+    <ingredients Inherit="False" />
+    <fixedIngredientFilter Inherit="False" />
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>Rukaya_HandCrankedPhone_BreakLoyalty</defName>
+    <label>hand-cranked phone overload shock (break loyalty)</label>
+    <!-- 中文：手摇电话过载电击（破除死忠） -->
+    <description>Overload a hand-cranked phone directly across an unwaveringly loyal prisoner's temples to shatter their indoctrination and clear recent memories, resistance, and will. Requires no electricity or medicine, but leaves them in a multi-day coma, inflicts severe neural trauma lasting about fifteen days, causes multiple electrical burns, and carries a serious risk of permanent brain scarring.</description>
+    <!-- 中文翻译：将手摇电话过载接入死忠囚犯太阳穴进行高压电击，强行瓦解其死忠状态并清空近期记忆、抵抗与意志。无需电力与医药，但会导致数日昏迷、持续约十五天的神经电击创伤、多处电灼伤，并伴有较高的永久脑部电灼疤痕风险。 -->
+    <workerClass>RukayaRace.Buildings.Recipe_RukayaHandCrankedPhoneBreakLoyalty</workerClass>
+    <jobString>Performing overload shock interrogation.</jobString>
+    <!-- 中文翻译：正在执行手摇电话过载电击。 -->
+    <effectWorking>Rukaya_HandCrankedPhone_OverloadWork</effectWorking>
+    <soundWorking>EmpDisabled</soundWorking>
+    <workAmount>1500</workAmount>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>1.0</workSkillLearnFactor>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <anesthetize>false</anesthetize>
+    <isViolation>true</isViolation>
+    <surgeryOutcomeEffect IsNull="True" />
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <uiIconThing>Rukaya_HandCrankedPhone</uiIconThing>
+    <descriptionHyperlinks>
+      <ThingDef>Rukaya_HandCrankedPhone</ThingDef>
+      <HediffDef>Rukaya_HandCrankedPhone_OverloadComa</HediffDef>
+      <HediffDef>Rukaya_HandCrankedPhone_NeuralTrauma</HediffDef>
+    </descriptionHyperlinks>
+    <ingredients Inherit="False" />
+    <fixedIngredientFilter Inherit="False" />
+  </RecipeDef>
+</Defs>

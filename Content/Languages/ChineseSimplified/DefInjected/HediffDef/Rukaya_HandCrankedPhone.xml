@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_HandCrankedPhone_ElectricShock.label>电击审讯后遗症</Rukaya_HandCrankedPhone_ElectricShock.label>
+  <Rukaya_HandCrankedPhone_ElectricShock.description>遭到手摇电话高压磁石电流电击后遗留的肌肉痉挛、神经痛与眩晕感。</Rukaya_HandCrankedPhone_ElectricShock.description>
+
+  <Rukaya_HandCrankedPhone_OverloadComa.label>高压电击昏迷</Rukaya_HandCrankedPhone_OverloadComa.label>
+  <Rukaya_HandCrankedPhone_OverloadComa.description>此人的死忠信念与近期记忆被过载手摇电话的强电流摧毁。剧烈放电迫使其神经系统陷入长达数日的昏迷。</Rukaya_HandCrankedPhone_OverloadComa.description>
+
+  <Rukaya_HandCrankedPhone_NeuralTrauma.label>神经电击创伤</Rukaya_HandCrankedPhone_NeuralTrauma.label>
+  <Rukaya_HandCrankedPhone_NeuralTrauma.description>过载磁石电流穿过脑部造成的严重突触紊乱，在约十五天的恢复期内引发疼痛、行动迟缓、言语障碍与学习能力下降。</Rukaya_HandCrankedPhone_NeuralTrauma.description>
+  <Rukaya_HandCrankedPhone_NeuralTrauma.stages.0.label>恢复期</Rukaya_HandCrankedPhone_NeuralTrauma.stages.0.label>
+  <Rukaya_HandCrankedPhone_NeuralTrauma.stages.1.label>重度</Rukaya_HandCrankedPhone_NeuralTrauma.stages.1.label>
+</LanguageData>

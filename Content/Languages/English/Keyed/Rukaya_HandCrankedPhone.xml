@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_HandCrankedPhone_NoPhoneNearby>No usable hand-cranked phone is linked to {PRISONER}'s bed or located in the same room.</Rukaya_HandCrankedPhone_NoPhoneNearby>
+  <Rukaya_HandCrankedPhone_NoPhoneNearbyReport>Requires a hand-cranked phone linked to the bed or in the same room</Rukaya_HandCrankedPhone_NoPhoneNearbyReport>
+  <Rukaya_HandCrankedPhone_InCooldownReport>Prisoner is still recovering from electric shock aftereffect</Rukaya_HandCrankedPhone_InCooldownReport>
+  <Rukaya_HandCrankedPhone_WaitingCooldown>{PRISONER} is still recovering from electric shock aftereffect. The next interrogation will be queued automatically once recovered.</Rukaya_HandCrankedPhone_WaitingCooldown>
+  <Rukaya_HandCrankedPhone_AutoComplete>{PRISONER}'s resistance or will is broken. Hand-cranked phone interrogation has been turned off automatically.</Rukaya_HandCrankedPhone_AutoComplete>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyConfirm>Perform an overloaded hand-cranked phone shock on unwaveringly loyal prisoner {PRISONER}?\n\nThis will shatter their unwavering loyalty and clear recent memories, resistance, and will, but will leave them in a multi-day coma, inflict severe neural trauma lasting about fifteen days, cause multiple electrical burns, and carry a serious risk of permanent brain scarring.</Rukaya_HandCrankedPhone_BreakLoyaltyConfirm>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyLetterLabel>Overload shock complete: {PRISONER}</Rukaya_HandCrankedPhone_BreakLoyaltyLetterLabel>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyLetterText>{1} subjected {PRISONER} to an overloaded hand-cranked phone shock. {PRISONER}'s unwavering loyalty has been shattered and their recent memories, resistance, and will have been cleared. They can now be recruited normally.\n\nThe violent discharge has forced {PRISONER} into a coma for roughly {2} days, leaving severe neural trauma that will take around fifteen days to fade along with multiple electrical burns.</Rukaya_HandCrankedPhone_BreakLoyaltyLetterText>
+  <Rukaya_HandCrankedPhone_BreakLoyaltyBrainScar>Warning: The overload burned {PRISONER}'s brain tissue, leaving a permanent scar.</Rukaya_HandCrankedPhone_BreakLoyaltyBrainScar>
+</LanguageData>

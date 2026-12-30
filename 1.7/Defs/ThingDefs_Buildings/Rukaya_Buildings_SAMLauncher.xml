@@ -155,6 +155,9 @@
     </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <leavingsBlacklist>
+        <li>Rukaya_ActiveMatterContainer</li>
+      </leavingsBlacklist>
     </building>
     <placeWorkers>
       <li>PlaceWorker_NotUnderRoof</li>

@@ -107,6 +107,17 @@ namespace RukayaRace.AirDefense
         private static WorldObjectDef cachedMissileWorldObjectDef;
         private static LetterDef cachedTerminalLetterDef;
 
+        private const int OutOfRangeBfsMargin = 40;
+        private static PlanetTile cachedRangeCenter = PlanetTile.Invalid;
+        private static int cachedRangeLimit = -1;
+        private static int cachedRangeWorldSeed = int.MinValue;
+        private static readonly Dictionary<int, int> cachedRangeDistances = new Dictionary<int, int>();
+
+        private static PlanetTile cachedOutOrigin = PlanetTile.Invalid;
+        private static PlanetTile cachedOutDest = PlanetTile.Invalid;
+        private static int cachedOutWorldSeed = int.MinValue;
+        private static int cachedOutDist = int.MaxValue;
+
         public static bool CanTargetLayer(PlanetTile originTile, PlanetLayer targetLayer, bool canTargetSpace)
         {
             if (!originTile.Valid || targetLayer == null)
@@ -126,20 +137,68 @@ namespace RukayaRace.AirDefense
 
         public static int ComputeWorldDistance(PlanetTile originTile, PlanetTile destTile, bool canTargetSpace)
         {
+            return ComputeWorldDistance(originTile, destTile, canTargetSpace, maxRange: -1);
+        }
+
+        public static int ComputeWorldDistance(PlanetTile originTile, PlanetTile destTile, bool canTargetSpace, int maxRange)
+        {
             if (!originTile.Valid || !destTile.Valid)
                 return int.MaxValue;
 
-            if (originTile.Layer == destTile.Layer)
-                return Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(originTile, destTile));
+            PlanetTile effectiveOrigin = originTile;
+            if (originTile.Layer != destTile.Layer)
+            {
+                if (!canTargetSpace)
+                    return int.MaxValue;
 
-            if (!canTargetSpace)
-                return int.MaxValue;
+                effectiveOrigin = destTile.Layer.GetClosestTile_NewTemp(originTile);
+                if (!effectiveOrigin.Valid)
+                    return int.MaxValue;
+            }
 
-            PlanetTile projected = destTile.Layer.GetClosestTile_NewTemp(originTile);
-            if (!projected.Valid)
-                return int.MaxValue;
+            if (effectiveOrigin == destTile)
+                return 0;
 
-            return Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(projected, destTile));
+            if (maxRange >= 0)
+            {
+                int worldSeed = Find.World?.info?.Seed ?? 0;
+                if (cachedRangeCenter != effectiveOrigin || cachedRangeLimit != maxRange || cachedRangeWorldSeed != worldSeed)
+                {
+                    cachedRangeCenter = effectiveOrigin;
+                    cachedRangeLimit = maxRange;
+                    cachedRangeWorldSeed = worldSeed;
+                    cachedRangeDistances.Clear();
+                    effectiveOrigin.Layer.Filler.FloodFill(effectiveOrigin, _ => true, (PlanetTile tile, int dist) =>
+                    {
+                        if (dist > maxRange)
+                            return true;
+                        cachedRangeDistances[tile.tileId] = dist;
+                        return false;
+                    });
+                }
+
+                if (cachedRangeDistances.TryGetValue(destTile.tileId, out int inRangeDist))
+                    return inRangeDist;
+
+                if (cachedOutOrigin == effectiveOrigin && cachedOutDest == destTile && cachedOutWorldSeed == worldSeed)
+                    return cachedOutDist;
+
+                int probeLimit = maxRange + OutOfRangeBfsMargin;
+                int exactOut = Find.WorldGrid.TraversalDistanceBetween(effectiveOrigin, destTile, passImpassable: true, maxDist: probeLimit);
+                if (exactOut == int.MaxValue)
+                {
+                    int approx = Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(effectiveOrigin, destTile));
+                    exactOut = Mathf.Max(probeLimit + 1, approx);
+                }
+
+                cachedOutOrigin = effectiveOrigin;
+                cachedOutDest = destTile;
+                cachedOutWorldSeed = worldSeed;
+                cachedOutDist = exactOut;
+                return exactOut;
+            }
+
+            return Find.WorldGrid.TraversalDistanceBetween(effectiveOrigin, destTile, passImpassable: true);
         }
 
         public static int EstimateTravelTicks(int distanceTiles, int ticksPerTile)
@@ -207,7 +266,7 @@ namespace RukayaRace.AirDefense
             if (!CanTargetLayer(originTile, destTile.Layer, canTargetSpace))
                 return new WorldStrikeValidationResult(false, "Rukaya_WorldStrike_Fail_CannotTargetSpace".Translate(), int.MaxValue, null, null);
 
-            int dist = ComputeWorldDistance(originTile, destTile, canTargetSpace);
+            int dist = ComputeWorldDistance(originTile, destTile, canTargetSpace, maxRange);
             if (dist > maxRange)
                 return new WorldStrikeValidationResult(false, "Rukaya_WorldStrike_Fail_OutOfRange".Translate(dist, maxRange), dist, null, null);
 
@@ -458,12 +517,6 @@ namespace RukayaRace.AirDefense
 
             if (destroyed)
             {
-                WorldObjectDef destroyedDef = tile.LayerDef.DestroyedSettlementWorldObjectDef ?? WorldObjectDefOf.DestroyedSettlement;
-                DestroyedSettlement ruins = (DestroyedSettlement)WorldObjectMaker.MakeWorldObject(destroyedDef);
-                ruins.Tile = tile;
-                ruins.SetFaction(faction);
-                Find.WorldObjects.Add(ruins);
-
                 bool hasOtherBases = HasAnyOtherBase(settlement);
                 letterBody.Append("Rukaya_WorldStrike_SettlementDestroyed_Body".Translate(missile.Label, settlementLabel));
 
@@ -515,7 +568,7 @@ namespace RukayaRace.AirDefense
                     "Rukaya_WorldStrike_SettlementDestroyed_Title".Translate(settlementLabel),
                     letterBody.ToString(),
                     LetterDefOf.PositiveEvent,
-                    new GlobalTargetInfo(ruins),
+                    new GlobalTargetInfo(tile),
                     faction);
             }
             else

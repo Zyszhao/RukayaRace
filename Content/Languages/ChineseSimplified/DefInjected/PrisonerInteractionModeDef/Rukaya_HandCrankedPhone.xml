@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_HandCrankedPhone_AutoInterrogate.label>手摇电话电击审讯</Rukaya_HandCrankedPhone_AutoInterrogate.label>
+  <Rukaya_HandCrankedPhone_AutoInterrogate.description>只要该囚犯的床位已链接手摇电话或同房间内存在可用设备，且囚犯已从上次电击后遗症中恢复，系统便会自动排入一次电击审讯手术。处于奴役或削减意志模式时优先削减意志，其余情况削减抵抗。</Rukaya_HandCrankedPhone_AutoInterrogate.description>
+</LanguageData>

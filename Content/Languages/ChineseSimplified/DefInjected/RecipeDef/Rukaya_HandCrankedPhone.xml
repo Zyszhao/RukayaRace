@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_HandCrankedPhone_ReduceResistance.label>手摇电话电击审讯（削减抵抗）</Rukaya_HandCrankedPhone_ReduceResistance.label>
+  <Rukaya_HandCrankedPhone_ReduceResistance.description>将囚犯连接至附近的手摇电话并手摇磁石发电，以快速削减其招募抵抗。无需电力与医药，但会造成剧痛、轻微电灼伤、短暂电击后遗症与怨恨。</Rukaya_HandCrankedPhone_ReduceResistance.description>
+  <Rukaya_HandCrankedPhone_ReduceResistance.jobString>正在使用手摇电话审讯。</Rukaya_HandCrankedPhone_ReduceResistance.jobString>
+
+  <Rukaya_HandCrankedPhone_ReduceWill.label>手摇电话电击审讯（削减意志）</Rukaya_HandCrankedPhone_ReduceWill.label>
+  <Rukaya_HandCrankedPhone_ReduceWill.description>将囚犯连接至附近的手摇电话并手摇磁石发电，以快速削减其奴役意志。无需电力与医药，但会造成剧痛、轻微电灼伤、短暂电击后遗症与怨恨。</Rukaya_HandCrankedPhone_ReduceWill.description>
+  <Rukaya_HandCrankedPhone_ReduceWill.jobString>正在使用手摇电话审讯。</Rukaya_HandCrankedPhone_ReduceWill.jobString>
+
+  <Rukaya_HandCrankedPhone_BreakLoyalty.label>手摇电话过载电击（破除死忠）</Rukaya_HandCrankedPhone_BreakLoyalty.label>
+  <Rukaya_HandCrankedPhone_BreakLoyalty.description>将手摇电话过载接入死忠囚犯太阳穴进行高压电击，强行瓦解其死忠状态并清空近期记忆、抵抗与意志。无需电力与医药，但会导致数日昏迷、持续约十五天的神经电击创伤、多处电灼伤，并伴有较高的永久脑部电灼疤痕风险。</Rukaya_HandCrankedPhone_BreakLoyalty.description>
+  <Rukaya_HandCrankedPhone_BreakLoyalty.jobString>正在执行手摇电话过载电击。</Rukaya_HandCrankedPhone_BreakLoyalty.jobString>
+</LanguageData>

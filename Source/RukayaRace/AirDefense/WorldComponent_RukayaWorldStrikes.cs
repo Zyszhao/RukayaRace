@@ -44,6 +44,22 @@ namespace RukayaRace.AirDefense
 
         public static WorldComponent_RukayaWorldStrikes Instance => Find.World?.GetComponent<WorldComponent_RukayaWorldStrikes>();
 
+        public override void FinalizeInit(bool fromLoad)
+        {
+            base.FinalizeInit(fromLoad);
+            if (!fromLoad || Find.WorldObjects?.DestroyedSettlements == null)
+                return;
+
+            // Save-compatibility cleanup: remove orphaned mapless DestroyedSettlement ruins left by earlier world strikes.
+            List<DestroyedSettlement> ruins = Find.WorldObjects.DestroyedSettlements;
+            for (int i = ruins.Count - 1; i >= 0; i--)
+            {
+                DestroyedSettlement ds = ruins[i];
+                if (ds != null && !ds.Destroyed && !ds.HasMap && ds.questTags.NullOrEmpty())
+                    ds.Destroy();
+            }
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

@@ -66,6 +66,10 @@
     </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <leavingsBlacklist>
+        <li>Shell_AntigrainWarhead</li>
+        <li>Rukaya_ActiveMatterContainer</li>
+      </leavingsBlacklist>
     </building>
     <placeWorkers>
       <li>PlaceWorker_NotUnderRoof</li>

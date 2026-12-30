@@ -233,7 +233,7 @@ public class LoadoutWindow : Window
         // Footer: status + Apply / Reset / Close
         float footerY = rect.height - 76f;
         Widgets.Label(new Rect(14f, footerY, width, 24f), string.IsNullOrEmpty(status)
-            ? "选择挂点后可在下方自由预览外观与属性，点击“应用更改”后才会消耗材料（每处新增/更换消耗 10 钢铁、1 工业组件，18 格内）。"
+            ? "选择挂点后可在下方自由预览外观与属性，点击“应用更改”后才会消耗材料（每处新增/更换消耗 10 钢铁、1 零部件，18 格内）。"
             : status);
 
         float btnY = rect.height - 44f;
@@ -241,7 +241,7 @@ public class LoadoutWindow : Window
         bool dirty = changed > 0;
         Rect applyBtn = new Rect(12f, btnY, 270f, 36f);
         string applyLabel = !dirty ? "无待应用更改"
-            : (needSteel > 0 || needComp > 0) ? $"应用更改（{needSteel} 钢铁、{needComp} 组件）" : "应用更改（免费拆卸）";
+            : (needSteel > 0 || needComp > 0) ? $"应用更改（{needSteel} 钢铁、{needComp} 零部件）" : "应用更改（免费拆卸）";
         if (dirty) GUI.color = new Color(0.75f, 1f, 0.8f);
         if (Widgets.ButtonText(applyBtn, applyLabel, active: dirty))
             TryApplyDraft();
@@ -338,7 +338,7 @@ public class LoadoutWindow : Window
         if (kind == StoreKind.Empty)
         {
             lines.Add("• 拆卸此挂点，减轻机体负载并提升飞行速度与载荷效率。");
-            lines.Add("• 拆卸不消耗钢铁或组件。");
+            lines.Add("• 拆卸不消耗钢铁或零部件。");
         }
         else if (kind == StoreKind.Tank)
         {
@@ -387,7 +387,7 @@ public class LoadoutWindow : Window
                 lines.Add("• 补满弹药消耗：" + string.Join("、", fullCost.Select(c => $"{c.count} {c.def.LabelCap}")));
         }
 
-        lines.Add("• 更换此挂点安装耗材：" + (kind == StoreKind.Empty ? "无（免费拆卸）" : "10 钢铁、1 工业组件"));
+        lines.Add("• 更换此挂点安装耗材：" + (kind == StoreKind.Empty ? "无（免费拆卸）" : "10 钢铁、1 零部件"));
         Widgets.Label(new Rect(inner.x, curY, inner.width, inner.yMax - curY), string.Join("\n", lines));
     }
 
@@ -456,7 +456,7 @@ public class LoadoutWindow : Window
         {
             if (needSteel > 0 && !Has(ThingDefOf.Steel, needSteel) || needComp > 0 && !Has(ThingDefOf.ComponentIndustrial, needComp))
             {
-                status = $"缺少安装材料：需要 {needSteel} 钢铁、{needComp} 工业组件（飞机 18 格内）。";
+                status = $"缺少安装材料：需要 {needSteel} 钢铁、{needComp} 零部件（飞机 18 格内）。";
                 return;
             }
             if (needSteel > 0) AV.Spend(plane.Map, plane.Position, ThingDefOf.Steel, needSteel);

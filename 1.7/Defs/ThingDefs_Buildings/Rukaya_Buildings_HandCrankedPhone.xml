@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Rukaya_HandCrankedPhone</defName>
+    <label>hand-cranked phone</label>
+    <!-- 中文：手摇电话 -->
+    <description>A rugged hand-cranked magneto telephone mounted on a compact steel frame. Because it generates its own current manually without grid power, wardens can use it even during blackouts to conduct high-voltage interrogations that rapidly break prisoner resistance or will—though at the cost of pain, minor electrical burns, and lasting resentment.</description>
+    <!-- 中文翻译：一台架设在紧凑钢架上的坚固手摇电话。由于无需电网供电、仅靠手摇磁石即可产生电流，即使在停电期间，看守也能用它实施电击审讯，快速削减囚犯的抵抗或意志——代价是剧痛、轻微电灼伤以及持久的怨恨。 -->
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_HandCrankedPhone/Rukaya_HandCrankedPhone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <drawOffset>(0,0,0.6)</drawOffset>
+      <drawRotated>false</drawRotated>
+      <allowFlip>false</allowFlip>
+      <shadowData>
+        <volume>(0.55,0.45,0.3)</volume>
+        <offset>(0,0,-0.12)</offset>
+      </shadowData>
+    </graphicData>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>45</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>1</maxSimultaneous>
+        <mustBePlacedAdjacent>false</mustBePlacedAdjacent>
+        <maxDistance>8</maxDistance>
+      </li>
+    </comps>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>12</Mass>
+      <Flammability>0.4</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <uiIconScale>0.85</uiIconScale>
+    <uiOrder>2532</uiOrder>
+  </ThingDef>
+</Defs>

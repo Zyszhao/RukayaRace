@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>Rukaya_HandCrankedPhone_InterrogatedMood</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>electrocuted with hand-cranked phone</label>
+        <!-- 中文：遭到手摇电话电击审讯 -->
+        <description>They cranked that horrible phone until my nerves felt like fire.</description>
+        <!-- 中文翻译：他们猛摇那台可怕的手摇电话，电得我浑身神经像着了火一样。 -->
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rukaya_HandCrankedPhone_InterrogatedOpinion</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>shock-interrogated me</label>
+        <!-- 中文：对我施加电击审讯 -->
+        <baseOpinionOffset>-25</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
